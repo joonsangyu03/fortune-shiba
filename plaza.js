@@ -1,128 +1,85 @@
 /* 포춘시바 · 도트 광장(호숫가) + 수족관 */
 (function (g) {
-/* ---------- 16비트 도트 캐릭터 (16×24) ---------- */
-const MAPS = {
-  maru: [
-    '..KK......KK....',
-    '.KMMK....KMMK...',
-    '.KMMMKKKKMMMK...',
-    '.KMMMMMMMMMMK...',
-    '.KMmmMMMMmmMK...',
-    '.KMmKmMMmKmMKW..',
-    '..KMmmmKmmmMKWW.',
-    '..KBBBBBBBWWWWK.',
-    '.KBBBSSSSSSWWBK.',
-    '.KBBSSESSESSBBK.',
-    '.KBSSSSSSSsSSBK.',
-    '..KKSSSssSSSKK..',
-    '..KLLRRSSRRLLK..',
-    '.KLLLYRRRRYLLLK.',
-    '.KLYYYYRRYYYYLK.',
-    '.KSKYYYRRYYYKSK.',
-    '..KKYYYRRYYYKK..',
-    '...KYYKKKKYYK...',
-    '...KYYYYYYYYK...',
-    '...KYyYYYYyYK...',
-    '...KyYyYYyYyK...',
-    '....KPPKKPPK....',
-    '....KPPK.KPPK...',
-    '...KKKK..KKKK...'
-  ],
-  miho: [
-    '..KK......KK....',
-    '.KrFK....KFrK...',
-    '.KrFFKKKKFFrK...',
-    '.KFFFFFFFFFFK...',
-    '.KFFrFFFFrFFK...',
-    '..KFFKFFKFFKW...',
-    '..KWFFFrFFFKWW..',
-    '.KWWWWWWWWWWWK..',
-    '.KWWSSSSSSSWWK..',
-    '.KWSSESSESSSWK..',
-    '.KWSSSSSSSSSWWK.',
-    '.KWWKSSrSSKWWWK.',
-    '.KWWLRRSSRRLWWK.',
-    '.KWLLYRRRRYLLWK.',
-    '.KWYYSOOSYYYYK..',
-    '..KYYSOoSYYYK...',
-    '..KYYYOOYYYYK...',
-    '...KYYKKKKYYK...',
-    '...KYYYYYYYYK...',
-    '...KWWWWWWWWK...',
-    '...KWwWWWWwWK...',
-    '....KWWKKWWK....',
-    '....KLLK.KLLK...',
-    '...KKKK..KKKK...'
-  ]
+/* ---------- 도트 캐릭터 (사용자 제공 픽셀 아트) ---------- */
+const SPR = {};
+['maru', 'miho'].forEach(k => { const im = new Image(); im.src = `assets/px/${k}.png`; SPR[k] = im; });
+const spriteURL = (kind) => `assets/px/${kind === 'miho' ? 'miho' : 'maru'}.png`;
+
+/* ---------- 날짜별 광장 장면 (좌표는 배경 이미지 기준 %) ---------- */
+const SCENES = {
+  forest: { n: '숲속 연못', amb: 'plaza-forest',
+    walk: [{ p: [[2, 50], [28, 46], [41, 34], [52, 22], [75, 15], [79, 2], [83, 3], [81, 18], [93, 30], [97, 48], [95, 68], [80, 81], [60, 87], [40, 89], [10, 91], [2, 89]] }],
+    block: [{ e: [71, 52, 23.5, 26] }, { p: [[10, 22], [29, 22], [29, 47], [10, 47]] }], allow: [{ p: [[49, 50], [59, 50], [59, 60], [49, 60]] }], spawn: [30, 72] },
+  autumn: { n: '은행나무 산책길', amb: 'plaza-autumn',
+    walk: [{ p: [[2, 54], [30, 51], [40, 47], [44, 30], [42, 3], [52, 3], [55, 30], [60, 52], [68, 72], [66, 98], [40, 98], [10, 98], [2, 96]] }, { e: [78, 44, 11, 12] }, { p: [[60, 50], [70, 46], [72, 56], [64, 58]] }],
+    block: [], spawn: [50, 80] },
+  canyon: { n: '붉은 협곡', amb: 'plaza-canyon',
+    walk: [{ p: [[8, 54], [25, 46], [36, 30], [40, 18], [42, 4], [52, 4], [50, 20], [46, 40], [52, 52], [57, 62], [62, 72], [60, 90], [48, 98], [20, 98], [8, 90], [4, 66]] }, { p: [[66, 46], [73, 33], [92, 38], [90, 55], [74, 57]] }, { p: [[60, 48], [70, 45], [70, 54], [62, 56]] }],
+    block: [], spawn: [40, 80] },
+  snow: { n: '얼어붙은 호수', amb: 'plaza-snow',
+    walk: [{ p: [[6, 8], [14, 22], [10, 50], [8, 70], [12, 86], [30, 90], [60, 92], [90, 90], [98, 70], [98, 20], [90, 12], [60, 10], [30, 10]] }],
+    block: [{ e: [79, 56, 12.5, 17] }, { p: [[8, 26], [28, 26], [28, 49], [8, 49]] }], spawn: [40, 78] },
+  beach: { n: '여름 바닷가', amb: 'plaza-beach',
+    walk: [{ p: [[0, 75], [100, 73], [100, 99], [0, 99]] }], block: [], spawn: [50, 90] },
+  camp: { n: '별밤 모닥불', amb: 'plaza-camp',
+    walk: [{ p: [[0, 72], [100, 72], [100, 99], [0, 99]] }], block: [{ e: [50, 82, 10, 9] }], spawn: [30, 88] }
 };
-const PAL = { K: '#2a1e26', M: '#f0a640', m: '#fbe6c0', F: '#fbf7f2', r: '#d8453a', W: '#f2efe9', w: '#cfc8c0', B: '#2b2228', S: '#f6d7c3', s: '#e3b49c', E: '#2f3a2a', Y: '#f1e2a6', y: '#d8c27e', R: '#c8372d', L: '#3a3036', P: '#4a3a3a', O: '#8fd8ff', o: '#f6a6ff' };
-const sprCache = {};
-function sprite(kind, color, frame) {
-  const key = kind + color + frame;
-  if (sprCache[key]) return sprCache[key];
-  const cv = document.createElement('canvas'); cv.width = 16; cv.height = 24; const c = cv.getContext('2d');
-  const rows = MAPS[kind].slice();
-  if (frame === 1) { rows[21] = '....KPPKKPPK....'.replace(/P/g, kind === 'miho' ? 'W' : 'P'); rows[22] = '....KPPKKPPK....'.replace(/P/g, kind === 'miho' ? 'L' : 'P'); rows[23] = '....KKKKKKKK....'; }
-  rows.forEach((row, y) => [...row].forEach((ch, x) => { if (ch === '.') return; c.fillStyle = ch === 'R' ? color : PAL[ch]; c.fillRect(x, y + (frame === 1 && y < 21 ? -1 : 0) + (frame === 1 ? 1 : 0), 1, 1); }));
-  sprCache[key] = cv; return cv;
+const ORDER = ['forest', 'autumn', 'canyon', 'snow', 'beach', 'camp'];
+function todayScene(offset = 0) {
+  try { const q = new URLSearchParams(location.search).get('plaza'); if (q && SCENES[q] && !offset) return q; } catch (e) {}
+  const day = Math.floor((Date.now() + 9 * 3600e3) / 86400e3) + offset;
+  return ORDER[((day % 6) + 6) % 6];
 }
-function spriteURL(kind, color = '#c8372d', scale = 4) { const s = sprite(kind, color, 0), cv = document.createElement('canvas'); cv.width = 16 * scale; cv.height = 24 * scale; const c = cv.getContext('2d'); c.imageSmoothingEnabled = false; c.drawImage(s, 0, 0, cv.width, cv.height); return cv.toDataURL(); }
+const inPoly = (x, y, P) => { let c = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const [xi, yi] = P[i], [xj, yj] = P[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; };
+const inShape = (x, y, s) => s.p ? inPoly(x, y, s.p) : ((x - s.e[0]) / s.e[2]) ** 2 + ((y - s.e[1]) / s.e[3]) ** 2 < 1;
 
 /* ---------- 광장 ---------- */
-const LW = 180;
+const IW = 480, IH = 278, SH = 38; // 배경 원본 크기, 캐릭터 높이(월드 단위)
 class Plaza {
   constructor(cv, label, o) {
-    this.cv = cv; this.c = cv.getContext('2d'); this.lb = label; this.lc = label.getContext('2d'); this.o = o;
-    this.people = []; this.t = 0; this.emotes = [];
-    this.resize(); this.buildBg();
-    this.me = { id: o.me.id, name: o.me.name, kind: o.me.partner, color: o.me.color, x: this.W * .5, y: this.H * .86, tx: null, ty: null, dir: 1, mine: true, online: true };
-    const down = e => { const r = this.cv.getBoundingClientRect(); this.tap((e.clientX - r.left) / r.width * this.W, (e.clientY - r.top) / r.height * this.H); };
-    cv.addEventListener('pointerdown', down);
-    this.ro = new ResizeObserver(() => { this.resize(); this.buildBg(); }); this.ro.observe(cv);
+    this.cv = cv; this.c = cv.getContext('2d'); this.lb = label; this.o = o;
+    Plaza.current = this;
+    if (label) label.style.display = 'none';
+    this.key = o.scene || todayScene(); this.sc = SCENES[this.key];
+    this.bg = new Image(); this.bg.src = `assets/plaza/${this.key}.webp`;
+    this.people = []; this.t = 0; this.emotes = []; this.cam = { x: 0, y: 0 };
+    const [sx, sy] = this.sc.spawn;
+    this.me = { id: o.me.id, name: o.me.name, kind: o.me.partner, color: o.me.color, x: sx / 100 * IW, y: sy / 100 * IH, tx: null, ty: null, dir: 1, mine: true, online: true };
+    this.resize(); this.snapCam();
+    cv.addEventListener('pointerdown', this.down = e => { const r = this.cv.getBoundingClientRect(); this.tap((e.clientX - r.left) / this.k + this.cam.x, (e.clientY - r.top) / this.k + this.cam.y); });
+    this.ro = new ResizeObserver(() => { this.resize(); this.snapCam(); }); this.ro.observe(cv);
     this.last = performance.now(); this.raf = requestAnimationFrame(this.loop = this.loop.bind(this));
   }
+  get name() { return this.sc.n; }
   destroy() { this.dead = true; cancelAnimationFrame(this.raf); this.ro.disconnect(); }
   resize() {
-    const r = this.cv.getBoundingClientRect(); this.W = LW; this.H = Math.round(LW * r.height / Math.max(1, r.width));
-    this.cv.width = this.W; this.cv.height = this.H;
-    const dpr = Math.min(2, devicePixelRatio || 1); this.lb.width = r.width * dpr; this.lb.height = r.height * dpr; this.lc.setTransform(dpr, 0, 0, dpr, 0, 0); this.sx = r.width / this.W; this.sy = r.height / this.H;
-    this.lake = { x: this.W * .5, y: this.H * .45, rx: this.W * .36, ry: this.H * .17 };
+    const r = this.cv.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
+    this.vw = Math.max(1, r.width); this.vh = Math.max(1, r.height); this.dpr = dpr;
+    this.cv.width = Math.round(this.vw * dpr); this.cv.height = Math.round(this.vh * dpr);
+    this.k = Math.max(this.vh / IH, this.vw / IW);
   }
-  inLake(x, y, m = 0) { const L = this.lake; return ((x - L.x) / (L.rx + m)) ** 2 + ((y - L.y) / (L.ry + m)) ** 2 < 1; }
-  walkable(x, y) { if (x < 6 || x > this.W - 6 || y < 30 || y > this.H - 4) return false; if (this.onDock(x, y)) return true; return !this.inLake(x, y, 6); }
-  onDock(x, y) { const L = this.lake; return Math.abs(x - L.x) < 7 && y > L.y + L.ry * .2 && y < L.y + L.ry + 14; }
-  buildBg() {
-    const b = document.createElement('canvas'); b.width = this.W; b.height = this.H; const c = b.getContext('2d'), W = this.W, H = this.H, L = this.lake;
-    let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-    c.fillStyle = '#8fd3ff'; c.fillRect(0, 0, W, 26); c.fillStyle = '#c9ecff'; c.fillRect(0, 18, W, 8);
-    c.fillStyle = '#9ad99a'; for (let x = 0; x < W; x++) { const h = 6 + Math.round(4 * Math.sin(x / 14) + 2 * Math.sin(x / 5)); c.fillRect(x, 26 - h, 1, h); }
-    c.fillStyle = '#7ccf6b'; c.fillRect(0, 26, W, H);
-    for (let i = 0; i < W * H / 22; i++) { c.fillStyle = rnd() < .5 ? '#6fc25f' : '#8edb7a'; c.fillRect(Math.floor(rnd() * W), 26 + Math.floor(rnd() * (H - 26)), 1, 1); }
-    c.fillStyle = '#ead7a0';
-    for (let y = 26; y < H; y++) for (let x = 0; x < W; x++) { const d = ((x - L.x) / (L.rx + 12)) ** 2 + ((y - L.y) / (L.ry + 10)) ** 2; if (d < 1 && !this.inLake(x, y, 2)) c.fillRect(x, y, 1, 1); }
-    for (let y = 26; y < H; y++) for (let x = 0; x < W; x++) if (this.inLake(x, y)) { const d = ((x - L.x) / L.rx) ** 2 + ((y - L.y) / L.ry) ** 2; c.fillStyle = d > .82 ? '#7fe0ee' : d > .45 ? '#4cc6e8' : '#2fa8e0'; c.fillRect(x, y, 1, 1); }
-    c.fillStyle = '#ead7a0'; c.fillRect(L.x - 2, L.y + L.ry, 5, H - L.y - L.ry);
-    c.fillStyle = '#b07a4f'; c.fillRect(L.x - 6, L.y + L.ry * .2, 13, L.ry * .8 + 12); c.fillStyle = '#8a5a35'; for (let y = Math.round(L.y + L.ry * .2); y < L.y + L.ry + 12; y += 3) c.fillRect(L.x - 6, y, 13, 1);
-    const tree = (x, y, pink) => { c.fillStyle = '#6b4a2e'; c.fillRect(x, y, 3, 7); c.fillStyle = pink ? '#ffb7c9' : '#4fae5c'; c.beginPath(); c.arc(x + 1.5, y - 3, 7, 0, 7); c.fill(); c.fillStyle = pink ? '#ff9ab3' : '#3f9a4e'; c.fillRect(x - 3, y - 4, 2, 2); c.fillRect(x + 3, y - 7, 2, 2); };
-    [[12, 40, 1], [W - 18, 44, 0], [20, H * .78, 0], [W - 24, H * .7, 1], [W * .5 - 50, 34, 0], [W * .5 + 46, 36, 1], [10, H * .55, 1], [W - 12, H * .9, 0]].forEach(([x, y, p]) => tree(Math.round(x), Math.round(y), p));
-    const px = W * .82, py = H * .2; c.fillStyle = '#d8453a'; c.fillRect(px - 10, py - 6, 21, 3); c.fillStyle = '#f4efe6'; c.fillRect(px - 8, py - 3, 2, 9); c.fillRect(px + 7, py - 3, 2, 9); c.fillStyle = '#b07a4f'; c.fillRect(px - 9, py + 6, 19, 2);
-    for (let i = 0; i < 40; i++) { const x = Math.floor(rnd() * W), y = 30 + Math.floor(rnd() * (H - 34)); if (this.inLake(x, y, 10)) continue; c.fillStyle = ['#ffffff', '#ffd23d', '#ff8fb1', '#c9a6ff'][i % 4]; c.fillRect(x, y, 1, 1); c.fillRect(x - 1, y + 1, 1, 1); c.fillRect(x + 1, y + 1, 1, 1); }
-    [[L.x - L.rx - 6, L.y + 4], [L.x + L.rx + 4, L.y - 6], [L.x - 16, L.y + L.ry + 16], [L.x + 14, L.y + L.ry + 16]].forEach(([x, y]) => { c.fillStyle = '#5a4a44'; c.fillRect(Math.round(x), Math.round(y), 2, 6); c.fillStyle = '#ffcf5a'; c.fillRect(Math.round(x) - 1, Math.round(y) - 3, 4, 3); });
-    this.bg = b;
+  camTarget() { const w = this.vw / this.k, h = this.vh / this.k; return { x: Math.max(0, Math.min(IW - w, this.me.x - w / 2)), y: Math.max(0, Math.min(IH - h, this.me.y - h * .6)) }; }
+  snapCam() { this.cam = this.camTarget(); }
+  walkable(x, y) {
+    if (x < 4 || x > IW - 4 || y < 4 || y > IH - 2) return false;
+    const px = x / IW * 100, py = y / IH * 100, S = this.sc;
+    if ((S.allow || []).some(s => inShape(px, py, s))) return true;
+    return S.walk.some(s => inShape(px, py, s)) && !S.block.some(s => inShape(px, py, s));
   }
+  spot() { let x, y, k = 0; do { x = Math.random() * IW; y = Math.random() * IH; } while (!this.walkable(x, y) && k++ < 400); return [x, y]; }
   setPeople(list) {
     const old = new Map(this.people.map(p => [p.id, p]));
-    this.people = list.filter(u => u.id !== this.me.id).slice(0, 30).map((u, i) => {
+    this.people = list.filter(u => u.id !== this.me.id).slice(0, 30).map(u => {
       const o = old.get(u.id); if (o) return Object.assign(o, { name: u.name, kind: u.partner, color: u.color, data: u, online: u.online });
-      let x, y, k = 0; do { x = 10 + Math.random() * (this.W - 20); y = 34 + Math.random() * (this.H - 40); } while (!this.walkable(x, y) && k++ < 50);
-      return { id: u.id, name: u.name, kind: u.partner, color: u.color, data: u, online: u.online, npc: u.npc, x, y, tx: null, ty: null, dir: 1, wait: Math.random() * 3 };
+      const [x, y] = this.spot();
+      return { id: u.id, name: u.name, kind: u.partner, color: u.color, data: u, online: u.online, npc: u.npc, x, y, tx: null, ty: null, dir: Math.random() < .5 ? 1 : -1, wait: Math.random() * 3 };
     });
   }
-  hit(x, y) { return [...this.people].reverse().find(p => Math.abs(p.x - x) < 9 && y > p.y - 24 && y < p.y + 2); }
+  near(p, x, y) { return Math.abs(p.x - x) < 11 && y > p.y - SH && y < p.y + 3; }
   tap(x, y) {
-    const p = this.hit(x, y); if (p) { this.o.onPick && this.o.onPick(p); return; }
-    if (Math.abs(this.me.x - x) < 9 && y > this.me.y - 24 && y < this.me.y + 2) { this.o.onPick && this.o.onPick(this.me); return; }
-    if (!this.walkable(x, y)) { if (this.inLake(x, y)) this.emote(this.me, '물이에요!'); return; }
+    const p = [...this.people].sort((a, b) => b.y - a.y).find(q => this.near(q, x, y)); if (p) { this.o.onPick && this.o.onPick(p); return; }
+    if (this.near(this.me, x, y)) { this.o.onPick && this.o.onPick(this.me); return; }
+    if (!this.walkable(x, y)) { this.emote(this.me, '거기는 못 가요!'); return; }
     this.me.tx = x; this.me.ty = y; this.ping = { x, y, t: 0 };
   }
   emote(p, text) { this.emotes.push({ p, text, t: 0 }); }
@@ -138,36 +95,54 @@ class Plaza {
   loop(now) {
     if (this.dead) return;
     const dt = Math.min(.05, (now - this.last) / 1000); this.last = now; this.t += dt;
-    this.me.walk = this.move(this.me, dt, 34);
-    this.people.forEach(p => { p.wait -= dt; if (p.tx == null && p.wait <= 0) { let k = 0, x, y; do { x = p.x + (Math.random() - .5) * 60; y = p.y + (Math.random() - .5) * 40; } while (!this.walkable(x, y) && k++ < 20); if (k < 20) { p.tx = x; p.ty = y; } p.wait = 2 + Math.random() * 5; } p.walk = this.move(p, dt, 16); });
+    this.me.walk = this.move(this.me, dt, 46);
+    this.people.forEach(p => { p.wait -= dt; if (p.tx == null && p.wait <= 0) { let k = 0, x, y; do { x = p.x + (Math.random() - .5) * 90; y = p.y + (Math.random() - .5) * 50; } while (!this.walkable(x, y) && k++ < 20); if (k < 20) { p.tx = x; p.ty = y; } p.wait = 2 + Math.random() * 5; } p.walk = this.move(p, dt, 20); });
+    const ct = this.camTarget(), a = Math.min(1, dt * 4); this.cam.x += (ct.x - this.cam.x) * a; this.cam.y += (ct.y - this.cam.y) * a;
     this.draw();
     this.raf = requestAnimationFrame(this.loop);
   }
   draw() {
-    const c = this.c, L = this.lake; c.imageSmoothingEnabled = false;
-    c.drawImage(this.bg, 0, 0);
-    for (let i = 0; i < 18; i++) { const a = i * 2.4 + this.t * .3, x = Math.round(L.x + Math.cos(a) * L.rx * .7 * ((i % 3) / 3 + .3)), y = Math.round(L.y + Math.sin(a * 1.3) * L.ry * .6 * ((i % 4) / 4 + .2)); if (Math.sin(this.t * 3 + i) > .3) { c.fillStyle = '#ffffff'; c.fillRect(x, y, 2, 1); } }
-    const fx = Math.round(L.x + Math.cos(this.t * .5) * L.rx * .5), fy = Math.round(L.y + Math.sin(this.t * .5) * L.ry * .4); c.fillStyle = '#ff8a5c'; c.fillRect(fx, fy, 3, 1); c.fillRect(fx - 1, fy + (Math.sin(this.t * 6) > 0 ? 1 : -1), 1, 1);
-    if (this.ping) { this.ping.t += .016; const r = 2 + this.ping.t * 8; c.strokeStyle = `rgba(255,255,255,${1 - this.ping.t})`; c.strokeRect(Math.round(this.ping.x - r), Math.round(this.ping.y - r / 2), Math.round(r * 2), Math.round(r)); if (this.ping.t > 1) this.ping = null; }
+    const c = this.c, k = this.k * this.dpr, cam = this.cam;
+    c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = '#7ccf6b'; c.fillRect(0, 0, this.cv.width, this.cv.height);
+    c.setTransform(k, 0, 0, k, -cam.x * k, -cam.y * k);
+    c.imageSmoothingEnabled = false;
+    if (this.bg.complete && this.bg.naturalWidth) c.drawImage(this.bg, 0, 0, IW, IH);
+    this.fx(c);
+    if (this.ping) { this.ping.t += .016; const r = 3 + this.ping.t * 10; c.strokeStyle = `rgba(255,255,255,${Math.max(0, 1 - this.ping.t)})`; c.lineWidth = 1; c.beginPath(); c.ellipse(this.ping.x, this.ping.y, r, r / 2, 0, 0, 7); c.stroke(); if (this.ping.t > 1) this.ping = null; }
     const all = [...this.people, this.me].sort((a, b) => a.y - b.y);
+    c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high';
     all.forEach(p => {
-      const fr = p.walk && Math.floor(this.t * 6) % 2 ? 1 : 0, s = sprite(p.kind, p.color || '#c8372d', fr);
-      c.fillStyle = 'rgba(0,0,0,.18)'; c.fillRect(Math.round(p.x - 5), Math.round(p.y), 10, 2);
-      c.save(); c.translate(Math.round(p.x), Math.round(p.y - 24)); if (p.dir < 0) { c.scale(-1, 1); c.drawImage(s, -8, 0); } else c.drawImage(s, -8, 0); c.restore();
+      const im = SPR[p.kind === 'miho' ? 'miho' : 'maru']; if (!im.complete || !im.naturalWidth) return;
+      const h = SH, w = h * im.naturalWidth / im.naturalHeight, bob = p.walk ? Math.abs(Math.sin(this.t * 10 + (p.x % 7))) * 1.6 : Math.sin(this.t * 2 + (p.x % 5)) * .3;
+      c.fillStyle = 'rgba(0,0,0,.22)'; c.beginPath(); c.ellipse(p.x, p.y, 8, 2.6, 0, 0, 7); c.fill();
+      if (p.color) { c.strokeStyle = p.color; c.lineWidth = .9; c.beginPath(); c.ellipse(p.x, p.y, 9, 3, 0, 0, 7); c.stroke(); }
+      c.save(); c.translate(p.x, p.y - bob); if (p.walk) c.rotate(Math.sin(this.t * 10 + (p.x % 7)) * .05); c.scale(p.dir < 0 ? -1 : 1, 1);
+      c.drawImage(im, -w / 2, -h, w, h); c.restore();
     });
-    const l = this.lc, sx = this.sx, sy = this.sy; l.clearRect(0, 0, this.lb.width, this.lb.height);
-    l.textAlign = 'center'; l.font = '600 12px Pretendard,sans-serif';
+    // 이름표·말풍선은 화면 좌표(선명한 글씨)
+    c.setTransform(this.dpr, 0, 0, this.dpr, 0, 0); c.textAlign = 'center'; c.font = '600 12px Pretendard,sans-serif';
+    const S = (x, y) => [(x - cam.x) * this.k, (y - cam.y) * this.k];
     all.forEach(p => {
-      const x = p.x * sx, y = (p.y - 26) * sy, w = l.measureText(p.name).width + (p.online ? 16 : 10);
-      l.fillStyle = p.mine ? 'rgba(255,107,74,.95)' : 'rgba(26,28,37,.72)'; rr(l, x - w / 2, y - 16, w, 18, 9); l.fill();
-      l.fillStyle = '#fff'; l.fillText(p.name, x + (p.online ? 4 : 0), y - 3);
-      if (p.online && !p.mine) { l.fillStyle = '#4ade80'; l.beginPath(); l.arc(x - w / 2 + 8, y - 7, 3, 0, 7); l.fill(); }
+      const [x, y0] = S(p.x, p.y - SH - 1), y = y0 - 4, w = c.measureText(p.name).width + (p.online && !p.mine ? 18 : 12);
+      c.fillStyle = p.mine ? 'rgba(255,107,74,.95)' : 'rgba(26,28,37,.72)'; rr(c, x - w / 2, y - 16, w, 18, 9); c.fill();
+      c.fillStyle = '#fff'; c.fillText(p.name, x + (p.online && !p.mine ? 4 : 0), y - 3);
+      if (p.online && !p.mine) { c.fillStyle = '#4ade80'; c.beginPath(); c.arc(x - w / 2 + 8, y - 7, 3, 0, 7); c.fill(); }
     });
-    this.emotes.forEach(e => { e.t += .016; const x = e.p.x * sx, y = (e.p.y - 30) * sy - 18 - e.t * 8, w = l.measureText(e.text).width + 18; l.globalAlpha = Math.max(0, 1 - Math.max(0, e.t - 1.6)); l.fillStyle = '#fff'; rr(l, x - w / 2, y - 18, w, 22, 11); l.fill(); l.fillStyle = '#1a1c25'; l.fillText(e.text, x, y - 3); l.globalAlpha = 1; });
+    this.emotes.forEach(e => { e.t += .016; const [x, y0] = S(e.p.x, e.p.y - SH - 1), y = y0 - 26 - e.t * 8, w = c.measureText(e.text).width + 18; c.globalAlpha = Math.max(0, 1 - Math.max(0, e.t - 1.6)); c.fillStyle = '#fff'; rr(c, x - w / 2, y - 18, w, 22, 11); c.fill(); c.fillStyle = '#1a1c25'; c.fillText(e.text, x, y - 3); c.globalAlpha = 1; });
     this.emotes = this.emotes.filter(e => e.t < 2.6);
+  }
+  fx(c) { // 장면별 작은 움직임
+    const t = this.t, K = this.key;
+    if (K === 'forest') { for (let i = 0; i < 14; i++) { const x = 300 + Math.cos(i * 2.1 + t * .2) * 85 * ((i % 4) / 4 + .2), y = 145 + Math.sin(i * 1.7 + t * .25) * 55 * ((i % 3) / 3 + .2); if (Math.sin(t * 2.5 + i) > .55 && inShape(x / IW * 100, y / IH * 100, { e: [71, 52, 21, 23] })) { c.fillStyle = 'rgba(255,255,255,.8)'; c.fillRect(Math.round(x), Math.round(y), 3, 1); } } }
+    if (K === 'autumn') { for (let i = 0; i < 16; i++) { const x = ((i * 37 + t * (12 + i % 5 * 3)) % (IW + 20)) - 10, y = ((i * 53 + t * (18 + i % 3 * 6)) % (IH + 20)) - 10; c.fillStyle = i % 3 ? '#f7c531' : '#e8892b'; c.fillRect(Math.round(x), Math.round(y), 2, 2); } }
+    if (K === 'snow') { for (let i = 0; i < 40; i++) { const x = ((i * 41 + Math.sin(t + i) * 6 + t * 4) % IW), y = ((i * 29 + t * (10 + i % 4 * 4)) % IH); c.fillStyle = 'rgba(255,255,255,.9)'; c.fillRect(Math.round(x), Math.round(y), i % 3 ? 1 : 2, i % 3 ? 1 : 2); } }
+    if (K === 'beach') { const y = IH * .73 + Math.sin(t * .9) * 3; c.fillStyle = 'rgba(255,255,255,.55)'; for (let x = 0; x < IW; x += 6) c.fillRect(x, Math.round(y + Math.sin(x / 18 + t * 2) * 1.5), 4, 1); }
+    if (K === 'camp') { for (let i = 0; i < 10; i++) { const ph = (t * .7 + i / 10) % 1, x = 240 + Math.sin(i * 3 + t * 2) * 8 * ph, y = 205 - ph * 110; c.globalAlpha = 1 - ph; c.fillStyle = i % 2 ? '#ffb23d' : '#ff6a2a'; c.fillRect(Math.round(x), Math.round(y), 2, 2); } c.globalAlpha = 1; const fl = .08 + Math.sin(t * 9) * .02 + Math.sin(t * 13) * .015; const gr = c.createRadialGradient(240, 220, 5, 240, 220, 120); gr.addColorStop(0, `rgba(255,170,60,${fl * 2})`); gr.addColorStop(1, 'rgba(255,170,60,0)'); c.fillStyle = gr; c.fillRect(110, 120, 260, 158); }
+    if (K === 'canyon') { for (let i = 0; i < 6; i++) { const x = ((i * 97 + t * 15) % (IW + 40)) - 20, y = 120 + i * 22 + Math.sin(t + i) * 4; c.fillStyle = 'rgba(255,230,190,.35)'; c.fillRect(Math.round(x), Math.round(y), 6, 1); } }
   }
 }
 function rr(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+Plaza.SCENES = SCENES; Plaza.today = todayScene;
 
 /* ---------- 수족관 ---------- */
 const THEMES = {
