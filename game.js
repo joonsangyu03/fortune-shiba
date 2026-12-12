@@ -29,8 +29,9 @@ const IMG = {};
 const fishImg = (f, opt = {}) => `<img class="fimg${opt.silhouette ? ' sil' : ''}" src="assets/fish/${f.id}.webp" alt="${opt.silhouette ? '아직 못 잡은 물고기' : f.n}" loading="lazy">`;
 const TAU = Math.PI * 2, rnd = (a, b) => a + Math.random() * (b - a), clamp = (v, a, b) => Math.max(a, Math.min(b, v)), lerp = (a, b, t) => a + (b - a) * t;
 
-function pickFish(zone, luckyEl) {
+function pickFish(zone, luckyEl, fever) {
   const w = zone === 2 ? {1:28,2:42,3:30} : zone === 1 ? {1:55,2:35,3:10} : {1:80,2:18,3:2};
+  if (fever) { w[3] += 18; w[2] += 8; }
   const pool = FISH.map(f => ({ f, w: w[f.r] * (f.e === luckyEl ? 2.2 : 1) }));
   let t = Math.random() * pool.reduce((a, b) => a + b.w, 0);
   for (const p of pool) if ((t -= p.w) <= 0) return p.f;
@@ -73,11 +74,14 @@ class Pond {
   spawn(init) {
     const zr = Math.random(), zone = zr < .38 ? 0 : zr < .74 ? 1 : 2;
     const dr = [[.06, .28], [.3, .58], [.6, .86]][zone];
-    let sp = pickFish(zone, this.luckyEl);
-    const mystery = zone === 2 && Math.random() < .3;
+    let sp = pickFish(zone, this.luckyEl, this.fever);
+    const boss = !init && zone === 2 && !this.guide && !this.fish.some(f => f.boss) && Math.random() < (this.fever ? .18 : .07);
+    if (boss) { const r3 = FISH.filter(f => f.r === 3); sp = r3[Math.floor(Math.random() * r3.length)]; }
+    const mystery = !boss && zone === 2 && Math.random() < .3;
     if (mystery && Math.random() < .4) sp = EXTRA[Math.random() < .5 ? 0 : 1];
     const dir = Math.random() < .5 ? 1 : -1;
-    this.fish.push({ sp, mystery, zone, dir, u: init ? rnd(-1, 1) : -dir * 1.25, d: rnd(dr[0], dr[1]), v: rnd(.07, .14) * (1 + (sp.r || 1) * .1), ph: Math.random() * TAU, st: 'swim', a: init ? 1 : 0 });
+    this.fish.push({ sp, mystery, boss, zone, dir, u: init ? rnd(-1, 1) : -dir * 1.25, d: boss ? rnd(.7, .82) : rnd(dr[0], dr[1]), v: rnd(.07, .14) * (1 + (sp.r || 1) * .1) * (boss ? .6 : 1), ph: Math.random() * TAU, st: 'swim', a: init ? 1 : 0 });
+    if (boss) this.emit('boss');
   }
   pick(x, y) {
     let best = null, bd = 1e9;
@@ -108,8 +112,9 @@ class Pond {
   strike() {
     const f = this.target, r = f.sp.r || 1, easy = this.guide;
     this.biting = false; this.phase = 'reel'; this.hold = false;
-    this.R = { d0: f.d, ten: 0, st: 'calm', stT: easy ? 2.6 : rnd(1.3, 2.3), pull: (.07 + r * .035) * (easy ? .6 : 1),
-      reel: (this.partner === 'maru' ? .2 : .175) * (f.sp.e === this.luckyEl ? 1.25 : 1), rise: easy ? 14 : 19 + r * 3, riseDash: easy ? 55 : 80 + r * 12, slow: 0, orb: this.partner === 'miho' ? 1 : 0, dx: 0 };
+    const bm = f.boss ? 1.35 : 1;
+    this.R = { boss: f.boss, peak: 0, d0: f.d, ten: 0, st: 'calm', stT: easy ? 2.6 : rnd(1.3, 2.3), pull: (.07 + r * .035) * (easy ? .6 : 1) * bm,
+      reel: (this.partner === 'maru' ? .2 : .175) * (f.sp.e === this.luckyEl ? 1.25 : 1), rise: (easy ? 14 : 19 + r * 3) * (f.boss ? 1.1 : 1), riseDash: (easy ? 55 : 80 + r * 12) * bm, slow: 0, orb: this.partner === 'miho' ? 1 : 0, dx: 0 };
     f.st = 'hooked'; this.splash(f.u, f.d, 1.4);
     this.emit('hook', { fish: f.sp, mystery: f.mystery, lucky: f.sp.e === this.luckyEl });
   }
@@ -126,7 +131,7 @@ class Pond {
       if (f.st === 'flee') { f.u += f.dir * f.v * dt; f.d = Math.min(.95, f.d + .2 * dt); f.a -= dt; }
     }
     this.fish = this.fish.filter(f => f.st === 'target' || f.st === 'hooked' || (Math.abs(f.u) < 1.35 && f.a > -.1));
-    while (this.fish.length < 7) this.spawn();
+    while (this.fish.length < (this.fever ? 10 : 7)) this.spawn();
     const b = this.bob, f = this.target;
     if (this.phase === 'cast') { b.t += dt; if (b.t >= .5) { b.fly = false; this.splash(b.u, b.d, .8); this.startWait(); } }
     if (this.phase === 'wait') {
@@ -153,7 +158,7 @@ class Pond {
       if (this.hold) { R.ten += (dash ? R.riseDash * sm : R.rise) * dt; if (!dash) f.d -= R.reel * dt; }
       else { R.ten -= 70 * dt; f.d += (dash ? R.pull * sm : .015) * dt; }
       if (dash) f.u += R.dx * .35 * sm * dt; else f.u += (0 - f.u) * dt * .6;
-      f.u = clamp(f.u, -1.1, 1.1); R.ten = clamp(R.ten, 0, 100);
+      f.u = clamp(f.u, -1.1, 1.1); R.ten = clamp(R.ten, 0, 100); R.peak = Math.max(R.peak, R.ten);
       b.u = f.u; b.d = f.d; f.dir = dash ? R.dx : f.dir;
       if (Math.random() < dt * (dash ? 10 : this.hold ? 4 : 1)) this.splash(f.u, f.d, dash ? .6 : .3);
       if (R.ten >= 100) { this.phase = 'lost'; f.st = 'flee'; f.v = .6; this.fx.push({ k: 'snap', ...this.P(b.u, b.d), t: 0 }); this.bob = null; this.emit('snap'); setTimeout(() => { if (!this.dead) this.next(); }, 1100); }
@@ -162,7 +167,7 @@ class Pond {
         this.phase = 'caught'; this.fish = this.fish.filter(x => x !== f); this.bob = null;
         this.splash(f.u, 0, 2.2); this.leap = { sp: f.sp, u: f.u, t: 0 };
         const sp = f.sp;
-        setTimeout(() => { if (!this.dead) this.emit('catch', { fish: sp, mystery: f.mystery, size: sp.r ? Math.round(10 + sp.r * 9 + Math.random() * 12) : 0 }); }, 750);
+        setTimeout(() => { if (!this.dead) this.emit('catch', { fish: sp, mystery: f.mystery, boss: f.boss, perfect: R.peak < 72, size: sp.r ? Math.round((10 + sp.r * 9 + Math.random() * 12) * (f.boss ? 2.2 : 1)) : 0 }); }, 750);
       }
     }
     if (this.leap) this.leap.t += dt;
@@ -202,6 +207,7 @@ class Pond {
     for (let i = 0; i < 14; i++) { const k = ((i + t * .25) % 14) / 14, y = lerp(Hy + 4, H, Math.pow(k, 1.7)); c.fillStyle = 'rgba(255,255,255,.75)'; const w = 20 + k * 90; for (let j = 0; j < 4; j++) { const x = ((j * 0.31 + i * .17 + t * .02) % 1) * W; c.fillRect(x, y, w * (.4 + (j % 2) * .5), 1 + k * 2); } }
     c.restore();
     for (let i = 0; i < 16; i++) { const k = i / 16, y = lerp(Hy + 6, H * .9, Math.pow(k, 1.3)); c.fillStyle = `rgba(255,252,220,${.6 - k * .4})`; c.beginPath(); c.ellipse(W * .74 + Math.sin(t * 3 + i) * 6 * k, y, 6 + k * 26, 1.5 + k * 2, 0, 0, TAU); c.fill(); }
+    if (this.fever) { c.fillStyle = `rgba(255,214,61,${.12 + .06 * Math.sin(t * 4)})`; c.fillRect(0, Hy, W, H - Hy); for (let i = 0; i < 14; i++) { c.fillStyle = 'rgba(255,240,160,.9)'; star(c, (i * 97 + t * 30) % W, Hy + ((i * 53 + t * 18) % (H - Hy)), 3); } }
     this.pads.forEach(p => { const q = this.P(p.u, p.d); c.fillStyle = '#7fd49a'; c.beginPath(); c.ellipse(q.x, q.y, 34 * q.s * p.r, 12 * q.s * p.r, 0, p.a, p.a + TAU - .5); c.lineTo(q.x, q.y); c.fill(); });
     // 물고기 그림자 (먼 것부터)
     [...this.fish].sort((a, b) => b.d - a.d).forEach(f => this.drawFish(f));
@@ -233,12 +239,14 @@ class Pond {
     this.hud();
   }
   drawFish(f) {
-    const c = this.c, p = this.P(f.u, f.d), sz = (f.sp.r ? 44 + f.sp.r * 12 : 52) * p.s, wob = Math.sin(f.ph * 2) * .08;
+    const c = this.c, p = this.P(f.u, f.d), sz = (f.sp.r ? 44 + f.sp.r * 12 : 52) * p.s * (f.boss ? 1.9 : 1), wob = Math.sin(f.ph * 2) * .08;
+    if (f.boss && f.st !== 'flee') { const gl = c.createRadialGradient(p.x, p.y, 0, p.x, p.y, sz); gl.addColorStop(0, 'rgba(255,214,61,.45)'); gl.addColorStop(1, 'rgba(255,214,61,0)'); c.fillStyle = gl; c.beginPath(); c.arc(p.x, p.y, sz, 0, TAU); c.fill(); }
     c.save(); c.globalAlpha = Math.max(0, f.a) * (f.st === 'flee' ? .6 : 1); c.translate(p.x, p.y); c.scale(f.dir, 1); c.rotate(wob);
     c.fillStyle = 'rgba(20,90,120,.28)'; c.beginPath(); c.ellipse(0, 0, sz * .55, sz * .2, 0, 0, TAU); c.fill(); c.beginPath(); c.moveTo(-sz * .45, 0); c.lineTo(-sz * .75, -sz * .16); c.lineTo(-sz * .75, sz * .16); c.fill();
     const img = IMG[f.sp.id];
     if (!f.mystery && img && img.complete) { c.globalAlpha *= f.st === 'hooked' ? .85 : .55; c.scale(-1, 1); const w = sz * 1.05, h = w * img.height / img.width; c.drawImage(img, -w / 2, -h / 2 - sz * .05, w, h); }
     c.restore();
+    if (f.boss && f.st === 'swim') { c.fillStyle = '#fff'; c.strokeStyle = 'rgba(29,36,64,.6)'; c.lineWidth = 3; c.font = '800 13px Pretendard,sans-serif'; c.textAlign = 'center'; c.strokeText('연못의 주인', p.x, p.y - sz * .5); c.fillText('연못의 주인', p.x, p.y - sz * .5); }
     if (f.mystery && f.st === 'swim') { c.fillStyle = 'rgba(255,255,255,.9)'; c.font = `700 ${Math.max(12, 18 * p.s)}px sans-serif`; c.textAlign = 'center'; c.fillText('?', p.x, p.y - sz * .3); }
     if (f.sp.r === 3 && !f.mystery && f.st === 'swim') { c.fillStyle = `rgba(255,214,61,${.6 + .4 * Math.sin(this.t * 6 + f.ph)})`; star(c, p.x + sz * .3, p.y - sz * .35, 5 * p.s + 3); }
     if (this.o.marks && this.o.marks(f)) { c.strokeStyle = 'rgba(255,214,61,.9)'; c.lineWidth = 2; c.beginPath(); c.ellipse(p.x, p.y, sz * .7, sz * .3, 0, 0, TAU); c.stroke(); }
