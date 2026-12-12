@@ -41,6 +41,7 @@ module.exports = async (req, res) => {
         name: clean(b.name, 12) || '손님',
         partner: b.partner === 'miho' ? 'miho' : 'maru',
         color: /^#[0-9a-f]{6}$/i.test(b.color) ? b.color : '#ff6b4a',
+        skin: /^(base|street|summer|cyber|halloween|xmas|witch)$/.test(String(b.skin)) ? b.skin : 'base',
         title: clean(b.title, 20),
         fish,
         aqua: { theme: KEY.test(String(b.aqua && b.aqua.theme)) ? b.aqua.theme : 'clear', items },

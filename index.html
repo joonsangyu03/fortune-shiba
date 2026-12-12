@@ -33,6 +33,46 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;ba
 h1,h2,h3{font-weight:700;margin:0;line-height:1.25;letter-spacing:-.025em}
 .en{font-family:"Josefin Sans",sans-serif;letter-spacing:.28em;font-weight:400}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* AI 비서 */
+.dock{position:fixed;right:max(12px,calc(50% - 228px));bottom:calc(84px + env(safe-area-inset-bottom));z-index:35;width:60px;height:60px;border-radius:50%;background:var(--card);box-shadow:0 8px 24px #1d244033;display:grid;place-items:center;transition:transform .2s}
+.dock:active{transform:scale(.94)}.dock .dav{width:52px;height:52px;border-radius:50%;display:block}
+.dock .ddot{position:absolute;right:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#4ade80;border:2px solid var(--card)}
+.cap{position:fixed;right:max(80px,calc(50% - 160px));bottom:calc(92px + env(safe-area-inset-bottom));z-index:35;max-width:min(300px,calc(100vw - 100px));background:var(--card);color:var(--ink);border-radius:18px 18px 4px 18px;padding:9px 13px;font-size:14px;line-height:1.5;box-shadow:0 8px 24px #1d244026;cursor:pointer}
+.cap b{display:block;font-size:12px;color:var(--coral);font-weight:600}.cap.pop{animation:capin .25s ease-out}
+@keyframes capin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.asst{position:fixed;top:0;right:0;bottom:0;z-index:55;width:min(420px,100vw);background:var(--bg);box-shadow:-12px 0 40px #1d244033;display:flex;flex-direction:column;transform:translateX(105%);transition:transform .28s ease;padding-bottom:env(safe-area-inset-bottom)}
+.asst.on{transform:none}
+.ascrim{position:fixed;inset:0;z-index:54;background:#1d244055;opacity:0;pointer-events:none;transition:opacity .25s}.ascrim.on{opacity:1;pointer-events:auto}
+.ah{display:flex;align-items:center;gap:10px;padding:12px 12px 10px 14px;border-bottom:1px solid var(--line)}
+.ah .aav{width:44px;height:44px;border-radius:50%;flex:none}.ah b{display:block;font-size:17px}.ah small{display:block;font-size:12.5px;color:var(--mute)}.ah small.over{color:var(--coral)}
+.alog{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
+.am{max-width:86%;padding:10px 13px;border-radius:18px;font-size:15px;line-height:1.6;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+.am .who{display:block;font-size:12px;color:var(--coral);margin-bottom:2px}
+.am.ai{align-self:flex-start;background:var(--card);border-radius:6px 18px 18px 18px;box-shadow:var(--sh)}
+.am.say{align-self:flex-start;background:transparent;border:1px dashed var(--line);color:var(--mute);font-size:14px;border-radius:6px 18px 18px 18px}
+.am.me{align-self:flex-end;background:var(--coral);color:#fff;border-radius:18px 6px 18px 18px}
+.dots{display:inline-flex;gap:4px;padding:4px 0}.dots i{width:7px;height:7px;border-radius:50%;background:var(--mute);animation:dt 1s infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes dt{0%,100%{opacity:.3;transform:none}50%{opacity:1;transform:translateY(-3px)}}
+.aq{display:flex;gap:6px;overflow-x:auto;padding:4px 12px 8px;scrollbar-width:none}.aq .chip{flex:none;white-space:nowrap}
+.af{display:flex;gap:8px;align-items:flex-end;padding:8px 12px}
+.af textarea{flex:1;resize:none;border:0;border-radius:20px;background:var(--card);box-shadow:var(--sh);padding:11px 14px;font:inherit;font-size:16px;color:var(--ink);min-height:44px;max-height:120px}
+.af .btn{min-height:44px;flex:none;padding:0 16px}
+.adis{margin:0;padding:0 14px 10px;font-size:11.5px;color:var(--mute);line-height:1.5}
+/* 사주 용어 */
+.term{display:inline;font:inherit;color:inherit;background:none;padding:0;min-height:0;border-radius:0;text-decoration:underline dotted color-mix(in srgb,var(--coral) 70%,transparent) 2px;text-underline-offset:3px;cursor:help}
+.kw{display:grid;gap:8px;margin-top:10px}
+.kwi{display:grid;gap:2px;text-align:left;padding:10px 12px;border-radius:14px;background:var(--line);min-height:0}
+.kwi b{font-size:15px}.kwi b small{color:var(--coral)}.kwi span{font-size:13.5px;color:var(--mute);line-height:1.5}
+.skin.aqt{width:150px}.aqi{width:136px;height:77px;border-radius:12px;display:block;background-size:cover!important}
+/* 출석 */
+.dly{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:14px 0 4px}.dly span{display:grid;place-items:center;gap:2px;padding:8px 0;border-radius:12px;background:var(--line);font-size:12px;color:var(--mute)}
+.dly span.got{background:color-mix(in srgb,var(--coral) 16%,var(--card));color:var(--ink)}.dly span.now{box-shadow:0 0 0 2px var(--coral)}
+/* 스킨 */
+.skins{display:flex;gap:8px;overflow-x:auto;padding:8px 2px 4px;scrollbar-width:thin}
+.skin{flex:none;width:104px;display:grid;justify-items:center;gap:2px;padding:10px 6px 8px;border-radius:18px;background:var(--line);min-height:0;text-align:center}
+.skin img{height:84px;width:auto;image-rendering:pixelated}.skin b{font-size:13px;line-height:1.3}.skin small{font-size:12px;color:var(--mute);display:flex;gap:2px;align-items:center}
+.skin.on{background:var(--card);box-shadow:0 0 0 2px var(--coral)}
 </style>
 </head>
 <body>
@@ -292,12 +332,13 @@ label.f{display:grid;gap:6px;margin-top:16px;font-size:14px;color:var(--mute)}
 #pcv{image-rendering:pixelated;image-rendering:crisp-edges;touch-action:manipulation}#plb{pointer-events:none}
 .ptop{position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;gap:8px;z-index:2}
 .pbar{position:absolute;left:10px;right:10px;bottom:12px;display:flex;gap:8px;z-index:2}.pbar .btn{flex:1;min-height:46px;font-size:14px}
-.tank{position:relative;height:300px;border-radius:22px;overflow:hidden;box-shadow:var(--sh);margin-top:12px;touch-action:none}
+.tank{position:relative;height:300px;background-size:cover!important;border-radius:22px;overflow:hidden;box-shadow:var(--sh);margin-top:12px;touch-action:none}
 .tank .sand{position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(#f6e1ad,#e9c98a);border-radius:50% 50% 0 0/14% 14% 0 0}
 .tank .dec{position:absolute;width:64px;height:64px;transform-origin:50% 100%}.tank .dec svg{width:100%;height:100%;pointer-events:none}
 .tank.edit .dec{cursor:grab;outline:2px dashed #ffffff99;outline-offset:2px;border-radius:10px}.tank .dec.sel{outline:2px solid #fff}
 .tank .swim{position:absolute;left:0;height:auto;animation:swim linear infinite;pointer-events:none;filter:drop-shadow(0 6px 6px #0b2a5a33)}
-@keyframes swim{0%{transform:translateX(-90px) scaleX(-1)}49%{transform:translateX(calc(min(480px,100vw) - 40px)) scaleX(-1)}50%{transform:translateX(calc(min(480px,100vw) - 40px)) scaleX(1)}100%{transform:translateX(-90px) scaleX(1)}}
+@keyframes swim{0%{left:-80px;transform:scaleX(-1)}49%{left:calc(100% - 10px);transform:scaleX(-1)}50%{left:calc(100% - 10px);transform:scaleX(1)}100%{left:-80px;transform:scaleX(1)}}
+.tank .water{position:absolute;overflow:hidden;pointer-events:none}.tank.img{height:auto;aspect-ratio:16/9}.tank.img .water{border-radius:18%/22%}.tank.img .empty{text-shadow:0 2px 8px #000a}
 .tank .abub{position:absolute;bottom:-10px;width:8px;height:8px;flex:none;padding:0;min-height:0;box-shadow:none;background:none;border-radius:50%;border:1.5px solid #ffffffaa;animation:rise 7s linear infinite}
 @keyframes rise{to{transform:translateY(-320px)}}
 .tank .empty{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-weight:600;text-shadow:0 2px 6px #0004;padding:20px;text-align:center}
@@ -458,6 +499,7 @@ const V = {
   chirp(k, text) { if (!window.Amb) return; Amb.duck(true); const d = Amb.voice(k, text) || 0; clearTimeout(this._dt); this._dt = setTimeout(() => Amb.duck(false), d * 1000 + 200); },
   ttsOK() { if (!('speechSynthesis' in window) || this.bad) return false; if (!this.list.length) this.load(); return this.list.length > 0 || !this.loadedOnce; },
   speak(k, text) {
+    try { Asst.onSpeak(k, text); } catch (e) {}
     if (!st.voice.on || !V.armed) return;
     const m = this.mode();
     try { speechSynthesis.cancel(); } catch (e) {}
@@ -572,7 +614,7 @@ function go(view, arg) {
   $('#tabs').innerHTML = TABS.map(([k, n, ic]) => `<button data-tab="${k}" ${k === tab ? 'aria-current="page"' : ''}>${ic}<span>${n}</span></button>`).join('');
   $$('[data-tab]').forEach(b => b.onclick = () => go(b.dataset.tab));
   if (TABS.find(t => t[0] === view)) { try { history.replaceState(null, '', '#' + view); } catch (e) {} }
-  header(); (VIEWS[view] || VIEWS.home)(arg); bindWho();
+  header(); (VIEWS[view] || VIEWS.home)(arg); bindWho(); try { Asst.paint(); } catch (e) {} if (!['pick', 'profile'].includes(view)) setTimeout(() => { try { dailyReward(); } catch (e) {} }, 900);
   $$('[data-back]').forEach(b => b.onclick = () => go(b.dataset.back || PARENT[view] || 'home', b.dataset.back ? undefined : (PARENT[view] === 'home' ? LANDKEY[view] : undefined)));
 }
 const VIEWS = {};
@@ -794,6 +836,7 @@ VIEWS.saju = (pid) => {
   const p = pid ? st.profiles.find(x => x.id === pid) : me(); if (!pid && need('saju')) return;
   $('#view').innerHTML = hero('04', p.me ? '별빛에 새겨진 나의 사주' : `${p.name}님의 사주`) + `<div class="wrap">${sajuHTML(p)}<div class="grid2"><button class="btn soft" data-to="flow">운의 흐름 보기</button><button class="btn soft" data-to="story">사주 이야기</button></div></div>`;
   $$('[data-to]').forEach(b => b.onclick = () => go(b.dataset.to));
+  const gb = $('#view .wrap .grid2'); if (gb) gb.insertAdjacentHTML('beforebegin', keyTermsCard(p));
   const { P } = calc(p);
   say([...L('star'), [`${p.me ? '너' : p.name}의 중심 별은 ${S.ST[P.day.s]}${S.EL[S.stEl(P.day.s)]}. ${S.DAYMASTER[P.day.s][0]} 같은 사람이야.`, 'smile']]);
 };
@@ -1159,7 +1202,7 @@ let syncT = null;
 async function syncMe() {
   ensureId();
   try {
-    const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: st.uid, secret: st.secret, name: nick(), partner: st.partner, color: st.color, fish: st.dex, aqua: { theme: st.aqua.theme, items: st.aqua.items } }) });
+    const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: st.uid, secret: st.secret, name: nick(), partner: st.partner, color: st.color, skin: skinOf(st.partner), fish: st.dex, aqua: { theme: st.aqua.theme, items: st.aqua.items } }) });
     return r.ok;
   } catch (e) { return false; }
 }
@@ -1264,15 +1307,17 @@ VIEWS.plaza = () => {
   $('#view').innerHTML = `<div class="plz"><canvas id="pcv" aria-label="호숫가 광장. 빈 곳을 누르면 이동하고, 사람을 누르면 수족관을 볼 수 있어요"></canvas><canvas id="plb"></canvas>
     <div class="ptop"><span class="chip" id="pst">광장에 들어가는 중…</span><button class="chip" id="pre" aria-label="새로고침">새로고침</button></div>
     <div class="pbar"><button class="btn soft" id="pnick">${esc(nick())}</button><button class="btn soft" id="phi">인사하기</button><button class="btn coral" id="paq">내 수족관</button></div></div>`;
-  plazaObj = new Plaza($('#pcv'), $('#plb'), { me: { id: st.uid, name: nick(), partner: st.partner, color: st.color }, onPick: p => p.mine ? go('aqua') : showAqua(p) });
+  plazaObj = new Plaza($('#pcv'), $('#plb'), { me: { id: st.uid, name: nick(), partner: st.partner, color: st.color, skin: skinOf(st.partner) }, onPick: p => p.mine ? go('aqua') : showAqua(p) });
   setScene(plazaObj.sc.amb);
   $('#paq').onclick = () => go('aqua');
   $('#phi').onclick = () => { plazaObj.emote(plazaObj.me, ['안녕!', '반가워요!', '오늘 운 좋대요!', '같이 낚시해요!'][Math.floor(Math.random() * 4)]); };
   $('#pnick').onclick = () => modal(`<h2 style="font-size:21px">광장에서 쓸 이름</h2><label class="f">이름<input class="in" id="nk" maxlength="12" value="${esc(nick())}"></label>
     <p class="eyebrow" style="margin-top:14px">목도리 색</p><div class="row" style="gap:8px;margin-top:6px">${['#ff6b4a', '#2f80ff', '#1fa95b', '#a855f7', '#f59e0b', '#ec4899'].map(c => `<button data-c="${c}" aria-label="색 ${c}" style="width:40px;height:40px;border-radius:50%;background:${c};box-shadow:${st.color === c ? '0 0 0 3px var(--ink)' : 'none'}"></button>`).join('')}</div>
+    <p class="eyebrow" style="margin-top:14px">${CH[st.partner].name} 옷</p><div class="skins">${Object.keys(SKINS).filter(id => SKINS[id].k === st.partner && ownsSkin(id)).map(skinCard).join('')}<button class="skin" id="toShop"><span style="font-size:30px">＋</span><b>스킨 상점</b><small>더 보기</small></button></div>
     <div class="grid2"><button class="btn soft" id="glog">${st.google ? '구글 로그아웃' : '구글로 로그인'}</button><button class="btn coral" id="nks">저장</button></div>`, () => {
     let col = st.color; $$('[data-c]').forEach(b => b.onclick = () => { col = b.dataset.c; $$('[data-c]').forEach(x => x.style.boxShadow = x === b ? '0 0 0 3px var(--ink)' : 'none'); });
     $('#glog').onclick = () => st.google ? G.signOut() : G.signIn();
+    bindSkins(() => { closeModal(); syncMe().then(() => go('plaza')); }); $('#toShop').onclick = () => go('shop');
     $('#nks').onclick = () => { st.nick = $('#nk').value.trim().slice(0, 12) || nick(); st.color = col; save(); closeModal(); syncMe().then(loadPlaza); go('plaza'); };
   });
   const loadPlaza = async () => {
@@ -1290,7 +1335,7 @@ VIEWS.plaza = () => {
 };
 function showAqua(p) {
   const u = p.data || p, fish = Object.entries(u.fish || {}).filter(([id, v]) => v && v.n), all = [...FISH, ...FISH_EXTRA];
-  modal(`<div class="row" style="gap:12px"><img src="${PixelSprite(u.partner || 'maru')}" alt="" style="height:80px;width:auto"><div><h2 style="font-size:21px">${esc(u.name)}님의 수족관</h2><span class="eyebrow">${u.npc ? 'NPC 주민 · ' : ''}물고기 ${fish.length}종 · ${fish.reduce((a, [, v]) => a + v.n, 0)}마리</span></div></div>
+  modal(`<div class="row" style="gap:12px"><img src="${PixelSprite(u.partner || 'maru', u.skin)}" alt="" style="height:80px;width:auto"><div><h2 style="font-size:21px">${esc(u.name)}님의 수족관</h2><span class="eyebrow">${u.npc ? 'NPC 주민 · ' : ''}물고기 ${fish.length}종 · ${fish.reduce((a, [, v]) => a + v.n, 0)}마리</span></div></div>
     ${Aqua.tankHTML(u)}
     <div class="dex">${fish.slice(0, 12).map(([id, v]) => { const f = all.find(x => x.id === id); return f ? `<div>${fishImg(f)}<div>${f.n}</div><small style="color:var(--mute)">${v.n}마리${v.best ? ` · ${v.best}cm` : ''}</small></div>` : ''; }).join('') || '<p class="note">아직 잡은 물고기가 없어요.</p>'}</div>
     <div class="grid2"><button class="btn soft" id="hi2">인사하기</button><button class="btn" id="cx">닫기</button></div>`, () => {
@@ -1309,14 +1354,14 @@ VIEWS.aqua = () => {
       <p class="eyebrow">물고기 ${Object.keys(st.dex).length}종 · ${fishN}마리 · 광장에서 다른 사람이 볼 수 있어요</p>
       ${Aqua.tankHTML(me0, { edit, id: 'tk' })}
       ${edit ? `<p class="note">장식을 끌어서 옮기고, 누른 장식은 아래 '빼기'로 치울 수 있어요.</p><div class="row" style="gap:8px;margin-top:8px"><button class="btn soft" id="rm" ${sel == null ? 'disabled' : ''} style="flex:1;min-height:44px">선택한 장식 빼기</button></div>` : ''}
-      <div class="card"><h3 style="font-size:17px">배경</h3><div class="shelf">${Object.entries(Aqua.THEMES).map(([k, t]) => `<button data-th="${k}" aria-pressed="${a.theme === k}"><span style="width:44px;height:44px;border-radius:12px;background:${t.bg}"></span>${t.n}<small style="color:var(--mute)">${a.themes.includes(k) ? '보유' : '쿠키 ' + t.cost}</small></button>`).join('')}</div></div>
+      <div class="card"><h3 style="font-size:17px">배경</h3><div class="shelf">${Object.entries(Aqua.THEMES).map(([k, t]) => `<button data-th="${k}" aria-pressed="${a.theme === k}"><span style="width:${t.img ? 72 : 44}px;height:44px;border-radius:12px;background:${Aqua.themeBg(k, 1)}"></span>${t.n}<small style="color:var(--mute)">${a.themes.includes(k) ? '보유' : '쿠키 ' + t.cost}</small></button>`).join('')}</div></div>
       <div class="card"><h3 style="font-size:17px">장식 가게</h3><p class="note" style="margin-top:2px">사면 바로 수족관에 놓여요. 최대 20개.</p><div class="shelf">${Object.entries(Aqua.DECOR).map(([k, d]) => `<button data-dc="${k}">${Aqua.decorSVG(k)}${d.n}<small style="color:var(--mute)">쿠키 ${d.cost}</small></button>`).join('')}</div></div>
       <div class="grid2"><button class="btn soft" id="toPlaza">광장으로</button><button class="btn coral" id="sv">저장하고 공유</button></div></div>`;
     $('#ed').onclick = () => { edit = !edit; sel = null; draw(); if (!edit) syncSoon(); };
     $('#toPlaza').onclick = () => go('plaza');
     $('#sv').onclick = async () => { save(); toast((await syncMe()) ? '광장에 내 수족관을 올렸어요' : '저장했어요 (광장 연결은 배포된 사이트에서 돼요)'); };
     $$('[data-th]').forEach(b => b.onclick = async () => { const k = b.dataset.th, t = Aqua.THEMES[k]; if (!a.themes.includes(k)) { if (!await spend(t.cost, `${t.n} 배경 사기`)) return; a.themes.push(k); } a.theme = k; save(); draw(); syncSoon(); });
-    $$('[data-dc]').forEach(b => b.onclick = async () => { if (a.items.length >= 20) return toast('장식은 20개까지 놓을 수 있어요'); const k = b.dataset.dc, d = Aqua.DECOR[k]; if (!await spend(d.cost, `${d.n} 사기`)) return; a.items.push({ k, x: 20 + Math.random() * 60, y: 90 + Math.random() * 8 }); edit = true; sel = a.items.length - 1; save(); draw(); });
+    $$('[data-dc]').forEach(b => b.onclick = async () => { if (a.items.length >= 20) return toast('장식은 20개까지 놓을 수 있어요'); const k = b.dataset.dc, d = Aqua.DECOR[k]; if (!await spend(d.cost, `${d.n} 사기`)) return; const w = Aqua.THEMES[a.theme].w || [0, 0, 100, 100]; a.items.push({ k, x: w[0] + 10 + Math.random() * (w[2] - w[0] - 20), y: w[3] - 1 - Math.random() * 4 }); edit = true; sel = a.items.length - 1; save(); draw(); });
     if ($('#rm')) $('#rm').onclick = () => { if (sel == null) return; a.items.splice(sel, 1); sel = null; save(); draw(); };
     if (edit) {
       const tk = $('#tk');
@@ -1343,18 +1388,269 @@ function misProg(id, n = 1) {
 }
 const misHTML = () => `<div class="mis">${missions().map(m => `<div><span>${m.t}</span><span class="${m.p >= m.goal ? 'done' : ''}">${m.p >= m.goal ? '완료 +10' : `${m.p}/${m.goal}`}</span><i><b style="width:${m.p / m.goal * 100}%"></b></i></div>`).join('')}</div>`;
 
+/* ---------- 스킨 ---------- */
+const SKINS = {
+  'maru-base': { k: 'maru', n: '기본 · 낚시꾼', cost: 0 },
+  'maru-street': { k: 'maru', n: '바시티 스트릿', cost: 30 },
+  'maru-summer': { k: 'maru', n: '여름 휴가', cost: 30 },
+  'maru-cyber': { k: 'maru', n: '네온 사이버', cost: 45 },
+  'maru-halloween': { k: 'maru', n: '할로윈 백작', cost: 40, tag: '시즌' },
+  'maru-xmas': { k: 'maru', n: '겨울 산타', cost: 40, tag: '시즌' },
+  'miho-base': { k: 'miho', n: '기본 · 점술가', cost: 0 },
+  'miho-street': { k: 'miho', n: '스트릿 재킷', cost: 30 },
+  'miho-summer': { k: 'miho', n: '여름 바다', cost: 30 },
+  'miho-cyber': { k: 'miho', n: '네온 사이버', cost: 45 },
+  'miho-witch': { k: 'miho', n: '별빛 마녀', cost: 40, tag: '시즌' },
+  'miho-xmas': { k: 'miho', n: '크리스마스 트리', cost: 40, tag: '시즌' }
+};
+const skinOf = k => { const s = (st.skin || {})[k]; return s && SKINS[`${k}-${s}`] ? s : 'base'; };
+const skinSrc = (k, s) => s && s !== 'base' ? `assets/px/${k}-${s}.png` : `assets/px/${k}.png`;
+const ownsSkin = id => SKINS[id].cost === 0 || (st.skins || []).includes(id);
+function skinCard(id) {
+  const s = SKINS[id], [k, v] = id.split('-'), on = skinOf(k) === v, own = ownsSkin(id);
+  return `<button class="skin${on ? ' on' : ''}" data-skin="${id}" aria-pressed="${on}"><img src="${skinSrc(k, v)}" alt="" loading="lazy"><b>${s.n}</b><small>${on ? '착용 중' : own ? '착용하기' : `${COOKIE(14)} ${s.cost}`}${s.tag ? ` · ${s.tag}` : ''}</small></button>`;
+}
+function bindSkins(rerender) {
+  $$('[data-skin]').forEach(b => b.onclick = async () => {
+    const id = b.dataset.skin, s = SKINS[id], [k, v] = id.split('-');
+    if (!ownsSkin(id)) { if (!await spend(s.cost, `${CH[k].name} 스킨 '${s.n}'`)) return; st.skins = [...(st.skins || []), id]; }
+    st.skin = { ...(st.skin || {}), [k]: v }; save(); toast(`${CH[k].name}: ${s.n} 착용`); syncSoon(); rerender();
+  });
+}
+
+/* ---------- 사주 용어 사전 ---------- */
+const GLOSS = {
+  사주: ['四柱', '태어난 해·달·날·시간, 네 개의 기둥이에요. 기둥마다 글자가 두 개라서 모두 여덟 글자, 그래서 "사주팔자"라고 불러요.'],
+  팔자: ['八字', '사주 네 기둥에 들어 있는 여덟 글자. 내가 타고난 기운의 재료 목록이라고 생각하면 쉬워요.'],
+  년주: ['年柱', '태어난 해의 기둥. 조상·어린 시절, 그리고 사회에서 처음 보이는 인상을 봐요.'],
+  월주: ['月柱', '태어난 달의 기둥. 부모·형제, 청년기, 그리고 내가 자라난 환경과 일하는 방식을 가장 크게 좌우해요.'],
+  일주: ['日柱', '태어난 날의 기둥. 위 글자(일간)가 바로 "나", 아래 글자는 배우자 자리와 속마음이에요.'],
+  시주: ['時柱', '태어난 시간의 기둥. 자녀·노년, 그리고 마음 깊은 곳의 바람을 봐요. 시간을 모르면 비워 두고 여섯 글자로 풀어요.'],
+  일간: ['日干', '태어난 날의 윗글자. 사주에서 "나 자신"을 뜻하는 가장 중요한 글자예요. 나머지 일곱 글자는 모두 일간과의 관계로 해석해요.'],
+  천간: ['天干', '기둥의 윗글자 열 개(갑·을·병·정·무·기·경·신·임·계). 겉으로 드러나는 기운이에요.'],
+  지지: ['地支', '기둥의 아랫글자 열두 개(자·축·인·묘…). 띠 동물과 같아요. 속에 숨은 기운, 환경과 계절을 뜻해요.'],
+  오행: ['五行', '세상을 이루는 다섯 기운: 목(나무)·화(불)·토(흙)·금(쇠)·수(물). 서로 낳아 주고(상생) 누르며(상극) 균형을 맞춰요.'],
+  음양: ['陰陽', '모든 기운의 두 얼굴. 양은 밖으로 뻗고 활발하며, 음은 안으로 모으고 차분해요.'],
+  십신: ['十神', '일간(나)과 다른 글자의 관계를 열 가지 역할로 나눈 것. 나를 돕는 사람, 내가 다루는 돈, 나를 다스리는 규칙처럼 삶의 영역을 보여 줘요.'],
+  비견: ['比肩', '나와 같은 오행·같은 음양. "어깨를 나란히 하는 친구"예요. 자존심과 독립심, 동료와 경쟁자를 뜻해요.'],
+  겁재: ['劫財', '나와 같은 오행·다른 음양. 승부욕과 추진력이 강하지만, 돈이나 기회를 나눠 가져가는 사람을 뜻하기도 해요.'],
+  식신: ['食神', '내가 낳는 기운(같은 음양). 먹고 즐기고 꾸준히 만들어 내는 재능. 여유와 복을 불러와요.'],
+  상관: ['傷官', '내가 낳는 기운(다른 음양). 말솜씨·끼·비판력이 뛰어나요. 규칙에 부딪히기 쉬운 날카로운 재능이에요.'],
+  편재: ['偏財', '내가 다루는 기운(같은 음양). 크게 벌고 크게 쓰는 돈, 사업 감각, 넓은 활동 무대를 뜻해요.'],
+  정재: ['正財', '내가 다루는 기운(다른 음양). 꼬박꼬박 모이는 월급 같은 돈, 성실함과 계획성이에요.'],
+  편관: ['偏官', '나를 누르는 기운(같은 음양). 압박과 시련이지만 이겨 내면 카리스마와 리더십이 돼요. "칠살"이라고도 해요.'],
+  정관: ['正官', '나를 다스리는 기운(다른 음양). 규칙·명예·직장·책임감. 반듯하게 인정받는 힘이에요.'],
+  편인: ['偏印', '나를 낳아 주는 기운(같은 음양). 독특한 직관, 예술·종교·전문 기술 같은 남다른 공부예요.'],
+  정인: ['正印', '나를 낳아 주는 기운(다른 음양). 어머니 같은 보살핌, 학문·자격증·문서 운이에요.'],
+  비겁: ['比劫', '비견과 겁재를 합친 말. 나와 같은 기운, 곧 자아·친구·경쟁이에요.'],
+  식상: ['食傷', '식신과 상관을 합친 말. 내가 밖으로 표현하는 재능과 말, 결과물이에요.'],
+  재성: ['財星', '편재와 정재를 합친 말. 돈, 재물, 결과를 다루는 현실 감각이에요.'],
+  관성: ['官星', '편관과 정관을 합친 말. 직장, 규칙, 책임, 명예예요.'],
+  인성: ['印星', '편인과 정인을 합친 말. 배움, 보살핌, 문서와 자격이에요.'],
+  신강: ['身强', '사주에서 나(일간)를 돕는 기운이 많아 힘이 센 상태. 밀어붙이는 힘이 좋아서, 내 힘을 쓰고 나눌 일을 찾으면 좋아요.'],
+  신약: ['身弱', '나를 돕는 기운이 적은 상태. 약하다는 뜻이 아니라 혼자보다 사람·배움의 도움을 받을 때 더 잘 풀린다는 뜻이에요.'],
+  용신: ['用神', '사주의 균형을 맞춰 주는 가장 고마운 기운. 이 앱에서는 "행운 오행"으로 보여 줘요.'],
+  대운: ['大運', '10년마다 바뀌는 큰 운의 계절. 같은 사주라도 어떤 대운을 지나느냐에 따라 분위기가 달라져요.'],
+  세운: ['歲運', '해마다 바뀌는 운. 대운이 계절이라면 세운은 그해의 날씨예요.'],
+  일진: ['日辰', '그날 하루를 다스리는 간지. 오늘의 운세는 내 일간과 오늘 일진의 관계로 봐요.'],
+  순행: ['順行', '대운이 달력 순서대로 앞으로 흐르는 것. 양년생 남자·음년생 여자는 순행이에요.'],
+  역행: ['逆行', '대운이 거꾸로 흐르는 것. 음년생 남자·양년생 여자는 역행이에요.'],
+  절기: ['節氣', '태양의 위치로 나눈 24계절 마디. 사주의 달은 음력 1일이 아니라 절기(입춘·경칩…)로 바뀌어요.'],
+  입춘: ['立春', '봄이 시작되는 절기(2월 4일 무렵). 사주에서는 새해가 설날이 아니라 입춘에 바뀌어요.'],
+  만세력: ['萬歲曆', '날짜마다 간지를 적어 둔 달력. 사주를 세울 때 쓰는 기본 자료예요.'],
+  지방시: ['地方時', '내가 태어난 곳의 실제 해의 위치로 맞춘 시간. 서울은 표준시보다 약 30분 늦어서 태어난 시간을 보정해요.'],
+  충: ['沖', '두 글자가 정면으로 부딪치는 관계(예: 자와 오). 변화·이동·갈등이 생기기 쉬워요. 나쁘기만 한 게 아니라 정체된 걸 깨기도 해요.'],
+  상생: ['相生', '서로 낳아 주는 흐름: 나무→불→흙→쇠→물→나무.'],
+  상극: ['相剋', '서로 누르는 흐름: 나무는 흙을, 흙은 물을, 물은 불을, 불은 쇠를, 쇠는 나무를 눌러요.']
+};
+const GLOSS_RE = new RegExp(`(${Object.keys(GLOSS).filter(t => t !== '충').sort((a, b) => b.length - a.length).join('|')})|(?<![가-힣])(충)(?=[이을과은·\\s.,)]|$)`, 'g');
+const GLOSS_VIEWS = ['saju', 'story', 'flow', 'year', 'life', 'ohaeng', 'day', 'cal', 'manse', 'compat', 'draw', 'quest'];
+function glossify(root) {
+  if (!root) return; const seen = {};
+  const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement.closest('button,a,input,select,textarea,.term,script,style,svg,.gz,.lab,.tg') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+  const nodes = []; while (tw.nextNode()) nodes.push(tw.currentNode);
+  nodes.forEach(n => {
+    const s = n.nodeValue; GLOSS_RE.lastIndex = 0; if (!GLOSS_RE.test(s)) return; GLOSS_RE.lastIndex = 0;
+    const frag = document.createDocumentFragment(); let last = 0, m;
+    while ((m = GLOSS_RE.exec(s))) { const t = m[1] || m[2], at = m.index + (m[1] ? 0 : m[0].indexOf(t)); if ((seen[t] = (seen[t] || 0) + 1) > 2) continue;
+      frag.append(s.slice(last, at)); const b = document.createElement('button'); b.className = 'term'; b.dataset.term = t; b.textContent = t; frag.append(b); last = at + t.length; }
+    if (!last) return; frag.append(s.slice(last)); n.replaceWith(frag);
+  });
+}
+function explain(t) {
+  const g = GLOSS[t]; if (!g) return;
+  const p = me(); let mine = '';
+  if (p && ['비견', '겁재', '식신', '상관', '편재', '정재', '편관', '정관', '편인', '정인', '비겁', '식상', '재성', '관성', '인성'].includes(t)) {
+    const { P, A } = calc(p), grp = TG_GROUP[t] || t, n = A.gods[grp] || 0;
+    const where = [['년주', P.year], ['월주', P.month], ['시주', P.hour]].filter(([, c]) => c && S.tenGod(P.day.s, c.s) === t).map(([l]) => l);
+    mine = `<p class="body" style="background:var(--line);border-radius:14px;padding:10px 12px"><b>내 사주에서는</b> · ${GLOSS[grp] ? grp : t} 기운이 ${n ? `${n}개 있어요${n >= 3 ? '. 많은 편이라 이 성향이 강하게 드러나요' : ''}` : '없어요. 일부러 키우면 균형이 좋아져요'}.${where.length ? ` ${where.join('·')}의 윗글자가 ${t}이에요.` : ''}</p>`;
+  }
+  if (p && (t === '일간' || t === '일주')) { const { P } = calc(p); mine = `<p class="body" style="background:var(--line);border-radius:14px;padding:10px 12px"><b>내 일간</b> · ${S.ST[P.day.s]}${S.EL[S.stEl(P.day.s)]}, ${S.DAYMASTER[P.day.s][0]}.</p>`; }
+  modal(`<span class="eyebrow">사주 용어 · ${g[0]}</span><h2 style="font-size:26px;margin-top:4px">${t}</h2><p class="body">${g[1]}</p>${mine}
+    <div class="grid2"><button class="btn soft" id="gq">${CH[st.partner || 'miho'].name}에게 더 물어보기</button><button class="btn" id="gc">알겠어요</button></div>`, () => {
+    $('#gc').onclick = closeModal; $('#gq').onclick = () => { closeModal(); Asst.open(`'${t}'가 뭐야? 내 사주에서는 어떤 의미인지 쉽게 알려 줘.`); };
+  });
+}
+document.addEventListener('click', e => { const b = e.target.closest('.term'); if (b) { e.preventDefault(); e.stopPropagation(); explain(b.dataset.term); } }, true);
+function keyTermsCard(p) {
+  const { P, A } = calc(p), order = ['비견', '겁재', '식신', '상관', '편재', '정재', '편관', '정관', '편인', '정인'];
+  const tg = {}; [P.year, P.month, P.hour].filter(Boolean).forEach(c => { const t = S.tenGod(P.day.s, c.s); tg[t] = (tg[t] || 0) + 1; }); [P.year, P.month, P.day, P.hour].filter(Boolean).forEach(c => { const t = S.tenGodBr(P.day.s, c.b); tg[t] = (tg[t] || 0) + 1; });
+  const list = order.filter(t => tg[t]);
+  return `<div class="card"><h3 style="font-size:19px">내 사주 핵심 단어</h3><p class="note" style="margin-top:2px">밑줄 친 단어는 눌러서 뜻을 볼 수 있어요.</p>
+    <div class="kw">${['일간', A.strong ? '신강' : '신약', '용신', ...list].map(t => `<button class="kwi" data-kw="${t}"><b>${t}${tg[t] ? ` <small>×${tg[t]}</small>` : ''}</b><span>${GLOSS[t][1].split('.')[0]}.</span></button>`).join('')}</div></div>`;
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-kw]'); if (b) explain(b.dataset.kw); });
+
+/* ---------- AI 비서 · 상담 ---------- */
+const CHAT_FREE = 3600, CHAT_COST = 2;
+const Asst = {
+  busy: false,
+  init() {
+    if ($('#dock')) return;
+    document.body.insertAdjacentHTML('beforeend', `<button class="dock hidden" id="dock" aria-label="AI 비서 열기"><span class="dav" id="dav"></span><span class="ddot"></span></button>
+      <div class="cap hidden" id="cap" role="status" aria-live="polite"></div>
+      <aside class="asst" id="asst" aria-label="AI 비서" aria-hidden="true">
+        <header class="ah"><span class="aav" id="aav"></span><div style="flex:1;min-width:0"><b id="anm"></b><small id="afree"></small></div>
+          <button class="ib" id="asw" aria-label="파트너 바꾸기">⇄</button><button class="ib" id="ax" aria-label="닫기">${IC.close}</button></header>
+        <div class="alog" id="alog"></div>
+        <div class="aq" id="aq"></div>
+        <form class="af" id="af"><textarea id="ain" rows="1" maxlength="500" placeholder="고민을 적어 보세요"></textarea><button class="btn coral" id="asend" aria-label="보내기">보내기</button></form>
+        <p class="adis">사주 상담은 재미와 자기 성찰을 위한 콘텐츠예요. 위급한 마음이 들면 109(24시간)로 전화해 주세요.</p>
+      </aside><div class="ascrim" id="ascrim"></div>`);
+    $('#dock').onclick = () => this.open(); $('#ax').onclick = () => this.close(); $('#ascrim').onclick = () => this.close();
+    $('#cap').onclick = () => this.open();
+    $('#asw').onclick = () => { st.partner = st.partner === 'maru' ? 'miho' : 'maru'; save(); this.paint(); go(cur, curArg); };
+    $('#af').onsubmit = e => { e.preventDefault(); this.send($('#ain').value); };
+    $('#ain').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); this.send($('#ain').value); } });
+    $('#ain').addEventListener('input', e => { e.target.style.height = 'auto'; e.target.style.height = Math.min(120, e.target.scrollHeight) + 'px'; });
+    setInterval(() => this.tick(), 1000);
+    this.paint();
+  },
+  log() { if (!Array.isArray(st.alog)) st.alog = []; return st.alog; },
+  push(m) { const L = this.log(); L.push({ ...m, ts: Date.now() }); if (L.length > 80) L.splice(0, L.length - 80); save(); if (this.isOpen) this.renderLog(); },
+  free() { const k = dkey(today()); if (!st.chatTime || st.chatTime.day !== k) st.chatTime = { day: k, sec: 0 }; return Math.max(0, CHAT_FREE - st.chatTime.sec); },
+  tick() {
+    if (!this.isOpen || document.hidden || !this.lastAct || Date.now() - this.lastAct > 180e3) return;
+    this.free(); st.chatTime.sec++; if (st.chatTime.sec % 15 === 0) save(); this.paintFree();
+  },
+  paintFree() { const f = this.free(), el = $('#afree'); if (!el) return; el.textContent = f > 0 ? `오늘 무료 상담 ${Math.floor(f / 60)}분 ${String(f % 60).padStart(2, '0')}초 남음` : `무료 시간 끝 · 메시지당 쿠키 ${CHAT_COST}개`; el.classList.toggle('over', f <= 0); },
+  paint() {
+    const k = st.partner || 'miho';
+    $('#dock').classList.toggle('hidden', !st.partner);
+    $('#dav').style.cssText = avStyle(k, 'neutral', 52); $('#aav').style.cssText = avStyle(k, 'smile', 44);
+    $('#anm').textContent = `${CH[k].name} · AI 상담`; this.paintFree();
+    const Q = k === 'maru' ? ['오늘 운세 핵심만!', '이번 달 돈 관리 팁', '일이 안 풀려', '내 사주 쉽게 설명해 줘'] : ['내 사주를 쉽게 풀어 줘', '요즘 연애 고민이 있어', '사람 관계가 힘들어', '올해 조심할 점은?'];
+    $('#aq').innerHTML = Q.map(q => `<button class="chip" data-q="${q}">${q}</button>`).join('');
+    $$('[data-q]').forEach(b => b.onclick = () => this.send(b.dataset.q));
+  },
+  renderLog() {
+    const L = this.log(), box = $('#alog'), k = st.partner || 'miho';
+    box.innerHTML = (L.length ? '' : `<div class="am ai"><span class="who">${CH[k].name}</span>${k === 'maru' ? '킁킁! 나는 마루야. 운세 이야기든 고민이든 편하게 말해 줘!' : '…왔구나. 나는 미호. 네 사주를 곁에 두고, 마음속 이야기를 들어 줄게.'}</div>`) +
+      L.map(m => m.r === 'user' ? `<div class="am me">${esc(m.t)}</div>` : `<div class="am ${m.r}"><span class="who">${CH[m.k].name}${m.r === 'say' ? ' · 안내' : m.off ? ' · 오프라인 상담' : ''}</span>${esc(m.t)}</div>`).join('');
+    box.scrollTop = box.scrollHeight;
+  },
+  open(prefill) {
+    this.init(); this.isOpen = true; this.lastAct = Date.now(); this.paint(); this.renderLog();
+    $('#asst').classList.add('on'); $('#asst').setAttribute('aria-hidden', 'false'); $('#ascrim').classList.add('on'); $('#cap').classList.add('hidden');
+    if (prefill) this.send(prefill); else setTimeout(() => $('#ain').focus({ preventScroll: true }), 250);
+  },
+  close() { this.isOpen = false; $('#asst').classList.remove('on'); $('#asst').setAttribute('aria-hidden', 'true'); $('#ascrim').classList.remove('on'); save(); },
+  onSpeak(k, text) {
+    if (!text || text === this._last) return; this._last = text;
+    const L = this.log(), prev = L[L.length - 1];
+    if (!(prev && prev.t === text)) this.push({ r: 'say', k, t: text });
+    if (this.isOpen) return;
+    const inView = [...document.querySelectorAll('#bub,#gbub')].some(e => e.offsetParent && e.textContent.includes(text.slice(0, 12)));
+    if (inView || !st.partner) return;
+    const c = $('#cap'); c.innerHTML = `<b>${CH[k].name}</b>${esc(text)}`; c.classList.remove('hidden'); c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop');
+    clearTimeout(this._ct); this._ct = setTimeout(() => c.classList.add('hidden'), 2600 + text.length * 70);
+  },
+  context() {
+    const p = me(); if (!p) return '';
+    try {
+      const { P, A } = calc(p), t = today(), f = S.dayFortune(p, P, A, t), pl = [['년', P.year], ['월', P.month], ['일', P.day], ['시', P.hour]].filter(([, c]) => c).map(([l, c]) => `${l}주 ${c.k}(${c.h})`).join(', ');
+      return `이름 ${p.name}, ${p.gender === 'M' ? '남' : '여'}, 양력 ${p.sy}.${p.sm}.${p.sd}${p.timeKnown ? ` ${p.h}시` : ' (시간 모름)'}\n사주: ${pl}\n일간: ${S.ST[P.day.s]}${S.EL[S.stEl(P.day.s)]} — ${S.DAYMASTER[P.day.s][0]}. ${S.DAYMASTER[P.day.s][1]}\n오행 개수(목화토금수): ${A.cnt.join('/')} · ${A.strong ? '신강' : '신약'} · 행운 오행 ${S.EL[A.lucky]}\n십신 분포: ${Object.entries(A.gods).map(([g, n]) => g + n).join(', ')}\n오늘(${t.y}.${t.m}.${t.d}) 운세: ${f.key} ${f.total}점, ${f.text} 조언: ${f.advice} (애정 ${f.scores.애정}, 재물 ${f.scores.재물}, 일 ${f.scores['일·공부']}, 관계 ${f.scores.관계})`;
+    } catch (e) { return ''; }
+  },
+  offline(k, q) {
+    const p = me(), M = k === 'maru';
+    if (/죽고|자살|자해|사라지고 싶/.test(q)) return M ? '킁… 그 말은 그냥 넘길 수가 없어. 지금 많이 힘들구나. 혼자 버티지 말고 109(자살예방상담전화, 24시간)에 꼭 전화해 줘. 급하면 112나 119야. 나도 여기 있을게.' : '…그 마음, 많이 무거웠겠다. 지금 바로 109(24시간 상담)에 전화해서 이야기해 줘. 위급하면 119야. 너는 혼자가 아니야.';
+    if (!p) return M ? '킁킁! 아직 네 생년월일을 몰라. 메뉴에서 내 정보를 넣어 주면 사주에 맞춰 이야기해 줄게!' : '…아직 네 사주를 몰라. 내 정보에서 생년월일을 알려 주면, 별자리를 읽듯 풀어 줄게.';
+    const { P, A } = calc(p), t = today(), f = S.dayFortune(p, P, A, t), dm = `${S.ST[P.day.s]}${S.EL[S.stEl(P.day.s)]}`;
+    const topic = /연애|사랑|애인|짝|썸|결혼|이별|헤어/.test(q) ? '애정' : /돈|금전|재물|월급|투자|주식|코인|부자|저축/.test(q) ? '재물' : /일|직장|회사|이직|취업|공부|시험|합격|진로/.test(q) ? '일·공부' : /사람|관계|친구|가족|동료|부모/.test(q) ? '관계' : /사주|일간|성격|나는 어떤|풀어/.test(q) ? 'me' : /올해|내년|이번 달|이달|조심/.test(q) ? 'time' : 'day';
+    const sc = f.scores[topic], lv = sc >= 80 ? '아주 좋아' : sc >= 66 ? '괜찮은 편이야' : sc >= 52 ? '보통이야' : '조금 조심할 때야';
+    const tip = { 애정: '마음은 말로 꺼내야 전해져. 오늘 짧은 안부 하나 보내 봐.', 재물: '큰 결정은 하루 미루고, 오늘은 지출 하나만 정리해 봐.', '일·공부': '할 일을 세 개로 줄이고 제일 쉬운 것부터 끝내 봐.', 관계: '먼저 들어 주는 쪽이 이기는 날이야. 판단은 잠깐 미뤄 둬.' };
+    let body;
+    if (topic === 'me') body = `네 일간은 ${dm}, ${S.DAYMASTER[P.day.s][0]}야. ${S.DAYMASTER[P.day.s][1]} 지금 사주는 ${A.strong ? '신강, 즉 내 힘이 센 편이라 직접 부딪쳐 풀어 갈 때 잘 돼' : '신약, 즉 혼자보다 사람과 배움의 도움을 받을 때 잘 풀려'}. 행운 오행은 ${S.EL[A.lucky]}이야.`;
+    else if (topic === 'time') body = `조심할 날은 운세 달력에서 '!' 표시로 미리 볼 수 있어. 오늘은 ${f.key}(${f.total}점)이고, ${f.advice}`;
+    else if (topic === 'day') body = `오늘 너는 '${f.key}', ${f.total}점이야. ${f.text} ${f.advice}`;
+    else body = `오늘 ${topic === '일·공부' ? '일과 공부' : topic}운은 ${sc}점, ${lv}. ${dm} 일간인 너에게 오늘 일진은 ${f.tg}의 기운이거든. ${tip[topic]}`;
+    return (M ? '킁킁, ' : '…') + body + (M ? ' 같이 힘내자!' : ' 천천히, 네 속도로.');
+  },
+  async send(text) {
+    text = String(text || '').trim(); if (!text || this.busy) return;
+    if (!st.partner) { toast('먼저 파트너를 골라 주세요'); return; }
+    if (this.free() <= 0 && !await spend(CHAT_COST, `AI 상담 메시지 (무료 1시간 이후)`)) return;
+    this.lastAct = Date.now(); $('#ain').value = ''; $('#ain').style.height = 'auto';
+    const k = st.partner; this.push({ r: 'user', t: text }); this.busy = true; $('#asend').disabled = true;
+    const box = $('#alog'); box.insertAdjacentHTML('beforeend', `<div class="am ai typing" id="atyp"><span class="who">${CH[k].name}</span><span class="dots"><i></i><i></i><i></i></span></div>`); box.scrollTop = box.scrollHeight;
+    const hist = this.log().filter(m => m.r === 'user' || m.r === 'ai').slice(-12).map(m => ({ role: m.r === 'user' ? 'user' : 'assistant', content: m.t }));
+    let out = '', off = false;
+    try {
+      const r = await fetch('/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ partner: k, messages: hist, context: this.context() }) });
+      if (!r.ok || !r.body) throw new Error('ai ' + r.status);
+      const rd = r.body.getReader(), dec = new TextDecoder(), el = $('#atyp');
+      for (;;) { const { done, value } = await rd.read(); if (done) break; out += dec.decode(value, { stream: true }); if (el) { el.classList.remove('typing'); el.innerHTML = `<span class="who">${CH[k].name}</span>${esc(out)}`; box.scrollTop = box.scrollHeight; } }
+      if (!out.trim()) throw new Error('empty');
+    } catch (e) { out = this.offline(k, text); off = true; }
+    $('#atyp') && $('#atyp').remove();
+    this.push({ r: 'ai', k, t: out.trim(), off }); this._last = out.trim().slice(0, 160);
+    this.busy = false; $('#asend').disabled = false; this.lastAct = Date.now(); this.paintFree();
+    if (st.voice.on) V.speak(k, out.trim().slice(0, 160));
+  }
+};
+Asst.init();
+/* ---------- 매일 출석 보상 ---------- */
+const DAILY = 10;
+function dailyReward() {
+  if (!st.partner || !me() || $('.modal')) return;
+  const t = today(), k = dkey(t); if (st.daily && st.daily.day === k) return;
+  const y = new Date(t.y, t.m - 1, t.d - 1), yk = dkey({ y: y.getFullYear(), m: y.getMonth() + 1, d: y.getDate() });
+  const streak = st.daily && st.daily.day === yk ? (st.daily.streak || 1) + 1 : 1;
+  st.daily = { day: k, streak, total: ((st.daily && st.daily.total) || 0) + 1 }; st.cookies += DAILY; save(); try { header(); } catch (e) {}
+  const pk = st.partner, wk = ((streak - 1) % 7);
+  modal(`<div style="text-align:center"><span class="av" style="${avStyle(pk, 'smile', 88)};display:inline-block;border-radius:50%"></span>
+    <span class="eyebrow" style="display:block;margin-top:8px">매일 출석 보상 · ${streak}일 연속</span>
+    <h2 style="font-size:26px;margin-top:4px;display:flex;gap:6px;justify-content:center;align-items:center">${COOKIE(28)} 포춘쿠키 +${DAILY}</h2>
+    <div class="dly">${Array.from({ length: 7 }, (_, i) => `<span class="${i <= wk ? 'got' : ''} ${i === wk ? 'now' : ''}">${i <= wk ? COOKIE(16) : '·'}<b>${i + 1}일</b></span>`).join('')}</div>
+    <p class="body">${pk === 'maru' ? '킁킁! 오늘도 왔구나. 쿠키 챙겨 가!' : '…오늘도 와 줬네. 작은 행운을 건넬게.'}</p>
+    <button class="btn coral block" id="dok" style="margin-top:12px">받기 · 지금 ${st.cookies}개</button></div>`, () => { $('#dok').onclick = closeModal; });
+  V.speak(pk, pk === 'maru' ? '킁킁! 출석 보상, 포춘쿠키 열 개야!' : '…출석 보상이야. 포춘쿠키 열 개.');
+}
+setTimeout(dailyReward, 1200);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) setTimeout(dailyReward, 600); });
+{ let gq = 0; new MutationObserver(() => { if (!GLOSS_VIEWS.includes(cur) || gq) return; gq = requestAnimationFrame(() => { gq = 0; glossify($('#view')); }); }).observe($('#view'), { childList: true, subtree: true }); }
+
 /* ---------- 상점 ---------- */
 VIEWS.shop = () => {
   const packs = [['포춘쿠키 30개', '₩1,900'], ['포춘쿠키 80개', '₩4,400'], ['포춘쿠키 200개', '₩9,900']];
-  const prem = [['평생사주 리포트 PDF', '파트너가 읽어 주는 긴 리포트', '₩3,900'], ['1:1 음성 상담 20분', '파트너와 실시간 음성 상담', '₩5,900'], ['파트너 겨울 의상', '마루·미호 새 옷과 전용 대사', '₩2,500'], ['광고 없이 보기', '한 달 동안 광고 제거', '₩1,500']];
+  const prem = [['평생사주 리포트 PDF', '파트너가 읽어 주는 긴 리포트', '₩3,900'], ['1:1 음성 상담 20분', '파트너와 실시간 음성 상담', '₩5,900'], ['파트너 전용 대사 팩', '스킨별 새 대사와 반응', '₩2,500'], ['광고 없이 보기', '한 달 동안 광고 제거', '₩1,500']];
   const row = (a, b, btn) => `<div class="row between" style="padding:12px 0;border-top:1px solid var(--line);margin-top:10px;gap:12px"><span>${a}${b ? `<br><small style="color:var(--mute)">${b}</small>` : ''}</span>${btn}</div>`;
   $('#view').innerHTML = `<div class="hero2" style="padding-top:12px"><img src="assets/hero/10.webp" alt=""></div><h1 class="ttl">상점</h1><div class="wrap">
     <div class="card"><div class="row between"><h3 style="font-size:19px">포춘쿠키 충전</h3><span class="chip">${COOKIE()}${st.cookies}</span></div>${packs.map(([n, p]) => row(n, '', `<button class="btn soft" data-pay="${n}" style="min-height:44px;flex:none">${p}</button>`)).join('')}</div>
+    <div class="card"><div class="row between"><h3 style="font-size:19px">캐릭터 스킨</h3><span class="eyebrow">광장에서 입고 다녀요</span></div>
+      ${['maru', 'miho'].map(k => `<p class="eyebrow" style="margin-top:12px">${CH[k].name}${st.partner === k ? ' · 지금 파트너' : ''}</p><div class="skins">${Object.keys(SKINS).filter(id => SKINS[id].k === k).map(skinCard).join('')}</div>`).join('')}</div>
+    <div class="card"><div class="row between"><h3 style="font-size:19px">수족관 테마</h3><span class="eyebrow">광장 친구들도 볼 수 있어요</span></div>
+      <div class="skins">${Object.entries(Aqua.THEMES).filter(([, t]) => t.img).map(([k, t]) => { ensureId(); const own = st.aqua.themes.includes(k), on = st.aqua.theme === k; return `<button class="skin aqt${on ? ' on' : ''}" data-aqt="${k}" aria-pressed="${on}"><span class="aqi" style="background:${Aqua.themeBg(k, 1)}"></span><b>${t.n}</b><small>${on ? '사용 중' : own ? '적용하기' : `${COOKIE(14)} ${t.cost}`}</small></button>`; }).join('')}</div></div>
     <div class="card"><h3 style="font-size:19px">쿠키로 사기</h3>${row('미끼 10개', `지금 ${st.bait}개 · 매일 5개 무료 충전`, `<button class="btn soft" id="bb" style="min-height:44px;flex:none">${COOKIE(18)} ${COST.bait}</button>`)}</div>
     <div class="card"><h3 style="font-size:19px">프리미엄</h3>${prem.map(([n, d, p]) => row(n, d, `<button class="btn soft" data-pay="${n}" style="min-height:44px;flex:none">${p}</button>`)).join('')}</div>
     <p class="note">가격은 기획용 예시예요. 결제는 데모라 실제로 청구되지 않아요.</p></div>`;
   $$('[data-pay]').forEach(b => b.onclick = () => { const m = b.dataset.pay.match(/(\d+)개/); if (m) { st.cookies += +m[1]; save(); toast(`데모 결제: 포춘쿠키 +${m[1]}`); go('shop'); } else toast('데모: 실제 앱에서는 결제창이 열려요'); });
   $('#bb').onclick = async () => { if (await spend(COST.bait, '미끼 10개')) { st.bait += 10; save(); go('shop'); } };
+  bindSkins(() => go('shop'));
+  $$('[data-aqt]').forEach(b => b.onclick = async () => { const k = b.dataset.aqt, t = Aqua.THEMES[k], a = st.aqua; if (!a.themes.includes(k)) { if (!await spend(t.cost, `수족관 테마 '${t.n}'`)) return; a.themes.push(k); }
+    const w = t.w; a.items.forEach(it => { it.x = Math.max(w[0] + 4, Math.min(w[2] - 4, it.x)); it.y = Math.max(w[1] + 20, Math.min(w[3], it.y)); });
+    a.theme = k; save(); syncSoon(); toast(`수족관이 '${t.n}'(으)로 바뀌었어요`); go('aqua'); });
 };
 
 /* ---------- 설정 ---------- */

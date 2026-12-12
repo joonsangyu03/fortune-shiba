@@ -1,9 +1,10 @@
 /* 포춘시바 · 도트 광장(호숫가) + 수족관 */
 (function (g) {
 /* ---------- 도트 캐릭터 (사용자 제공 픽셀 아트) ---------- */
-const SPR = {};
-['maru', 'miho'].forEach(k => { const im = new Image(); im.src = `assets/px/${k}.png`; SPR[k] = im; });
-const spriteURL = (kind) => `assets/px/${kind === 'miho' ? 'miho' : 'maru'}.png`;
+const SPR = {}, SKIN_OK = /^(base|street|summer|cyber|halloween|xmas|witch)$/;
+const spriteURL = (kind, skin) => { const k = kind === 'miho' ? 'miho' : 'maru'; return skin && skin !== 'base' && SKIN_OK.test(skin) ? `assets/px/${k}-${skin}.png` : `assets/px/${k}.png`; };
+const getSpr = (kind, skin) => { const u = spriteURL(kind, skin); if (!SPR[u]) { const im = new Image(); im.onerror = () => { SPR[u] = getSpr(kind); }; im.src = u; SPR[u] = im; } return SPR[u]; };
+getSpr('maru'); getSpr('miho');
 
 /* ---------- 날짜별 광장 장면 (좌표는 배경 이미지 기준 %) ---------- */
 const SCENES = {
@@ -44,7 +45,7 @@ class Plaza {
     this.bg = new Image(); this.bg.src = `assets/plaza/${this.key}.webp`;
     this.people = []; this.t = 0; this.emotes = []; this.cam = { x: 0, y: 0 };
     const [sx, sy] = this.sc.spawn;
-    this.me = { id: o.me.id, name: o.me.name, kind: o.me.partner, color: o.me.color, x: sx / 100 * IW, y: sy / 100 * IH, tx: null, ty: null, dir: 1, mine: true, online: true };
+    this.me = { id: o.me.id, name: o.me.name, kind: o.me.partner, skin: o.me.skin, color: o.me.color, x: sx / 100 * IW, y: sy / 100 * IH, tx: null, ty: null, dir: 1, mine: true, online: true };
     this.resize(); this.snapCam();
     cv.addEventListener('pointerdown', this.down = e => { const r = this.cv.getBoundingClientRect(); this.tap((e.clientX - r.left) / this.k + this.cam.x, (e.clientY - r.top) / this.k + this.cam.y); });
     this.ro = new ResizeObserver(() => { this.resize(); this.snapCam(); }); this.ro.observe(cv);
@@ -70,9 +71,9 @@ class Plaza {
   setPeople(list) {
     const old = new Map(this.people.map(p => [p.id, p]));
     this.people = list.filter(u => u.id !== this.me.id).slice(0, 30).map(u => {
-      const o = old.get(u.id); if (o) return Object.assign(o, { name: u.name, kind: u.partner, color: u.color, data: u, online: u.online });
+      const o = old.get(u.id); if (o) return Object.assign(o, { name: u.name, kind: u.partner, skin: u.skin, color: u.color, data: u, online: u.online });
       const [x, y] = this.spot();
-      return { id: u.id, name: u.name, kind: u.partner, color: u.color, data: u, online: u.online, npc: u.npc, x, y, tx: null, ty: null, dir: Math.random() < .5 ? 1 : -1, wait: Math.random() * 3 };
+      return { id: u.id, name: u.name, kind: u.partner, skin: u.skin, color: u.color, data: u, online: u.online, npc: u.npc, x, y, tx: null, ty: null, dir: Math.random() < .5 ? 1 : -1, wait: Math.random() * 3 };
     });
   }
   near(p, x, y) { return Math.abs(p.x - x) < 11 && y > p.y - SH && y < p.y + 3; }
@@ -112,7 +113,7 @@ class Plaza {
     const all = [...this.people, this.me].sort((a, b) => a.y - b.y);
     c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high';
     all.forEach(p => {
-      const im = SPR[p.kind === 'miho' ? 'miho' : 'maru']; if (!im.complete || !im.naturalWidth) return;
+      const im = getSpr(p.kind, p.skin); if (!im.complete || !im.naturalWidth) return;
       const h = SH, w = h * im.naturalWidth / im.naturalHeight, bob = p.walk ? Math.abs(Math.sin(this.t * 10 + (p.x % 7))) * 1.6 : Math.sin(this.t * 2 + (p.x % 5)) * .3;
       c.fillStyle = 'rgba(0,0,0,.22)'; c.beginPath(); c.ellipse(p.x, p.y, 8, 2.6, 0, 0, 7); c.fill();
       if (p.color) { c.strokeStyle = p.color; c.lineWidth = .9; c.beginPath(); c.ellipse(p.x, p.y, 9, 3, 0, 0, 7); c.stroke(); }
@@ -149,8 +150,20 @@ const THEMES = {
   clear: { n: '맑은 물', cost: 0, bg: 'linear-gradient(#bdf0ff,#5cc8ef 60%,#2f9fe0)' },
   sunset: { n: '노을 바다', cost: 10, bg: 'linear-gradient(#ffd6a8,#ff9eb0 45%,#8f7fe0)' },
   night: { n: '별밤 바다', cost: 15, bg: 'radial-gradient(circle at 30% 20%,#ffffff22 0 1px,transparent 2px) 0 0/22px 22px,linear-gradient(#1b2a5a,#123a7a 60%,#0b2a5a)' },
-  jade: { n: '비취 연못', cost: 10, bg: 'linear-gradient(#d6f7df,#7fd9b0 55%,#2fa98a)' }
+  jade: { n: '비취 연못', cost: 10, bg: 'linear-gradient(#d6f7df,#7fd9b0 55%,#2fa98a)' },
+  // 일러스트 수족관: w = 물고기가 헤엄치는 물 영역(%) [x0, y0, x1, y1]
+  forest: { n: '숲속 물방울', cost: 20, img: 1, w: [21, 27, 80, 82] },
+  hanok: { n: '달밤 한옥 어항', cost: 25, img: 1, w: [7, 30, 94, 74] },
+  gumball: { n: '여름 뽑기 어항', cost: 20, img: 1, w: [18, 14, 84, 70] },
+  cloudshell: { n: '구름 진주 조개', cost: 25, img: 1, w: [19, 16, 77, 80] },
+  porthole: { n: '잠수함 창문', cost: 25, img: 1, w: [19, 12, 82, 78] },
+  wizard: { n: '마법사의 유리병', cost: 30, img: 1, w: [21, 26, 78, 80] },
+  atlantis: { n: '잃어버린 아틀란티스', cost: 30, img: 1, w: [13, 14, 87, 66] },
+  ice: { n: '오로라 얼음 수조', cost: 30, img: 1, w: [23, 18, 81, 72] },
+  robot: { n: '네온 로봇 어항', cost: 30, img: 1, w: [18, 16, 82, 72] },
+  space: { n: '우주 정거장 구체', cost: 35, img: 1, w: [13, 14, 79, 82] }
 };
+const themeBg = (k, small) => { const t = THEMES[k] || THEMES.clear; return t.img ? `url(assets/aqua/${k}${small ? '-s' : ''}.webp) center/cover` : t.bg; };
 const DECOR = {
   rock: { n: '조약돌', cost: 3, svg: '<ellipse cx="30" cy="40" rx="26" ry="14" fill="#9aa7b5"/><ellipse cx="22" cy="34" rx="10" ry="6" fill="#c7d0da"/>' },
   weed: { n: '수초', cost: 3, svg: '<path d="M20 60c-6-16 8-22 0-40M30 60c8-18-6-26 4-48M40 60c-4-14 8-20 2-34" stroke="#2fbf71" stroke-width="5" fill="none" stroke-linecap="round"/>' },
@@ -163,16 +176,16 @@ const DECOR = {
 };
 const decorSVG = k => `<svg viewBox="0 0 60 60" aria-hidden="true">${(DECOR[k] || DECOR.rock).svg}</svg>`;
 function tankHTML(u, opt = {}) {
-  const th = THEMES[(u.aqua && u.aqua.theme) || 'clear'] || THEMES.clear;
+  const tk = THEMES[u.aqua && u.aqua.theme] ? u.aqua.theme : 'clear', th = THEMES[tk], w = th.w || [0, 0, 100, 100];
   const fish = Object.entries(u.fish || {}).filter(([id, v]) => v && v.n > 0 && (g.FISH || []).concat(g.FISH_EXTRA || []).some(f => f.id === id && f.r));
   const items = (u.aqua && u.aqua.items) || [];
-  return `<div class="tank${opt.edit ? ' edit' : ''}" style="background:${th.bg}" id="${opt.id || ''}">
-    <div class="sand"></div>
+  const swim = fish.flatMap(([id, v]) => Array.from({ length: Math.min(2, v.n) }, () => { const sec = 9 + Math.random() * 9, top = 8 + Math.random() * 60, del = -Math.random() * sec; return `<img class="swim" src="assets/fish/${id}.webp" alt="" style="top:${top}%;animation-duration:${sec}s;animation-delay:${del}s;width:${(th.img ? 40 : 54) + Math.random() * 20}px">`; })).join('');
+  return `<div class="tank${opt.edit ? ' edit' : ''}${th.img ? ' img' : ''}" style="background:${themeBg(tk)}" id="${opt.id || ''}">
+    ${th.img ? '' : '<div class="sand"></div>'}
+    <div class="water" style="left:${w[0]}%;top:${w[1]}%;width:${w[2] - w[0]}%;height:${w[3] - w[1]}%">${swim}${Array.from({ length: 6 }, (_, i) => `<i class="abub" style="left:${8 + i * 16}%;animation-delay:${-i * 1.1}s"></i>`).join('')}</div>
     ${items.map((it, i) => `<div class="dec" data-i="${i}" style="left:${it.x}%;top:${it.y}%;transform:translate(-50%,-100%) scale(${it.s || 1})">${decorSVG(it.k)}</div>`).join('')}
-    ${fish.flatMap(([id, v]) => Array.from({ length: Math.min(2, v.n) }, (_, k) => { const sec = 9 + Math.random() * 9, top = 12 + Math.random() * 52, del = -Math.random() * sec; return `<img class="swim" src="assets/fish/${id}.webp" alt="" style="top:${top}%;animation-duration:${sec}s;animation-delay:${del}s;width:${54 + Math.random() * 22}px">`; })).join('')}
     ${fish.length ? '' : `<div class="empty">${opt.edit ? '연못에서 물고기를 낚으면 여기서 헤엄쳐요' : '아직 물고기가 없어요'}</div>`}
-    ${Array.from({ length: 8 }, (_, i) => `<i class="abub" style="left:${8 + i * 12}%;animation-delay:${-i * .9}s"></i>`).join('')}
   </div>`;
 }
-g.Plaza = Plaza; g.PixelSprite = spriteURL; g.Aqua = { THEMES, DECOR, decorSVG, tankHTML };
+g.Plaza = Plaza; g.PixelSprite = spriteURL; g.Aqua = { THEMES, DECOR, decorSVG, tankHTML, themeBg };
 })(window);
