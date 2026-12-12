@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>포춘시바</title>
+<meta name="claude:search" content="시바 가면 소년 마루와 구미호 가면 소녀 미호가 안내하는 밝은 색감의 모바일 사주 앱 프로토타입. 열 장의 일러스트 랜딩을 세로로 넘기며 오늘의 운세 뽑기, 오행, 별빛 사주, 운의 흐름, 신년운세, 궁합, 평생사주, 사주 이야기, 사주모험을 열고, 밝은 수중 연못에서 물고기를 탭해 던지고 꾹 눌러 감는 낚시 게임으로 포춘쿠키를 모은다. 파트너를 골라 목소리와 표정으로 이야기를 듣는다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=Josefin+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f7fb,#0e1016);--card:light-dark(#ffffff,#191c25);--ink:light-dark(#1a1c25,#f3f4f8);--mute:light-dark(#7c8194,#9aa0b3);--line:light-dark(#eceef4,#262a36);--coral:#ff6b4a;--sun:#ffc93d;--sea:#2f80ff;--mint:light-dark(#e3f8ee,#173d30);--lav:light-dark(#efeaff,#2c2752);--peach:light-dark(#fff0e8,#47302a);--sky:light-dark(#e6f2ff,#17345a);--lemon:light-dark(#fff7d6,#47401c);--sh:0 1px 2px #1018280a,0 8px 24px #1018280f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Pretendard Variable",Pretendard,system-ui,sans-serif;letter-spacing:-.01em;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0}
+:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
+h1,h2,h3{font-weight:700;margin:0;line-height:1.25;letter-spacing:-.025em}
+.en{font-family:"Josefin Sans",sans-serif;letter-spacing:.28em;font-weight:400}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#app{max-width:480px;margin:0 auto;min-height:100%;position:relative;background:var(--bg)}
+@media(min-width:520px){body{background:radial-gradient(circle at 20% 15%,#bfe6ff,transparent 45%),radial-gradient(circle at 85% 85%,#ffe0c9,transparent 45%),var(--bg)}#app{box-shadow:0 0 70px #2b25401f}}
+.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px)}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:99px;background:var(--card);box-shadow:var(--sh);font-size:15px;font-weight:600}
+.chip svg{width:20px;height:20px}
+.ib{width:44px;height:44px;display:grid;place-items:center;border-radius:50%}.ib svg{width:22px;height:22px}
+.ptog{display:inline-flex;gap:2px;padding:3px;border-radius:99px;background:var(--line)}
+.ptog button{display:flex;align-items:center;gap:6px;min-height:40px;padding:0 12px 0 4px;border-radius:99px;font-size:14px;color:var(--mute)}
+.ptog button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 2px 8px #2b25401a}
+.av{flex:none;border-radius:50%;background-repeat:no-repeat;background-color:var(--lemon);box-shadow:inset 0 0 0 2px #fff}
+main{padding-bottom:84px}
+.tabs{position:fixed;bottom:0;left:50%;translate:-50% 0;width:min(480px,100%);z-index:30;display:grid;grid-template-columns:repeat(4,1fr);padding:4px 10px calc(6px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+.tabs button{display:grid;justify-items:center;gap:0;min-height:54px;font-size:13px;color:var(--mute)}
+.tabs svg{width:24px;height:24px}
+.tabs button[aria-current=page]{color:var(--ink)}.tabs button[aria-current=page] svg{color:var(--coral)}
+.hidden{display:none!important}
+</style>
+<div id="app">
+<header class="top hidden" id="top"></header>
+
+<style>
+.feed{height:calc(100dvh - 64px);overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain}
+.slide{position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;overflow:hidden;container-type:size}
+.slide .blur{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(28px) saturate(1.2);opacity:.85}
+.frame{position:relative;width:min(100cqw,calc((100cqh - 62px)*941/1672));aspect-ratio:941/1672;border-radius:0 0 18px 18px;overflow:hidden}
+.strip{position:relative;z-index:2;width:min(100cqw,100%);height:56px;display:flex;align-items:center;gap:8px;padding:0 10px}
+.strip .pf{flex:none;display:flex;align-items:center;gap:6px;min-height:46px;padding:3px 12px 3px 3px;border-radius:99px;background:#ffffffeb;color:#2b2540;box-shadow:0 4px 14px #0002;font-size:14px}
+.strip .rd{flex:1;display:flex;align-items:center;gap:6px;min-height:46px;padding:0 14px;border-radius:99px;background:#ffffffd9;color:#2b2540;font-size:14px;box-shadow:0 4px 14px #0002;overflow:hidden}
+.strip .rd span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.strip .rd svg{flex:none;width:18px;height:18px;color:var(--coral)}
+.frame img{width:100%;height:100%;display:block}
+.hs{position:absolute;border-radius:18px;transition:background .2s,box-shadow .2s}
+.hs:hover,.hs:focus-visible{background:#ffffff26;box-shadow:0 0 0 2px #ffffffaa}
+.hs:active{background:#ffffff40}
+.reader{position:absolute;left:50%;translate:-50% 0;bottom:3%;z-index:3;display:flex;align-items:center;gap:8px;padding:5px 14px 5px 5px;border-radius:99px;background:#ffffffe6;color:#2b2540;font-size:14px;box-shadow:0 6px 20px #0000002a;opacity:0;transition:opacity .4s,transform .4s;transform:translateY(8px);pointer-events:none;max-width:92%}
+.slide.seen .reader{opacity:1;transform:none}
+.reader span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pfab{position:fixed;left:max(10px,calc(50% - 230px));bottom:76px;z-index:5;display:flex;align-items:center;gap:6px;padding:4px 14px 4px 4px;border-radius:99px;background:#ffffffeb;color:#2b2540;box-shadow:0 6px 18px #0003;font-size:14px}
+.swipe{position:absolute;right:10px;top:50%;translate:0 -50%;display:grid;gap:6px;z-index:4}
+.swipe i{width:6px;height:6px;border-radius:50%;background:#ffffff88}.swipe i.on{background:#fff;height:18px;border-radius:9px}
+</style>
+
+<style>
+.hero2{position:relative;padding:0 12px}
+.hero2 img{display:block;width:100%;height:auto;border-radius:24px;box-shadow:var(--sh)}
+.hero2 .back{position:absolute;left:22px;top:10px;z-index:2;background:#ffffffe6;color:#1a1c25;box-shadow:0 4px 14px #0002}
+.ttl{font-size:26px;margin:18px 16px 2px}
+.talk{display:flex;gap:10px;align-items:flex-start;padding:10px 16px 0;position:relative;z-index:3}
+.talk .av{width:64px;height:64px;transition:transform .3s}
+.talk .av.fx{animation:pop .5s ease}
+@keyframes pop{40%{transform:scale(1.12) rotate(-4deg)}}
+.bub{flex:1;position:relative;background:var(--card);border-radius:6px 18px 18px 18px;padding:10px 14px 12px;cursor:pointer;min-height:64px;box-shadow:var(--sh)}
+.bub b{display:block;font-size:13px;color:var(--coral);font-weight:400}
+.bub p{margin:0;font-size:16px;line-height:1.55}
+.bub .more{position:absolute;right:12px;bottom:6px;font-size:13px;color:var(--mute)}
+.bub.done .more{display:none}
+</style>
+
+<main id="view"></main>
+<nav class="tabs hidden" id="tabs" aria-label="메뉴"></nav>
+
+<style>
+.wrap{padding:0 16px}
+.card{background:var(--card);border-radius:20px;padding:18px;margin-top:12px;box-shadow:var(--sh)}
+.eyebrow{font-size:13px;color:var(--mute)}
+.big{font:300 60px/1 "Josefin Sans",sans-serif}
+.row{display:flex;align-items:center;gap:10px}.between{justify-content:space-between}
+.bars{display:grid;gap:10px;margin-top:14px}
+.bar{display:grid;grid-template-columns:64px 1fr 34px;align-items:center;gap:10px;font-size:14px}
+.bar i{display:block;height:10px;border-radius:9px;background:var(--line);overflow:hidden}
+.bar i b{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#7fd3ff,var(--coral))}
+.bar span:last-child{text-align:right;font-family:"Josefin Sans";color:var(--mute)}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pill{font-size:14px;padding:6px 12px;border-radius:99px;background:var(--peach)}
+.pill.l{background:var(--lav)}.pill.m{background:var(--mint)}.pill.s{background:var(--sky)}.pill.y{background:var(--lemon)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 20px;border-radius:14px;background:var(--ink);color:var(--bg);font-size:16px;font-weight:600}
+.btn.soft{background:var(--line);color:var(--ink)}
+.btn.coral{background:var(--coral);color:#fff}
+.btn.sea{background:var(--sea);color:#fff}
+.btn.block{width:100%}.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn svg{width:20px;height:20px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+p.body{margin:8px 0 0}
+.seg{display:inline-flex;background:var(--line);border-radius:99px;padding:4px;gap:2px;flex-wrap:wrap}
+.seg button{min-height:40px;padding:0 16px;border-radius:99px;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--card);box-shadow:0 2px 8px #0000001a}
+label.f{display:grid;gap:6px;margin-top:16px;font-size:14px;color:var(--mute)}
+.in{min-height:48px;padding:0 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-size:16px;width:100%}
+.frow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.check{display:flex;align-items:center;gap:8px;min-height:44px;font-size:15px;color:var(--ink)}
+.check input{width:20px;height:20px;accent-color:var(--coral)}
+.scroll{overflow-x:auto;display:flex;gap:10px;padding-bottom:6px;scroll-snap-type:x mandatory}.scroll>*{flex:none;scroll-snap-align:start}
+.tc2{position:relative;display:flex;flex-direction:column;text-align:left;background:var(--card);border-radius:20px;overflow:hidden;box-shadow:var(--sh)}
+.tc2 img{display:block;width:100%;height:auto}
+.tc2 span{display:grid;padding:10px 12px 12px}.tc2 strong{font-size:15px}.tc2 small{font-size:13px;color:var(--mute)}
+.tc2 .cost{position:absolute;top:8px;right:8px;display:flex;align-items:center;gap:3px;padding:3px 8px;border-radius:99px;background:#ffffffe6;color:#1a1c25;font-size:12px;font-weight:700}
+.ft{position:relative;text-align:left;border-radius:20px;overflow:hidden;min-height:150px;background:var(--card);box-shadow:var(--sh);display:flex;flex-direction:column;justify-content:flex-end}
+.ft .ph{position:absolute;inset:0;background-size:cover;background-position:center 22%}
+.ft .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,#000000b0)}
+.ft span{position:relative;z-index:1;color:#fff;padding:12px;display:grid}
+.ft strong{font-size:16px;font-weight:400}.ft small{font-size:13px;opacity:.85}
+.ft .cost{position:absolute;top:10px;right:10px;z-index:1;font-size:13px;display:flex;gap:3px;align-items:center;background:#ffffffe0;color:#2b2540;border-radius:99px;padding:2px 8px}
+.ft .cost svg{width:15px;height:15px}
+.ft.plain{min-height:96px;justify-content:space-between;padding:14px}
+.ft.plain svg{width:26px;height:26px}
+</style>
+
+<style>
+.pil{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px;text-align:center}
+.pil .lab{font-size:13px;color:var(--mute)}
+.gz{border-radius:16px;padding:10px 0 8px;margin-top:6px}
+.gz .h{font:700 26px/1 "Gowun Batang",serif}.gz .k{font-size:13px;margin-top:4px;opacity:.8}
+.gz.me{box-shadow:inset 0 0 0 3px var(--coral)}
+.tg{font-size:13px;color:var(--mute);margin-top:4px}
+.e0{background:#d3f6df;color:#1d6b3e}.e1{background:#ffd9d3;color:#a3322a}.e2{background:#ffefc2;color:#8a5a00}.e3{background:#eef0fb;color:#4b4f73}.e4{background:#d7e5ff;color:#1f45a8}
+.dae{width:76px;text-align:center;border-radius:18px;padding:10px 0;background:var(--card);border:1px solid var(--line)}
+.dae.now{border-color:var(--coral);box-shadow:inset 0 0 0 2px var(--coral)}
+.dae .h{font:700 20px "Gowun Batang",serif}
+.mbar{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;align-items:end;height:130px;margin-top:16px}
+.mbar div{display:grid;align-content:end;justify-items:center;height:100%;font-size:13px;color:var(--mute)}
+.mbar i{display:block;width:100%;border-radius:8px 8px 4px 4px;background:linear-gradient(var(--coral),#ffd27a)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:12px;text-align:center}
+.cal .w{font-size:13px;color:var(--mute)}
+.cal button{border-radius:12px;padding:6px 0;min-height:58px;display:grid;align-content:center;background:var(--bg);border:1px solid transparent}
+.cal button b{font:400 15px "Josefin Sans"}.cal button span{font-size:13px;color:var(--mute);line-height:1.2}
+.cal button.today{border-color:var(--coral)}.cal button[aria-pressed=true]{background:var(--lemon)}
+</style>
+
+<style>
+.pond{position:relative;height:250px;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 50% 45%,#7ee7f7,#2fa4ee 60%,#1e74d8);margin-top:14px}
+.pond .orbit{position:absolute;left:50%;top:50%;width:0;height:0;animation:spin 24s linear infinite}
+.pond .k{position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px}
+.pond .k img{width:100%;height:100%;object-fit:contain}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pond .ctr{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font:700 15px "Gowun Batang",serif;text-shadow:0 2px 8px #0005}
+.elc{display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:start}
+.elc .dot{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font:700 22px "Gowun Batang",serif}
+.elc.focus{animation:glow 1.6s ease 2}
+@keyframes glow{50%{box-shadow:0 0 0 4px var(--sun)}}
+.tube{position:relative;width:110px;height:170px;margin:84px auto 0}
+.tube .cyl{position:absolute;inset:40px 15px 0;border-radius:14px 14px 20px 20px;background:linear-gradient(90deg,#e7b66b,#f7d79a 45%,#d9a252);box-shadow:inset 0 -10px 0 #c58c3d}
+.tube .st{position:absolute;bottom:60px;width:10px;height:110px;border-radius:4px;background:linear-gradient(#fff4d6,#efd49a);left:calc(50% - 5px)}
+.tube.shake{animation:shk .18s linear 7}
+@keyframes shk{25%{transform:rotate(-9deg)}75%{transform:rotate(9deg)}}
+.tube.out .win{animation:up .7s ease forwards}
+@keyframes up{to{transform:translateY(-70px)}}
+.slip{background:#fffdf6;color:#3b2a1d;border-radius:18px;padding:22px 20px;border:1px solid #f0e1c3;margin-top:14px;text-align:center;box-shadow:0 10px 30px #b07a2a22;background-image:repeating-linear-gradient(#0000 0 31px,#f3e7cd 31px 32px)}
+.slip .rank{display:inline-block;font:700 34px "Gowun Batang",serif;color:#d9412f;border:3px solid #d9412f;border-radius:12px;padding:4px 14px;transform:rotate(-3deg)}
+.river{position:relative;margin-top:14px;padding-left:34px}
+.river::before{content:"";position:absolute;left:14px;top:10px;bottom:10px;width:6px;border-radius:9px;background:linear-gradient(#7fd3ff,#2f9bff,#7fd3ff)}
+.rv{position:relative;margin:0 0 12px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px}
+.rv::before{content:"";position:absolute;left:-26px;top:18px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--sea)}
+.rv.now{border-color:var(--coral);box-shadow:0 0 0 2px var(--coral)}.rv.now::before{border-color:var(--coral);background:var(--coral)}
+.book{background:linear-gradient(90deg,#efe2c6,#fffaf0 6%,#fffaf0 94%,#efe2c6);color:#3b2a1d;border-radius:8px 18px 18px 8px;padding:26px 22px;margin-top:14px;min-height:330px;box-shadow:0 12px 30px #7a5a2a26;border-left:6px solid #c9a76a}
+.book h3{font-size:22px}.book p{font-size:16px;line-height:1.85;margin:12px 0 0}
+.book .pg{font:300 13px "Josefin Sans";letter-spacing:.2em;color:#9a7d55}
+.px{font-family:"Galmuri11","Gowun Dodum",monospace}
+.win8{background:#fff7e0;color:#3b2a1d;border:4px solid #3b2a1d;box-shadow:6px 6px 0 #3b2a1d;border-radius:4px;padding:14px;margin-top:16px}
+.win8 h3{font-family:"Galmuri11",monospace;font-size:17px}
+.pxbar{display:grid;grid-template-columns:70px 1fr 30px;align-items:center;gap:8px;font-size:13px;margin-top:6px}
+.pxbar i{height:12px;background:#e8d9b0;border:2px solid #3b2a1d}.pxbar i b{display:block;height:100%;background:#4fd67f}
+</style>
+
+<style>
+.deck{position:relative;height:250px;margin-top:16px}
+.tc{position:absolute;width:76px;height:118px;border-radius:12px;transform-origin:50% 120%;transition:transform .45s,opacity .3s;background:linear-gradient(160deg,#9fd8ff,#ffc9e0);border:3px solid #fff;box-shadow:0 6px 14px #2b254022;display:grid;place-items:center}
+.tc::after{content:"";width:30px;height:30px;border-radius:50%;border:1.5px solid #fff;box-shadow:0 0 0 6px #ffffff40}
+.tc.picked{opacity:.15;pointer-events:none}
+.spread{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:12px;margin-top:16px}
+.face{perspective:800px}.face .in3{position:relative;aspect-ratio:2/3;transition:transform .8s;transform-style:preserve-3d}
+.face.open .in3{transform:rotateY(180deg)}
+.face .fr,.face .bk{position:absolute;inset:0;border-radius:14px;backface-visibility:hidden;display:grid;place-items:center;padding:10px;text-align:center}
+.face .bk{background:linear-gradient(160deg,#9fd8ff,#ffc9e0);border:3px solid #fff}
+.face .fr{transform:rotateY(180deg);border:1px solid var(--line);color:#4a3a60;align-content:space-between}
+.face .fr svg{width:58%;margin:auto}.face .fr .rm{font:300 13px "Josefin Sans";letter-spacing:.2em}.face .fr .nm{font:700 15px "Gowun Batang",serif}
+.face.rev .fr svg{transform:rotate(180deg)}.face .pos{text-align:center;font-size:13px;color:var(--mute);margin-top:8px}
+</style>
+
+<style>
+.game{position:fixed;inset:0;z-index:40;display:flex;justify-content:center;background:#0b2a5a66}
+.gbox{position:relative;width:min(480px,100%);height:100%;overflow:hidden;background:#7fe0ee}
+.gbox canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.gtop{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:8px 10px;z-index:4}
+.gtop .chip{background:#ffffffe6;color:#2b2540;border:0;box-shadow:0 4px 12px #0000001f}
+.hint{position:absolute;left:50%;translate:-50% 0;top:60px;z-index:4;background:#1d2440d9;color:#fff;font-size:15px;padding:8px 16px;border-radius:99px;white-space:nowrap;transition:background .2s}
+.hint.go{background:#ff5a4e}.hint.ok{background:#1fa95b}
+.gp{position:absolute;z-index:3;pointer-events:none;transition:opacity .3s}
+.gbub{transition:opacity .3s}.gbox.reel .gp,.gbox.reel .gbub{opacity:0}
+.gp img{height:100%;display:block;filter:drop-shadow(0 6px 10px #0b2a5a40)}
+.gbub{position:absolute;z-index:4;max-width:62%;background:#fff;color:#2b2540;border-radius:16px;padding:8px 12px;font-size:14px;box-shadow:0 6px 18px #0b2a5a30}
+.gbub b{color:var(--coral);font-weight:400;font-size:13px;margin-right:4px}
+.orb{position:absolute;bottom:150px;right:14px;z-index:4}
+.res{position:absolute;inset:0;z-index:6;display:grid;place-items:center;background:#0b2a5a55;padding:20px}
+.res .card{width:100%;text-align:center;background:#fff;color:#2b2540;border:0}
+.res .art img{width:180px;height:150px;object-fit:contain;filter:drop-shadow(0 10px 16px #0b2a5a33)}
+.stars{color:#ffb300;letter-spacing:.2em;font-size:18px}
+.tut{position:absolute;inset:0;z-index:7;background:#1d4f7a8c;backdrop-filter:blur(6px);display:grid;place-items:center;padding:18px}
+.tut .card{background:#fff;color:#2b2540;border:0;width:100%;text-align:center}
+.demo{position:relative;height:170px;border-radius:18px;overflow:hidden;background:linear-gradient(#a6e0ff 0 26%,#c6f4f6 26%,#58cbe9);margin-bottom:12px}
+.demo .fsh{position:absolute;width:56px;height:56px}
+.demo .fsh img{width:100%;height:100%;object-fit:contain}
+.demo .tap{position:absolute;width:44px;height:44px;border-radius:50%;border:3px solid #fff;animation:tap 1.2s ease-out infinite}
+@keyframes tap{0%{transform:scale(.4);opacity:1}100%{transform:scale(1.4);opacity:0}}
+.demo .bob{position:absolute;left:50%;top:56%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#fff;border:3px solid #ff6f61}
+.demo .bob.nib{animation:nib 2.4s infinite}
+@keyframes nib{10%,14%{transform:translateY(4px)}12%,16%{transform:translateY(0)}55%,100%{transform:translateY(18px)}}
+.demo .bang{position:absolute;left:50%;top:22%;font:800 40px "Josefin Sans";color:#ffd63d;-webkit-text-stroke:2px #1d2440;animation:bang 2.4s infinite;opacity:0;translate:-50% 0}
+@keyframes bang{0%,54%{opacity:0}56%,100%{opacity:1}}
+.demo .ring{position:absolute;left:50%;top:50%;width:90px;height:90px;margin:-45px 0 0 -45px;border-radius:50%;background:conic-gradient(var(--c,#4fd67f) var(--p,30%),#ffffff55 0);display:grid;place-items:center}
+.demo .ring::after{content:attr(data-t);width:68px;height:68px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:14px;color:#1d2440}
+.demo .ring.fill{animation:fill 2.6s linear infinite}
+@keyframes fill{0%{--p:5%}100%{--p:95%}}
+@property --p{syntax:"<percentage>";inherits:false;initial-value:30%}
+.dots{display:flex;justify-content:center;gap:6px;margin:10px 0}.dots i{width:8px;height:8px;border-radius:50%;background:#d8d2e6}.dots i.on{background:var(--coral);width:20px;border-radius:9px}
+.dex{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.dex div{background:var(--bg);border-radius:16px;padding:8px;text-align:center;font-size:13px}
+.dex img{width:100%;height:64px;object-fit:contain}
+.fimg.sil{filter:brightness(0);opacity:.14}
+</style>
+
+<style>
+.modal{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;background:#1d244040}
+.modal .pane{width:min(480px,100%);max-height:90vh;overflow:auto;background:var(--card);border-radius:28px 28px 0 0;padding:20px 18px calc(22px + env(safe-area-inset-bottom))}
+.modal .grab{width:40px;height:4px;border-radius:9px;background:var(--line);margin:0 auto 14px}
+.toast{position:fixed;left:50%;bottom:96px;translate:-50% 0;z-index:70;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-size:15px;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap}
+.toast.show{opacity:1}
+.pk{border-radius:24px;padding:10px 10px 14px;background:var(--bg);border:3px solid var(--line);text-align:center;display:grid;gap:4px;justify-items:center}
+.pk[aria-pressed=true]{border-color:var(--coral);background:var(--peach)}
+.pk .av{width:96px;height:96px}
+.pk h3{font-size:20px;margin-top:4px}.pk small{font-size:13px;color:var(--mute);line-height:1.4}
+.thumbs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:10px}
+.thumbs button{aspect-ratio:9/16;border-radius:10px;background-size:cover;background-position:center}
+</style>
+<div id="modal"></div>
+<div class="toast" id="toast" role="status"></div>
+</div>
+
+<script src="lib/klc.min.js"></script>
+<script src="saju.js"></script>
+<script src="tarot.js"></script>
+<script src="game.js"></script>
+<script>
+{
+const S = window.Saju;
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = v => String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today = () => { const d = new Date(); return { y: d.getFullYear(), m: d.getMonth() + 1, d: d.getDate() }; };
+const addDays = (o, n) => { const d = new Date(o.y, o.m - 1, o.d + n); return { y: d.getFullYear(), m: d.getMonth() + 1, d: d.getDate() }; };
+const dkey = o => `${o.y}-${o.m}-${o.d}`;
+const hashN = (s, n) => Math.floor(S.hash(s) * n);
+
+/* ---------- 아이콘 ---------- */
+const I = (d, w = 1.8) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const IC = {
+  home: I('<path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-5h4v5"/>'),
+  fortune: I('<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17M3.5 12h17"/><circle cx="12" cy="12" r="3"/>'),
+  play: I('<path d="M3 12c3-4 7-5 11-3l4-3v12l-4-3c-4 2-8 1-11-3z"/><circle cx="8" cy="11" r=".7" fill="currentColor"/>'),
+  shop: I('<path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 0 1 6 0"/>'),
+  menu: I('<path d="M4 7h16M4 12h16M4 17h16"/>', 2),
+  gear: I('<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>'),
+  back: I('<path d="M15 5l-7 7 7 7"/>', 2.2), close: I('<path d="M6 6l12 12M18 6L6 18"/>', 2.2), plus: I('<path d="M12 5v14M5 12h14"/>', 2.2),
+  moon: I('<path d="M19 15A8 8 0 0 1 9 5a8 8 0 1 0 10 10z"/>'), cal: I('<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/>'),
+  cards: I('<rect x="7" y="3" width="11" height="16" rx="2" transform="rotate(10 12 11)"/><rect x="5" y="5" width="11" height="16" rx="2"/>'),
+  book: I('<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9h16M9 4v16M14 4v16M4 14h16"/>'),
+  people: I('<circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.8"/><path d="M2.5 20c.8-3.5 3.3-5.5 6.5-5.5s5.7 2 6.5 5.5M15 14.6c3 0 5.6 1.6 6.4 5"/>'),
+  lock: I('<rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>'),
+  sound: I('<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/>'),
+  help: I('<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 0 1 4.8 1c0 1.7-2.3 2-2.3 3.5M12 17.3v.2"/>')
+};
+const COOKIE = (s = 20) => `<svg viewBox="0 0 24 24" width="${s}" height="${s}" aria-hidden="true"><path d="M3 13c0-5 4-8 9-8s9 3 9 8c-3 0-5-2-9-2s-6 2-9 2z" fill="#ffcf7a"/><path d="M3 13c3 0 5-2 9-2s6 2 9 2c-1 3-4.5 5-9 5s-8-2-9-5z" fill="#f0a640"/><path d="M12 11v7" stroke="#c97b1c" stroke-width="1.2"/></svg>`;
+
+/* ---------- 상태 ---------- */
+const KEY = 'fortuneShiba.v1';
+let st = { partner: null, cookies: 30, bait: 5, day: '', profiles: [], dex: {}, unlocks: {}, tarotFree: '', draws: {}, tut: 0, voice: { on: true, maru: '', miho: '', rate: 1 } };
+try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s) st = { ...st, ...s, voice: { ...st.voice, ...(s.voice || {}) } }; } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+const me = () => st.profiles.find(p => p.me);
+const cache = new Map();
+function calc(p) {
+  const k = JSON.stringify([p.sy, p.sm, p.sd, p.timeKnown, p.h, p.mi, p.gender, p.city]);
+  if (!cache.has(k)) { const P0 = S.pillars({ y: p.sy, m: p.sm, d: p.sd, h: p.h, mi: p.mi, timeKnown: p.timeKnown, gender: p.gender, lon: S.CITY[p.city] }); cache.set(k, { P: P0, A: S.analyze(P0) }); }
+  return cache.get(k);
+}
+const COST = { date: 3, other: 15, compat: 10, tarot3: 5, tarot1: 1, year: 8, bait: 8, life: 20 };
+const TG_GROUP = { 비견:'비겁', 겁재:'비겁', 식신:'식상', 상관:'식상', 편재:'재성', 정재:'재성', 편관:'관성', 정관:'관성', 편인:'인성', 정인:'인성' };
+
+/* ---------- 캐릭터 ---------- */
+const CH = {
+  maru: { name: '마루', g: 'M', tag: '시바 가면의 수다쟁이 낚시꾼', trait: '밝고 솔직한 행동파 · 오늘의 운세와 재물운이 특기', skill: '킁킁: 진짜 입질을 미리 알려 주고, 물고기가 저항하기 전에 더 일찍 경고해요. 감는 속도도 빨라요.', face: [305, 135, 190] },
+  miho: { name: '미호', g: 'F', tag: '여의주를 품은 구미호 점술가', trait: '조용하고 신비로운 직관파 · 사주 풀이와 애정운이 특기', skill: '여의주: 덥석 문 뒤 탭할 시간이 길고, 감는 중에 한 번 시간을 느리게 해요.', face: [285, 150, 210] }
+};
+const sprite = (k, e = 'neutral') => `assets/expr/${k}_${e}.webp`;
+['neutral', 'smile', 'frown', 'sad', 'angry'].forEach(e => ['maru', 'miho'].forEach(k => { const i = new Image(); i.src = sprite(k, e); }));
+const SPR = { maru: [467, 820], miho: [611, 820] };
+function avStyle(k, e = 'neutral', size = 64) {
+  const [cx, cy, reg] = CH[k].face, sc = size / reg;
+  return `width:${size}px;height:${size}px;background-image:url(${sprite(k, e)});background-size:${SPR[k][0] * sc}px auto;background-position:${size / 2 - cx * sc}px ${size / 2 - cy * sc}px`;
+}
+const avatar = (k, e, size, extra = '') => `<span class="av" ${extra} style="${avStyle(k, e, size)}" aria-hidden="true"></span>`;
+
+const LINES = {
+  maru: {
+    hello: [['왔구나! 오늘도 킁킁, 좋은 냄새 나는 하루야.', 'smile']],
+    high: [['킁킁… 완전 좋은 냄새! 오늘 너 운 좋다!', 'smile']], mid: [['음, 무난한 냄새야. 평소처럼 가면 딱 좋아.', 'neutral']], low: [['킁… 살짝 흐린 냄새. 그래도 내가 있잖아!', 'frown']],
+    broke: [['앗, 포춘쿠키가 모자라! 연못에서 낚아 오자!', 'sad']], pay: [['좋아, 열었다!', 'smile']],
+    ohaeng: [['네 안에 다섯 물고기가 헤엄치고 있어. 누가 제일 큰지 볼래?', 'smile']],
+    draw: [['산통을 흔들어서 오늘의 산가지를 뽑자! 하루에 한 번이야.', 'smile']],
+    star: [['네가 태어난 순간의 별자리, 여덟 글자로 읽어 줄게!', 'smile']],
+    flow: [['운은 강물처럼 흘러. 지금 네가 어디쯤인지 보자!', 'neutral']],
+    year: [['새해 냄새는 특별하다고! 한 해 흐름을 펼쳐 볼게.', 'smile']],
+    compat: [['그 사람이랑 붉은 실이 이어져 있을까? 킁킁!', 'smile']],
+    life: [['평생사주는 한 사람의 결 전체를 보는 거야. 천천히 읽어 줄게.', 'neutral']],
+    story: [['네 사주는 한 권의 책이야. 첫 장부터 펼쳐 보자!', 'smile']],
+    quest: [['모험가 등록 완료! 오늘의 퀘스트를 골라 봐.', 'smile']],
+    other: [['다른 사람 사주도 볼 수 있어. 대신 포춘쿠키가 조금 들어.', 'neutral']],
+    tarot: [['마음 가는 카드를 골라! 미호보단 서툴지만 내가 읽어 줄게.', 'smile']],
+    manse: [['만세력은 날짜마다 붙은 기운 달력이야. 아무 날이나 눌러 봐.', 'neutral']],
+    compatHi: [['우와, 이 둘 냄새가 완전 잘 어울려!', 'smile']], compatLo: [['음… 티격태격 냄새. 그래도 맞춰 가면 돼!', 'frown']],
+    game: [['오늘은 내가 낚싯대 담당! 보이는 물고기를 탭해서 던져!', 'smile']],
+    cast: [['던졌다! 이제 기다려.', 'neutral']], nibble: [['톡톡은 장난이야, 아직!', 'frown']], sniff: [['킁! 이번엔 진짜다!', 'smile']], bite: [['지금 탭!!', 'smile']],
+    early: [['아앗, 너무 빨랐어! 도망갔잖아!', 'angry']], miss: [['어… 놓쳤다. 덥석 물면 바로 탭!', 'sad']],
+    hook: [['걸렸다! 꾹 눌러서 감아!', 'smile']], warn: [['킁! 버티려고 해, 손 떼!', 'frown']],
+    snap: [['줄이 끊어졌어… 빨개지면 손을 떼야 해!', 'sad']], escape: [['으아, 도망갔어…', 'sad']],
+    catch: [['잡았다아! 오늘 저녁은 잔치다!', 'smile']], rare: [['이, 이건 전설의…! 냄새부터 다르다!', 'smile']], junk: [['누가 연못에 쓰레기를 버렸어! 화난다 진짜!', 'angry']],
+    nobait: [['미끼가 다 떨어졌어. 상점에서 채우자!', 'sad']], empty: [['거긴 물고기가 없어. 물고기를 직접 탭해!', 'neutral']]
+  },
+  miho: {
+    hello: [['…왔구나. 오늘의 바람이 너를 기다렸어.', 'smile']],
+    high: [['구슬이 맑게 빛나. 오늘은 네 편인 날이야.', 'smile']], mid: [['잔잔한 물결이야. 흐름에 몸을 맡겨도 괜찮아.', 'neutral']], low: [['구슬이 조금 흐려… 무리하지 말고 쉬어 가렴.', 'sad']],
+    broke: [['…포춘쿠키가 부족해. 연못에 다녀오렴.', 'frown']], pay: [['좋아. 펼쳐 볼게.', 'smile']],
+    ohaeng: [['연못의 다섯 물고기는 네 안의 다섯 기운이야. 크기가 곧 힘이지.', 'neutral']],
+    draw: [['산통을 흔들어 봐. 오늘의 산가지는 하루에 한 번만 나와.', 'neutral']],
+    star: [['네가 태어난 밤의 별빛이 여덟 글자로 새겨져 있어.', 'smile']],
+    flow: [['운은 강이야. 지금 네 물길이 어디로 굽이치는지 볼까.', 'neutral']],
+    year: [['한 해의 결이 구슬에 떠올라. 천천히 읽어 볼게.', 'smile']],
+    compat: [['두 사람 사이의 붉은 실… 어떤 매듭일지 보자.', 'smile']],
+    life: [['타고난 운명의 결. 처음부터 끝까지 비춰 줄게.', 'neutral']],
+    story: [['너라는 책의 첫 장을 펼쳐 볼게.', 'smile']],
+    quest: [['모험이라니… 좋아. 오늘의 길을 골라.', 'smile']],
+    other: [['남의 운명을 엿보는 건 값이 들어. 포춘쿠키 몇 개 정도.', 'neutral']],
+    tarot: [['숨을 고르고, 마음이 부르는 카드를 골라.', 'neutral']],
+    manse: [['만세력은 시간의 지도야. 날마다 다른 글자가 붙어 있지.', 'neutral']],
+    compatHi: [['두 사람의 실이 고운 매듭으로 묶여 있어.', 'smile']], compatLo: [['실이 조금 엉켜 있네… 푸는 재미가 있는 인연이야.', 'frown']],
+    game: [['물 아래 그림자가 보이지? 마음에 드는 물고기를 탭해.', 'neutral']],
+    cast: [['…기다려.', 'neutral']], nibble: [['아직. 장난치는 것뿐이야.', 'neutral']], bite: [['지금.', 'smile']],
+    early: [['서두르면 놓치는 법이야.', 'angry']], miss: [['물결이 지나가 버렸네.', 'sad']],
+    hook: [['걸렸어. 꾹 눌러서 감아.', 'neutral']], warn: [['저항한다. 손을 떼.', 'frown']], orb: [['여의주야, 시간을 늦춰 줘.', 'smile']],
+    snap: [['…줄이 끊어졌어. 붉어지면 놓아야 해.', 'sad']], escape: [['…놓쳤네. 연못은 넓으니까.', 'sad']],
+    catch: [['예쁜 아이를 낚았네.', 'smile']], rare: [['…전설이 수면 위로 올라왔어.', 'smile']], junk: [['쓰레기라니. 이 연못을 더럽힌 자, 용서 못 해.', 'angry']],
+    nobait: [['미끼가 없어. 상점에 들러 줘.', 'frown']], empty: [['물고기를 직접 골라야 해.', 'neutral']]
+  }
+};
+const L = k => LINES[st.partner][k] || [['…', 'neutral']];
+
+/* ---------- 음성 ---------- */
+const V = {
+  list: [],
+  load() { try { this.list = speechSynthesis.getVoices().filter(v => /^ko/i.test(v.lang)); } catch (e) { this.list = []; } },
+  male: /injoon|hyunsu|bongjin|gookmin|minsu|jinho|male|남성|남자/i,
+  female: /sunhi|jimin|seohyeon|soonbok|yujin|yuna|sora|google|female|여성|여자|heami/i,
+  pick(k) {
+    if (!this.list.length) this.load();
+    if (st.voice[k]) { const v = this.list.find(v => v.name === st.voice[k]); if (v) return { v, fb: false }; }
+    const male = CH[k].g === 'M', score = v => (/natural|online|neural|premium|enhanced/i.test(v.name) ? 2 : 0) + (/google/i.test(v.name) ? 1 : 0);
+    const hits = this.list.filter(v => (male ? this.male : this.female).test(v.name) && !(male && this.female.test(v.name))).sort((a, b) => score(b) - score(a));
+    if (hits[0]) return { v: hits[0], fb: false };
+    return { v: [...this.list].sort((a, b) => score(b) - score(a))[0] || null, fb: true };
+  },
+  speak(k, text) {
+    if (!st.voice.on || !V.armed || !('speechSynthesis' in window)) return;
+    try {
+      speechSynthesis.cancel();
+      const { v, fb } = this.pick(k), male = CH[k].g === 'M';
+      const u = new SpeechSynthesisUtterance(text.replace(/[…~]/g, ', ').replace(/[()!]/g, ' '));
+      u.lang = 'ko-KR'; if (v) u.voice = v;
+      u.pitch = male ? (fb ? .55 : .95) : 1.12; u.rate = (male ? 1.06 : .98) * st.voice.rate;
+      speechSynthesis.speak(u);
+    } catch (e) {}
+  }
+};
+if ('speechSynthesis' in window) { V.load(); speechSynthesis.onvoiceschanged = () => V.load(); }
+addEventListener('pointerdown', () => { V.armed = true; }, { once: true, capture: true });
+
+/* ---------- 말풍선 ---------- */
+let sayQ = [], sayT = null;
+function setExpr(e) { const a = $('#ava'); if (!a) return; a.setAttribute('style', avStyle(st.partner, e, 64)); a.classList.remove('fx'); void a.offsetWidth; if (e !== 'neutral') a.classList.add('fx'); }
+function say(lines) { sayQ = lines.slice(); nextLine(); }
+function nextLine() {
+  const b = $('#bub'), t = $('#bubT'); if (!b || !t) return;
+  const ln = sayQ.shift(); if (!ln) return;
+  const [text, e] = ln; setExpr(e || 'neutral');
+  clearInterval(sayT); let i = 0; t.textContent = '';
+  sayT = setInterval(() => { i += 2; t.textContent = text.slice(0, i); if (i >= text.length) clearInterval(sayT); }, 24);
+  b.classList.toggle('done', !sayQ.length);
+  b.onclick = () => { if (sayQ.length) nextLine(); else V.speak(st.partner, text); };
+  V.speak(st.partner, text);
+}
+const talk = () => `<div class="talk"><span class="av" id="ava" style="${avStyle(st.partner, 'neutral', 64)}" aria-hidden="true"></span><div class="bub" id="bub" role="button" tabindex="0" aria-live="polite"><b>${CH[st.partner].name}</b><p id="bubT"></p><span class="more">탭 ▸</span></div></div>`;
+const hero = (land, title) => `<div class="hero2"><img src="assets/hero/${land}.webp" alt=""><button class="ib back" data-back aria-label="뒤로">${IC.back}</button></div><h1 class="ttl">${esc(title)}</h1>${talk()}`;
+
+/* ---------- 공통 ---------- */
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('show'), 2200); }
+function modal(html, mount) { $('#modal').innerHTML = `<div class="modal" id="mbg"><div class="pane" role="dialog" aria-modal="true"><div class="grab"></div>${html}</div></div>`; $('#mbg').onclick = e => { if (e.target.id === 'mbg') closeModal(); }; mount && mount(); }
+const closeModal = () => { $('#modal').innerHTML = ''; };
+function spend(cost, label) {
+  return new Promise(res => {
+    const ok = st.cookies >= cost; if (!ok) say(L('broke'));
+    modal(`<h2 style="font-size:22px">${esc(label)}</h2><p class="body">${ok ? `포춘쿠키 ${cost}개로 열 수 있어요. 지금 ${st.cookies}개 있어요.` : `포춘쿠키가 ${cost - st.cookies}개 모자라요. 연못에서 낚거나 상점에서 채울 수 있어요.`}</p>
+      <div style="display:grid;gap:10px;margin-top:16px">${ok ? `<button class="btn coral block" id="mUse">${COOKIE()} 쿠키 ${cost}개 쓰기</button>` : `<button class="btn coral block" id="mShop">상점 가기</button>`}
+      <button class="btn soft block" id="mPay">₩${(cost * 130).toLocaleString()}로 바로 열기 (데모)</button><button class="btn soft block" id="mNo">닫기</button></div>`, () => {
+      const done = v => { closeModal(); res(v); };
+      if ($('#mUse')) $('#mUse').onclick = () => { st.cookies -= cost; save(); hud(); say(L('pay')); done(true); };
+      if ($('#mShop')) $('#mShop').onclick = () => { done(false); go('shop'); };
+      $('#mPay').onclick = () => { toast('데모: 실제 앱에서는 결제창이 열려요'); say(L('pay')); done(true); };
+      $('#mNo').onclick = () => done(false);
+    });
+  });
+}
+const elc = e => `e${e}`;
+const gz = (s, b, cls = '') => `<div class="gz ${elc(S.stEl(s))} ${cls}"><div class="h">${S.STH[s]}</div><div class="k">${S.ST[s]} · ${S.EL[S.stEl(s)]}</div></div><div class="gz ${elc(S.BR_EL[b])}"><div class="h">${S.BRH[b]}</div><div class="k">${S.BR[b]} · ${S.EL[S.BR_EL[b]]}</div></div>`;
+const bars = obj => `<div class="bars">${Object.entries(obj).map(([k, v]) => `<div class="bar"><span>${k}</span><i><b style="width:${v}%"></b></i><span>${v}</span></div>`).join('')}</div>`;
+const band = s => s >= 78 ? 'high' : s >= 58 ? 'mid' : 'low';
+const need = (view, arg) => { if (!me()) { st.pending = [view, arg]; go('profile'); return true; } return false; };
+
+/* ---------- 헤더·탭·라우터 ---------- */
+const TABS = [['home', '홈', IC.home], ['fortune', '운세', IC.fortune], ['play', '놀이', IC.play], ['shop', '상점', IC.shop]];
+function hud() { const c = $('#ck'); if (c) c.innerHTML = `${COOKIE()}<span>${st.cookies}</span>`; }
+function partnerToggle(id = 'ptg') { return `<div class="ptog" role="group" aria-label="파트너 선택" id="${id}">${['maru', 'miho'].map(k => `<button data-pt="${k}" aria-pressed="${st.partner === k}">${avatar(k, st.partner === k ? 'smile' : 'neutral', 34)}${CH[k].name}</button>`).join('')}</div>`; }
+function bindPartner(after) { $$('[data-pt]').forEach(b => b.onclick = () => { if (st.partner === b.dataset.pt) return; st.partner = b.dataset.pt; save(); after ? after() : go(cur, curArg); toast(`${CH[st.partner].name}와 함께해요`); }); }
+function header() {
+  $('#top').innerHTML = `${partnerToggle()}<div class="row" style="gap:4px"><button class="chip" id="ck" aria-label="포춘쿠키, 상점으로"></button><button class="ib" id="mn" aria-label="메뉴">${IC.menu}</button></div>`;
+  hud(); bindPartner(); $('#ck').onclick = () => go('shop'); $('#mn').onclick = menu;
+}
+let cur = 'home', curArg, pond = null;
+const PARENT = { day: 'fortune', draw: 'home', ohaeng: 'home', saju: 'home', flow: 'home', year: 'home', compat: 'home', life: 'home', story: 'home', quest: 'home', others: 'fortune', tarot: 'fortune', manse: 'fortune', profile: 'home' };
+function go(view, arg) {
+  if (pond) { pond.destroy(); pond = null; } const g = $('#game'); if (g) g.remove();
+  try { speechSynthesis.cancel(); } catch (e) {}
+  closeModal(); const prev = cur; cur = view; curArg = arg; window.scrollTo(0, 0);
+  const onb = ['pick', 'profile'].includes(view) && !me();
+  $('#top').classList.toggle('hidden', view === 'home' || onb); $('#tabs').classList.toggle('hidden', onb);
+  const tab = TABS.find(t => t[0] === view) ? view : (PARENT[view] || 'home');
+  $('#tabs').innerHTML = TABS.map(([k, n, ic]) => `<button data-tab="${k}" ${k === tab ? 'aria-current="page"' : ''}>${ic}<span>${n}</span></button>`).join('');
+  $$('[data-tab]').forEach(b => b.onclick = () => go(b.dataset.tab));
+  if (TABS.find(t => t[0] === view)) { try { history.replaceState(null, '', '#' + view); } catch (e) {} }
+  header(); (VIEWS[view] || VIEWS.home)(arg);
+  $$('[data-back]').forEach(b => b.onclick = () => go(b.dataset.back || PARENT[view] || 'home', b.dataset.back ? undefined : (PARENT[view] === 'home' ? LANDKEY[view] : undefined)));
+}
+const VIEWS = {};
+
+/* ---------- 랜딩 ---------- */
+const LANDS = [
+  { n: '02', v: 'draw', title: '오늘의 운세', read: '오늘의 운세. 종합운, 연애운, 재물운 중에 하나 골라서 산가지를 뽑아 봐.', hs: [[12.2, 64.3, 23.4, 17.3, 'draw', '종합', '종합운'], [38.8, 64.3, 23.4, 17.3, 'draw', '연애', '연애운'], [63.8, 64.3, 24.4, 17.3, 'draw', '재물', '재물운'], [14.9, 85.8, 70.1, 8.7, 'draw', '종합', '운세 뽑기']] },
+  { n: '01', v: 'ohaeng', title: '내 안의 다섯 기운', read: '내 안의 다섯 기운. 목, 화, 토, 금, 수. 네 연못에는 어떤 물고기가 제일 클까?', hs: [[15.7, 76.5, 10, 9.5, 'ohaeng', 0, '목'], [30.4, 76.5, 10, 9.5, 'ohaeng', 1, '화'], [45, 76.5, 10, 9.5, 'ohaeng', 2, '토'], [59.5, 76.5, 10, 9.5, 'ohaeng', 3, '금'], [74, 76.5, 10, 9.5, 'ohaeng', 4, '수'], [12.8, 88.5, 73.9, 6.9, 'ohaeng', null, '나의 오행 보기']] },
+  { n: '04', v: 'saju', title: '별빛에 새겨진 나의 사주', read: '별빛에 새겨진 나의 사주. 네가 태어난 순간의 여덟 글자를 읽어 줄게.', hs: [[30, 64, 40, 21, 'saju', null, '수정구'], [13.3, 87.3, 73.3, 8.4, 'saju', null, '내 사주 보기']] },
+  { n: '09', v: 'story', title: '나의 사주 이야기', read: '나의 사주 이야기. 성격, 재능, 진로. 너라는 책의 첫 장을 펼쳐 볼까?', hs: [[18.3, 61.6, 15.5, 23.3, 'story', 0, '성격'], [42.3, 61.6, 15.5, 23.3, 'story', 1, '재능'], [66.4, 61.6, 15.5, 23.3, 'story', 2, '진로'], [16.5, 87, 66.4, 7.5, 'story', 0, '첫 장 펼치기']] },
+  { n: '05', v: 'flow', title: '나의 운은 어디로 흐를까?', read: '나의 운은 어디로 흐를까? 십 년마다 바뀌는 큰 물길, 대운을 따라가 보자.', hs: [[4.8, 34.9, 49.2, 5.1, 'flow', null, '사주 풀이 시작하기']] },
+  { n: '06', v: 'year', title: '2027 새해의 운을 열다', read: '이천이십칠년, 새해의 운을 열다. 붉은 양의 해, 열두 달 흐름을 미리 볼까?', hs: [[5.3, 32.3, 50.2, 6, 'year', null, '신년운세 보기']] },
+  { n: '07', v: 'compat', title: '우리의 인연은?', read: '우리의 인연은? 두 사람 사이에 붉은 실이 어떻게 묶여 있는지 볼까?', hs: [[6.2, 78.6, 40.9, 7.2, 'profile', 'edit', '나'], [50, 78.6, 44, 7.2, 'others', 'add', '상대방'], [8, 88.4, 82.9, 7.9, 'compat', null, '궁합 보기']] },
+  { n: '08', v: 'life', title: '타고난 운명의 결', read: '타고난 운명의 결. 초년, 중년, 말년까지, 평생의 흐름을 비춰 줄게.', hs: [[7.4, 78.8, 84, 10.9, 'life', null, '평생사주 보기']] },
+  { n: '10', v: 'quest', title: '사주모험', read: '사주모험! 어떤 운이 궁금해? 재물운, 연애운, 직업운 중에 골라 봐.', hs: [[6.6, 78.8, 27.9, 7.3, 'quest', '재물', '재물운'], [36.3, 78.8, 27.2, 7.3, 'quest', '연애', '연애운'], [65.3, 78.8, 28, 7.3, 'quest', '직업', '직업운'], [24.4, 87.9, 51, 7.8, 'play', null, '모험 시작']] },
+  { n: '03', v: 'profile', title: '사주가 궁금해?', read: '사주가 궁금해? 생년월일이랑 태어난 시간만 알려 줘. 무료로 시작할 수 있어.', hs: [[5.8, 68.8, 88.2, 8.1, 'profile', 'date', '생년월일'], [5.8, 78, 88.2, 8.1, 'profile', 'time', '태어난 시간'], [7.4, 89.1, 85, 7.2, 'profile', 'start', '무료로 시작하기']] }
+];
+const LANDKEY = Object.fromEntries(LANDS.map((l, i) => [l.v, i]));
+VIEWS.home = (at) => {
+  const list = me() ? LANDS : [LANDS[9], ...LANDS.slice(0, 9)];
+  $('#view').innerHTML = `<div class="feed" id="feed">${list.map((l, i) => `<section class="slide" data-i="${i}" aria-label="${esc(l.title)}">
+    <div class="blur" style="background-image:url(assets/land/${l.n}.webp)"></div>
+    <div class="frame"><img src="assets/land/${l.n}.webp" alt="${esc(l.title)}" ${i > 1 ? 'loading="lazy"' : ''}>
+      ${l.hs.map(([x, y, w, h, v, a, lab]) => `<button class="hs" data-v="${v}" data-a="${a ?? ''}" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%" aria-label="${esc(lab)}"></button>`).join('')}
+      <button class="hs" data-menu style="left:86%;top:1.5%;width:12%;height:6%" aria-label="메뉴"></button>
+    </div><div class="strip"><button class="pf" aria-label="파트너 바꾸기">${avatar(st.partner, 'smile', 40)}<span>${CH[st.partner].name}</span></button><button class="rd" data-read="${i}" aria-label="제목 읽어 주기">${IC.sound}<span>${esc(l.read)}</span></button></div></section>`).join('')}</div>
+    <div class="swipe" aria-hidden="true" style="position:fixed;right:max(8px,calc(50% - 232px))">${list.map((_, i) => `<i data-d="${i}"></i>`).join('')}</div>`;
+  $$('.hs[data-v]').forEach(b => b.onclick = () => {
+    const v = b.dataset.v, a = b.dataset.a === '' ? undefined : (isNaN(+b.dataset.a) ? b.dataset.a : +b.dataset.a);
+    if (v === 'profile') return go('profile', me() ? me() : a);
+    if (v !== 'play' && need(v, a)) return;
+    go(v, a);
+  });
+  $$('[data-menu]').forEach(b => b.onclick = menu);
+  $$('.strip .pf').forEach(b => b.onclick = () => { st.partner = st.partner === 'maru' ? 'miho' : 'maru'; save(); $$('.strip .pf').forEach(x => x.innerHTML = `${avatar(st.partner, 'smile', 40)}<span>${CH[st.partner].name}</span>`); toast(`${CH[st.partner].name}와 함께해요 · 탭하면 다시 바뀌어요`); V.speak(st.partner, LINES[st.partner].hello[0][0]); });
+  $$('[data-read]').forEach(b => b.onclick = () => { V.armed = true; const on = st.voice.on; st.voice.on = true; V.speak(st.partner, list[+b.dataset.read].read); st.voice.on = on; });
+  const feed = $('#feed'); let timer;
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.intersectionRatio > .7) {
+      const s = e.target, i = +s.dataset.i; $$('.swipe i').forEach((d, k) => d.classList.toggle('on', k === i));
+      clearTimeout(timer); timer = setTimeout(() => V.speak(st.partner, list[i].read), 650);
+    }
+  }), { root: feed, threshold: [.7] });
+  $$('.slide').forEach(s => io.observe(s));
+  if (at != null) { const idx = list.findIndex(l => l === LANDS[at]); const el = $(`.slide[data-i="${idx}"]`); if (el) feed.scrollTop = el.offsetTop; }
+};
+
+function menu() {
+  modal(`<div class="row between"><h2 style="font-size:22px">포춘시바</h2><button class="ib" id="mx" aria-label="닫기">${IC.close}</button></div>
+    <p class="eyebrow" style="margin-top:10px">함께할 파트너</p>
+    <div class="grid2" style="margin-top:8px">${['maru', 'miho'].map(k => `<button class="pk" data-pk="${k}" aria-pressed="${st.partner === k}">${avatar(k, st.partner === k ? 'smile' : 'neutral', 96)}<h3>${CH[k].name}</h3><small>${CH[k].tag}</small></button>`).join('')}</div>
+    <p class="eyebrow" style="margin-top:18px">랜딩 바로 가기</p>
+    <div class="thumbs">${LANDS.map((l, i) => `<button data-li="${i}" style="background-image:url(assets/land/${l.n}.webp)" aria-label="${esc(l.title)}"></button>`).join('')}</div>
+    <div class="grid2"><button class="btn soft" id="mset">${IC.gear} 설정·목소리</button><button class="btn soft" id="mme">내 정보</button></div>`, () => {
+    $('#mx').onclick = closeModal;
+    $$('[data-pk]').forEach(b => b.onclick = () => { st.partner = b.dataset.pk; save(); closeModal(); go(cur, curArg); toast(`${CH[st.partner].name}와 함께해요`); V.speak(st.partner, LINES[st.partner].hello[0][0]); });
+    $$('[data-li]').forEach(b => b.onclick = () => go('home', +b.dataset.li));
+    $('#mset').onclick = settings; $('#mme').onclick = () => go('profile', me());
+  });
+}
+
+/* ---------- 온보딩 ---------- */
+VIEWS.pick = () => {
+  let sel = st.partner || 'maru';
+  const draw = () => {
+    $('#view').innerHTML = `<div class="hero2" style="padding-top:12px"><img src="assets/hero/03.webp" alt=""></div><div class="wrap">
+      <h2 style="font-size:26px;margin-top:4px">누구와 함께할까요?</h2>
+      <p class="body" style="color:var(--mute)">파트너가 운세를 읽어 주고, 낚시 스킬도 달라져요. 언제든 위에서 바꿀 수 있어요.</p>
+      <div class="grid2">${['maru', 'miho'].map(k => `<button class="pk" data-k="${k}" aria-pressed="${k === sel}">${avatar(k, k === sel ? 'smile' : 'neutral', 110)}<h3>${CH[k].name}</h3><small>${CH[k].tag}</small></button>`).join('')}</div>
+      <div class="card"><strong>${CH[sel].name}</strong><p class="body" style="margin-top:4px">${CH[sel].trait}</p><p class="note">${CH[sel].skill}</p>
+      <button class="btn soft" id="hear" style="margin-top:10px">${IC.sound} 목소리 듣기</button></div>
+      <button class="btn coral block" id="ok" style="margin-top:14px">${CH[sel].name}와 함께하기</button></div>`;
+    $$('.pk').forEach(b => b.onclick = () => { sel = b.dataset.k; draw(); });
+    $('#hear').onclick = () => { V.armed = true; const on = st.voice.on; st.voice.on = true; V.speak(sel, LINES[sel].hello[0][0]); st.voice.on = on; };
+    $('#ok').onclick = () => { st.partner = sel; st.picked = 1; save(); go('profile', curArg); };
+  };
+  draw();
+};
+function profileForm(p, focus) {
+  p = p || { name: '', gender: 'F', cal: 'solar', leap: false, y: 1995, m: 5, d: 15, timeKnown: true, h: 12, mi: 0, city: '서울' };
+  const yrs = []; for (let y = 2026; y >= 1930; y--) yrs.push(y);
+  const opt = (arr, v) => arr.map(x => `<option value="${x}" ${String(x) === String(v) ? 'selected' : ''}>${x}</option>`).join('');
+  const lab = 'display:grid;gap:6px;margin-top:16px;font-size:14px;color:var(--mute)';
+  return `<form id="pf" class="card">
+    <label class="f" style="margin-top:0">이름<input class="in" id="fn" required maxlength="12" value="${esc(p.name)}" placeholder="이름 또는 별명"></label>
+    <div style="${lab}">성별<div class="seg" role="group" aria-label="성별"><button type="button" data-g="F" aria-pressed="${p.gender === 'F'}">여성</button><button type="button" data-g="M" aria-pressed="${p.gender === 'M'}">남성</button></div></div>
+    <div style="${lab}" id="fdate">생년월일<div class="row" style="flex-wrap:wrap"><div class="seg" role="group" aria-label="달력"><button type="button" data-c="solar" aria-pressed="${p.cal === 'solar'}">양력</button><button type="button" data-c="lunar" aria-pressed="${p.cal === 'lunar'}">음력</button></div><label class="check" id="leapW" style="${p.cal === 'lunar' ? '' : 'display:none'}"><input type="checkbox" id="fleap" ${p.leap ? 'checked' : ''}>윤달</label></div>
+      <div class="frow"><select class="in" id="fy" aria-label="년">${opt(yrs, p.y)}</select><select class="in" id="fm" aria-label="월">${opt([...Array(12)].map((_, i) => i + 1), p.m)}</select><select class="in" id="fd" aria-label="일">${opt([...Array(31)].map((_, i) => i + 1), p.d)}</select></div></div>
+    <div style="${lab}" id="ftime">태어난 시간<div class="frow" style="grid-template-columns:1fr 1fr auto"><select class="in" id="fh" aria-label="시">${opt([...Array(24)].map((_, i) => i), p.h)}</select><select class="in" id="fmi" aria-label="분">${opt([0, 10, 20, 30, 40, 50], p.mi - p.mi % 10)}</select><label class="check"><input type="checkbox" id="fun" ${p.timeKnown ? '' : 'checked'}>모름</label></div></div>
+    <label class="f">태어난 곳<select class="in" id="fc">${opt(Object.keys(S.CITY), p.city)}</select></label>
+    <p class="note">출생지 경도로 시간을 보정해 시주를 계산해요. 1954~61년 표준시와 1987·88년 서머타임도 반영해요.</p>
+    <p class="note" id="ferr" style="color:#d9412f"></p>
+    <button class="btn coral block">저장하기</button></form>`;
+}
+function bindForm(p, onDone, focus) {
+  p = p || {}; let g = p.gender || 'F', c = p.cal || 'solar';
+  $$('[data-g]').forEach(b => b.onclick = () => { g = b.dataset.g; $$('[data-g]').forEach(x => x.setAttribute('aria-pressed', x === b)); });
+  $$('[data-c]').forEach(b => b.onclick = () => { c = b.dataset.c; $$('[data-c]').forEach(x => x.setAttribute('aria-pressed', x === b)); $('#leapW').style.display = c === 'lunar' ? '' : 'none'; });
+  if (focus === 'date') $('#fy').focus(); if (focus === 'time') $('#fh').focus();
+  $('#pf').onsubmit = e => {
+    e.preventDefault();
+    const y = +$('#fy').value, m = +$('#fm').value, d = +$('#fd').value, leap = $('#fleap').checked;
+    let sy = y, sm = m, sd = d;
+    if (c === 'lunar') { const k = new KoreanLunarCalendar(); if (!k.setLunarDate(y, m, d, leap)) { $('#ferr').textContent = '없는 음력 날짜예요. 날짜나 윤달 여부를 확인해 주세요.'; return; } const s = k.getSolarCalendar(); sy = s.year; sm = s.month; sd = s.day; }
+    else if (new Date(y, m - 1, d).getDate() !== d) { $('#ferr').textContent = '없는 날짜예요.'; return; }
+    onDone({ ...p, id: p.id || 'p' + Date.now(), name: $('#fn').value.trim() || '이름 없음', gender: g, cal: c, leap: c === 'lunar' && leap, y, m, d, sy, sm, sd, timeKnown: !$('#fun').checked, h: +$('#fh').value, mi: +$('#fmi').value, city: $('#fc').value });
+  };
+}
+VIEWS.profile = (arg) => {
+  if (!me() && !st.picked) return go('pick', arg);
+  const p = me(), focus = typeof arg === 'string' ? arg : null;
+  $('#view').innerHTML = hero('03', p ? '내 정보 수정' : '사주가 궁금해?', 'center 6%') + `<div class="wrap">${profileForm(p)}</div>`;
+  say([[p ? '바뀐 정보가 있으면 고쳐 줘.' : '생년월일이랑 태어난 시간만 알려 줘. 무료야!', 'smile']]);
+  bindForm(p, np => {
+    np.me = true; np.unlocked = true; st.profiles = st.profiles.filter(x => !x.me).concat(np); save();
+    const pend = st.pending; delete st.pending; toast('저장했어요');
+    pend ? go(pend[0], pend[1]) : go('home');
+  }, focus);
+};
+
+/* ---------- 콘텐츠: 오늘의 운세 뽑기 (02) ---------- */
+const RANK = s => s >= 88 ? ['대길', '大吉'] : s >= 78 ? ['길', '吉'] : s >= 68 ? ['중길', '中吉'] : s >= 58 ? ['소길', '小吉'] : s >= 46 ? ['평', '平'] : ['조심', '愼'];
+const LOVE = { 비견: '친구 같은 편안함이 설렘보다 앞서는 날. 같이 웃을 거리를 만들면 가까워져요.', 겁재: '질투나 경쟁 심리가 올라오기 쉬워요. 비교 대신 내 매력에 집중해요.', 식신: '다정한 말 한마디가 통하는 날. 맛있는 걸 함께 먹으면 분위기가 풀려요.', 상관: '솔직함이 매력이지만 말끝이 날카로워질 수 있어요. 농담은 한 번만.', 편재: '새로운 만남의 기회가 있어요. 평소 안 가던 곳에 가 봐요.', 정재: '안정적이고 따뜻한 날. 약속을 지키는 모습이 신뢰를 쌓아요.', 편관: '밀당에 지칠 수 있는 날. 상대 속도를 존중하면 오히려 가까워져요.', 정관: '진지한 이야기를 꺼내기 좋은 날. 고백이나 약속에 운이 있어요.', 편인: '혼자 생각이 많아지는 날. 상상 대신 직접 물어보는 게 답이에요.', 정인: '챙김을 받는 날. 고맙다는 말이 관계를 단단하게 해요.' };
+const MONEY = { 비견: '들어온 만큼 나가기 쉬운 날. 함께 쓰는 돈은 미리 정해 두기.', 겁재: '충동구매와 내기는 피하는 게 좋아요. 지갑은 가볍게.', 식신: '작은 부수입이나 선물이 생길 수 있어요. 즐기는 데 쓰는 돈은 아깝지 않아요.', 상관: '아이디어가 돈이 되는 날. 기록해 두면 나중에 쓸모가 있어요.', 편재: '예상 밖의 기회가 보여요. 다만 큰 결정은 숫자를 한 번 더 확인하기.', 정재: '차곡차곡 모이는 날. 정산과 저축을 하기 좋아요.', 편관: '갑작스러운 지출에 대비해요. 고정비를 점검하기 좋은 날.', 정관: '계약이나 공식적인 돈 문제에 좋아요. 서류를 꼼꼼히.', 편인: '돈보다 공부에 투자하기 좋은 날. 책 한 권이 이득이에요.', 정인: '도움이나 지원이 들어올 수 있어요. 받은 건 기록해 두기.' };
+VIEWS.draw = (cat = '종합') => {
+  const p = me(); if (need('draw', cat)) return;
+  const { P, A } = calc(p), f = S.dayFortune(p, P, A, today());
+  const k = `draw:${dkey(today())}:${cat}`, done = st.draws[k];
+  const sc = cat === '연애' ? f.scores.애정 : cat === '재물' ? f.scores.재물 : f.total;
+  $('#view').innerHTML = hero('02', '오늘의 운세', 'center 10%') + `<div class="wrap">
+    <div class="row" style="margin-top:14px;justify-content:center"><div class="seg" role="group" aria-label="운세 종류">${['종합', '연애', '재물'].map(c => `<button data-cat="${c}" aria-pressed="${c === cat}">${c}운</button>`).join('')}</div></div>
+    <div class="tube ${done ? 'out' : ''}" id="tube"><div class="st" style="left:30%;height:90px"></div><div class="st" style="left:62%;height:96px"></div><div class="st win" style="height:110px;${done ? 'transform:translateY(-70px)' : ''}"></div><div class="cyl"></div></div>
+    <button class="btn coral block" id="shake" style="margin-top:16px" ${done ? 'disabled' : ''}>${done ? '오늘은 이미 뽑았어요' : '산통 흔들어 뽑기'}</button>
+    <div id="res"></div></div>`;
+  $$('[data-cat]').forEach(b => b.onclick = () => go('draw', b.dataset.cat));
+  const show = () => {
+    const [rk, rh] = RANK(sc), no = hashN(k + p.id, 64) + 1;
+    const body = cat === '연애' ? LOVE[f.tg] : cat === '재물' ? MONEY[f.tg] : f.text;
+    $('#res').innerHTML = `<div class="slip"><div class="eyebrow" style="color:#9a7d55">제 ${no}번 산가지 · ${today().m}월 ${today().d}일 ${cat}운</div>
+      <div style="margin:14px 0"><span class="rank">${rk} ${rh}</span></div>
+      <h3 style="font-size:20px">${f.key}</h3><p class="body" style="line-height:1.8">${body}</p>
+      <p class="body"><strong>오늘의 한 수</strong> · ${f.advice}</p>
+      <div class="pills" style="justify-content:center"><span class="pill y">${cat}운 ${sc}</span><span class="pill">행운색 ${f.lucky.color}</span><span class="pill m">${f.lucky.item}</span></div></div>
+      <button class="btn soft block" style="margin-top:12px" id="more">오늘의 운세 자세히 보기</button>`;
+    $('#more').onclick = () => go('day', 0);
+    say([[`${rk}! ${cat}운 ${sc}점이야. ${f.advice}`, sc >= 68 ? 'smile' : sc >= 50 ? 'neutral' : 'sad']]);
+  };
+  if (done) show(); else say(L('draw'));
+  $('#shake').onclick = () => {
+    $('#shake').disabled = true; const t = $('#tube'); t.classList.add('shake');
+    setTimeout(() => { t.classList.remove('shake'); t.classList.add('out'); st.draws[k] = 1; save(); setTimeout(show, 600); $('#shake').textContent = '오늘은 이미 뽑았어요'; }, 1300);
+  };
+};
+
+/* ---------- 오늘·내일·지정일 ---------- */
+VIEWS.day = (arg) => {
+  const p = me(); if (need('day', arg)) return;
+  const t = today(), title = arg === 1 ? '내일의 운세' : arg === 'pick' ? '지정일 운세' : '오늘의 운세';
+  $('#view').innerHTML = hero('02', title, 'center 10%') + `<div class="wrap">${arg === 'pick' ? `<div class="card"><label class="f" style="margin:0">궁금한 날짜<input type="date" class="in" id="pd"></label><button class="btn coral block" id="pgo" style="margin-top:12px">${COOKIE()} ${COST.date}개로 보기</button><p class="note">한 번 본 날짜는 다시 볼 때 무료예요.</p></div>` : ''}<div id="res"></div></div>`;
+  const render = date => {
+    const { P, A } = calc(p), f = S.dayFortune(p, P, A, date);
+    $('#res').innerHTML = `<div class="card"><span class="eyebrow">${date.y}년 ${date.m}월 ${date.d}일 · 일진 ${f.pillar.k}(${f.pillar.h})</span>
+      <div class="row" style="align-items:flex-end;gap:8px;margin-top:8px"><span class="big">${f.total}</span><span class="pill l" style="margin-bottom:10px">${f.key}</span></div>
+      <p class="body">${f.text}</p><p class="body"><strong>조언</strong> · ${f.advice}</p>${bars(f.scores)}
+      <div class="pills"><span class="pill">행운색 ${f.lucky.color}</span><span class="pill m">숫자 ${f.lucky.num}</span><span class="pill s">방향 ${f.lucky.dir}</span><span class="pill y">${f.lucky.item}</span></div>
+      <p class="note">일진 천간 ${S.ST[f.pillar.s]}은 내 일간 ${S.ST[P.day.s]}에게 '${f.tg}'.${f.rel ? ` 일지끼리 ${f.rel}.` : ''} 행운 오행 ${f.lucky.el}.</p></div>`;
+    say([...L(band(f.total)), [f.advice, band(f.total) === 'low' ? 'sad' : 'smile']]);
+  };
+  if (arg === 'pick') {
+    const d7 = addDays(t, 7); $('#pd').value = `${d7.y}-${String(d7.m).padStart(2, '0')}-${String(d7.d).padStart(2, '0')}`;
+    say([['그날이 궁금해? 날짜만 골라 줘.', 'neutral']]);
+    $('#pgo').onclick = async () => { const v = $('#pd').value; if (!v) return; const [y, m, d] = v.split('-').map(Number), dt = { y, m, d }, k = 'date:' + dkey(dt); if (!st.unlocks[k]) { if (!await spend(COST.date, `${m}월 ${d}일 운세 열기`)) return; st.unlocks[k] = 1; save(); } render(dt); };
+  } else render(arg === 1 ? addDays(t, 1) : t);
+};
+
+/* ---------- 오행 (01) ---------- */
+const ELX = {
+  목: { strong: '추진력과 성장욕이 강해요. 새 일을 벌이는 힘이 크지만, 고집이 세지기 쉬워요.', weak: '시작하는 힘과 계획력이 약할 수 있어요. 작은 목표부터 세워 보세요.', fill: ['초록·연두', '신맛, 푸른 채소', '산책, 식물 키우기', '아침 시간, 동쪽'] },
+  화: { strong: '표현력과 열정이 넘쳐요. 사람을 끄는 힘이 있지만 감정이 빨리 달아올라요.', weak: '자신을 드러내는 게 어색할 수 있어요. 칭찬을 소리 내어 말해 보세요.', fill: ['빨강·코랄', '쓴맛, 따뜻한 음식', '햇볕 쬐기, 춤·노래', '한낮, 남쪽'] },
+  토: { strong: '믿음직하고 중심이 단단해요. 사람들이 기대지만, 변화에는 느린 편이에요.', weak: '마음이 쉽게 흔들릴 수 있어요. 규칙적인 생활이 중심을 잡아 줘요.', fill: ['노랑·베이지', '단맛, 곡물', '요리, 정리 정돈', '환절기, 집 안'] },
+  금: { strong: '결단력과 원칙이 분명해요. 정리를 잘하지만 말이 날카로워질 수 있어요.', weak: '결정을 미루기 쉬워요. 마감 시간을 정해 두면 도움이 돼요.', fill: ['흰색·은색', '매운맛, 뿌리채소', '운동, 대청소', '저녁, 서쪽'] },
+  수: { strong: '생각이 깊고 유연해요. 지혜롭지만 걱정이 많아질 수 있어요.', weak: '쉬는 법을 잊기 쉬워요. 물 가까이에서의 휴식이 좋아요.', fill: ['남색·하늘색', '짠맛, 해산물', '수영, 명상, 일기', '밤, 북쪽'] }
+};
+VIEWS.ohaeng = (focus) => {
+  const p = me(); if (need('ohaeng', focus)) return;
+  const { P, A } = calc(p), tot = A.cnt.reduce((a, b) => a + b, 0);
+  const st5 = n => n === 0 ? '없음' : n === 1 ? '부족' : n === 2 ? '적당' : n === 3 ? '많음' : '과다';
+  $('#view').innerHTML = hero('01', '내 안의 다섯 기운', 'center 40%') + `<div class="wrap">
+    <div class="pond" aria-label="오행 연못"><div class="orbit">${S.EL.map((e, i) => { const a = i / 5 * 360, sc = A.cnt[i] ? .7 + A.cnt[i] * .22 : .45; return `<div class="k" style="transform:rotate(${a}deg) translate(82px) rotate(90deg) scale(${sc});opacity:${A.cnt[i] ? 1 : .35}">${fishImg(FISH[i * 3 + 2])}</div>`; }).join('')}</div>
+      <div class="ctr">${S.ST[P.day.s]}${S.EL[S.stEl(P.day.s)]} 일간 · ${tot}글자</div></div>
+    <div class="card"><h3 style="font-size:19px">한눈에 보기</h3><div class="bars">${S.EL.map((e, i) => `<div class="bar"><span>${e} ${S.ELH[i]}</span><i><b style="width:${A.cnt[i] / Math.max(4, ...A.cnt) * 100}%;background:${ELC[i]}"></b></i><span>${A.cnt[i]}</span></div>`).join('')}</div>
+      <p class="body">가장 큰 물고기는 <strong>${S.EL[A.most]}</strong>, 가장 작은 물고기는 <strong>${S.EL[A.least]}</strong>. 나를 돕는 행운 오행은 <strong>${S.EL[A.lucky]}</strong>이에요.</p></div>
+    ${S.EL.map((e, i) => `<div class="card elc ${focus === i ? 'focus' : ''}" id="el${i}"><div class="dot ${elc(i)}">${S.ELH[i]}</div><div><div class="row between"><strong style="font-size:17px">${e} · ${S.ELDESC[e]}</strong><span class="pill ${['m', '', 'y', 'l', 's'][i]}" style="margin:0">${A.cnt[i]}개 · ${st5(A.cnt[i])}</span></div>
+      <p class="body">${A.cnt[i] >= 3 ? ELX[e].strong : A.cnt[i] <= 1 ? ELX[e].weak : '균형이 잘 잡혀 있어요. 지금처럼 유지하면 돼요.'}</p>
+      ${A.cnt[i] <= 1 || i === A.lucky ? `<div class="pills"><span class="pill">${ELX[e].fill[0]}</span><span class="pill y">${ELX[e].fill[1]}</span><span class="pill m">${ELX[e].fill[2]}</span><span class="pill s">${ELX[e].fill[3]}</span></div>` : ''}</div></div>`).join('')}
+    <p class="note">오행은 사주 여덟 글자(시간을 모르면 여섯 글자)의 천간·지지를 센 값이에요. 부족한 기운은 색, 음식, 활동으로 보완하는 게 전통적인 방법이에요.</p></div>`;
+  if (focus != null) setTimeout(() => $('#el' + focus).scrollIntoView({ behavior: 'smooth', block: 'center' }), 350);
+  say([...L('ohaeng'), [`네 연못에서 제일 큰 건 ${S.EL[A.most]} 물고기야. ${S.EL[A.least]} 기운은 조금 채워 주면 좋아.`, 'smile']]);
+};
+const ELC = ['#4fd67f', '#ff6f61', '#ffc43d', '#b9bfe0', '#4f86ff'];
+
+/* ---------- 별빛 사주 (04) ---------- */
+function sajuHTML(p) {
+  const { P, A } = calc(p);
+  const cols = [['시주', P.hour], ['일주', P.day], ['월주', P.month], ['년주', P.year]];
+  const GT = { 비겁: ['자기 주관과 독립심', '스스로 해내는 힘'], 식상: ['표현력과 재능', '말과 손재주'], 재성: ['현실 감각과 재물 운용', '돈과 결과를 다루는 감각'], 관성: ['책임감과 조직 운', '규칙과 자리를 지키는 힘'], 인성: ['배움과 보호받는 운', '생각하고 받아들이는 힘'] };
+  const gl = Object.keys(GT).map(k => { const n = A.gods[k] || 0; return n >= 3 ? `<li><strong>${k} 많음</strong> · ${GT[k][0]}이 강해요.</li>` : n === 0 ? `<li><strong>${k} 없음</strong> · ${GT[k][1]}은 일부러 키우면 좋아요.</li>` : ''; }).join('');
+  const L2 = S.LUCK[S.EL[A.lucky]];
+  return `<div class="card"><span class="eyebrow">${esc(p.name)} · ${p.gender === 'M' ? '남' : '여'} · 양력 ${p.sy}.${p.sm}.${p.sd}${p.cal === 'lunar' ? ` (음력 ${p.y}.${p.m}.${p.d}${p.leap ? ' 윤' : ''})` : ''} · ${p.timeKnown ? `${String(p.h).padStart(2, '0')}:${String(p.mi).padStart(2, '0')}` : '시간 모름'} · ${p.city}</span>
+    <div class="pil">${cols.map(([lab, c]) => `<div><div class="lab">${lab}</div>${c ? `<div class="tg">${c === P.day ? '나' : S.tenGod(P.day.s, c.s)}</div>${gz(c.s, c.b, c === P.day ? 'me' : '')}<div class="tg">${S.tenGodBr(P.day.s, c.b)}</div>` : `<div class="gz" style="background:var(--line);min-height:150px;display:grid;place-items:center;font-size:13px;color:var(--mute)">시간<br>모름</div>`}</div>`).join('')}</div>
+    <p class="note">${p.timeKnown ? `지방시 보정 ${String(P.lmt.h).padStart(2, '0')}:${String(P.lmt.mi).padStart(2, '0')} 기준 · 23시 이후는 다음 날 자시.` : '시간을 모르면 여섯 글자로 풀어요.'} 태어난 절기: ${P.jie}</p></div>
+  <div class="card"><h3 style="font-size:19px">${S.ST[P.day.s]}${S.EL[S.stEl(P.day.s)]} 일간 · ${S.DAYMASTER[P.day.s][0]}</h3><p class="body">${S.DAYMASTER[P.day.s][1]}</p></div>
+  <div class="card"><h3 style="font-size:19px">일간의 힘과 행운 오행</h3><p class="body">일간의 힘은 <strong>${A.strong ? '신강' : '신약'}</strong> 쪽(${Math.round(A.ratio * 100)}%). 나를 돕는 기운은 <strong>${S.EL[A.lucky]}</strong>.</p>
+    <div class="pills"><span class="pill">${L2.color}</span><span class="pill m">숫자 ${L2.num}</span><span class="pill s">${L2.dir}</span><span class="pill y">${L2.item}</span></div></div>
+  ${gl ? `<div class="card"><h3 style="font-size:19px">십신으로 보는 성향</h3><ul style="margin:8px 0 0;padding-left:18px;line-height:1.8">${gl}</ul></div>` : ''}`;
+}
+VIEWS.saju = (pid) => {
+  const p = pid ? st.profiles.find(x => x.id === pid) : me(); if (!pid && need('saju')) return;
+  $('#view').innerHTML = hero('04', p.me ? '별빛에 새겨진 나의 사주' : `${p.name}님의 사주`, 'center 30%') + `<div class="wrap">${sajuHTML(p)}<div class="grid2"><button class="btn soft" data-to="flow">운의 흐름 보기</button><button class="btn soft" data-to="story">사주 이야기</button></div></div>`;
+  $$('[data-to]').forEach(b => b.onclick = () => go(b.dataset.to));
+  const { P } = calc(p);
+  say([...L('star'), [`${p.me ? '너' : p.name}의 중심 별은 ${S.ST[P.day.s]}${S.EL[S.stEl(P.day.s)]}. ${S.DAYMASTER[P.day.s][0]} 같은 사람이야.`, 'smile']]);
+};
+
+/* ---------- 운의 흐름 (05) ---------- */
+const DAE = { 비겁: '사람과 경쟁이 많아지는 물길. 독립하고 내 힘으로 서는 시기예요.', 식상: '재능이 흘러넘치는 물길. 만들고 표현하고 가르치는 일이 잘 풀려요.', 재성: '결실과 돈이 모이는 물길. 현실적인 성과와 인연이 따라와요.', 관성: '책임과 자리가 커지는 물길. 직장, 시험, 명예에 힘이 실려요.', 인성: '배움과 쉼이 있는 물길. 공부, 자격, 문서와 도움이 들어와요.' };
+VIEWS.flow = () => {
+  const p = me(); if (need('flow')) return;
+  const { P, A } = calc(p), age = today().y - p.sy + 1, Y = today().y;
+  const cur = P.daeun.list.find(d => age >= d.age && age < d.age + 10) || P.daeun.list[0];
+  const cg = TG_GROUP[S.tenGod(P.day.s, cur.p.s)];
+  const yrs = [0, 1, 2, 3, 4].map(k => S.yearFortune(p, P, A, Y + k));
+  $('#view').innerHTML = hero('05', '나의 운은 어디로 흐를까?', 'center 0%') + `<div class="wrap">
+    <div class="card"><span class="eyebrow">지금 ${age}세 · ${cur.age}~${cur.age + 9}세 대운 ${cur.p.k}(${cur.p.h})</span><h3 style="font-size:21px;margin-top:6px">지금은 ${cg}의 강을 지나는 중</h3><p class="body">${DAE[cg]}</p></div>
+    <div class="card"><h3 style="font-size:19px">앞으로 5년</h3><div class="bars">${yrs.map(f => `<div class="bar"><span>${f.Y}</span><i><b style="width:${f.total}%"></b></i><span>${f.total}</span></div>`).join('')}</div>
+      <p class="note">${yrs.map(f => `${f.Y} ${f.yp.k}년 · ${f.tg}`).join(' / ')}</p></div>
+    <h3 style="font-size:19px;margin-top:22px">대운의 물길 · ${P.daeun.fwd ? '순행' : '역행'} · ${P.daeun.start}세 시작</h3>
+    <div class="river">${P.daeun.list.map(d => { const g2 = TG_GROUP[S.tenGod(P.day.s, d.p.s)], now = d === cur; return `<div class="rv ${now ? 'now' : ''}"><div class="row between"><strong>${d.age}~${d.age + 9}세 · ${d.p.h}</strong><span class="pill ${now ? '' : 'l'}" style="margin:0">${now ? '지금 여기' : g2}</span></div><p class="body" style="font-size:15px">${DAE[g2]}</p></div>`; }).join('')}</div>
+    <p class="note">대운은 월주에서 시작해 10년마다 한 칸씩 흘러요. 성별과 태어난 해의 음양으로 순행·역행이 정해져요.</p></div>`;
+  say([...L('flow'), [`지금은 ${cg}의 물길이야. ${DAE[cg].split('.')[0]}.`, 'smile']]);
+};
+
+/* ---------- 신년 (06) ---------- */
+VIEWS.year = () => {
+  const p = me(); if (need('year')) return;
+  const t = today(); let Y = t.m >= 11 ? t.y + 1 : t.y;
+  const COLOR = ['푸른', '붉은', '노란', '흰', '검은'];
+  const draw = () => {
+    const yp = S.P(((Y - 4) % 60 + 60) % 60), k = 'year:' + Y;
+    $('#view').innerHTML = hero('06', `${Y} 새해의 운을 열다`, 'center 70%') + `<div class="wrap"><div class="row" style="margin-top:14px"><div class="seg" role="group" aria-label="연도">${[t.y, t.y + 1].map(y => `<button data-y="${y}" aria-pressed="${y === Y}">${y}년</button>`).join('')}</div></div><div id="res"></div></div>`;
+    $$('[data-back]').forEach(b => b.onclick = () => go('home', LANDKEY.year));
+    $$('[data-y]').forEach(b => b.onclick = () => { Y = +b.dataset.y; draw(); });
+    if (!st.unlocks[k]) {
+      $('#res').innerHTML = `<div class="card" style="text-align:center"><div class="en" style="font-size:13px">${Y}</div><h2 style="font-size:25px;margin-top:8px">${yp.k}년 · ${COLOR[S.stEl(yp.s)]} ${S.ANI[yp.b]}의 해</h2><p class="body">한 해 총운, 열두 달 흐름, 좋은 달과 조심할 달을 알려 드려요.</p><button class="btn coral" id="yo" style="margin-top:14px">${COOKIE()} ${COST.year}개로 열기</button></div>`;
+      say(L('year'));
+      $('#yo').onclick = async () => { if (await spend(COST.year, `${Y} 신년운세 열기`)) { st.unlocks[k] = 1; save(); draw(); } };
+      return;
+    }
+    const { P, A } = calc(p), f = S.yearFortune(p, P, A, Y);
+    $('#res').innerHTML = `<div class="card"><span class="eyebrow">${Y}년 ${f.yp.k}(${f.yp.h}) · ${COLOR[S.stEl(f.yp.s)]} ${f.ani}의 해 · 나에게 '${f.tg}'</span>
+      <div class="row" style="align-items:flex-end;gap:8px;margin-top:8px"><span class="big">${f.total}</span><span class="eyebrow" style="padding-bottom:8px">/ 100</span></div><p class="body">${f.text}</p><p class="body">${f.relLine}</p></div>
+      <div class="card"><h3 style="font-size:18px">열두 달 흐름</h3><div class="mbar">${f.months.map(m => `<div title="${m.label} ${m.key}"><i style="height:${m.sc}%"></i>${m.label.replace('월', '')}</div>`).join('')}</div>
+      <div class="pills"><span class="pill m">좋은 달 ${f.best.label} · ${f.best.key}</span><span class="pill">조심할 달 ${f.worst.label} · ${f.worst.key}</span></div><p class="note">월은 절기 기준이에요. 2월은 입춘부터, 1월은 다음 해 소한부터.</p></div>`;
+    say([...L('year'), [`${Y}년은 ${f.tg}의 해야. ${f.best.label}이 제일 좋아!`, f.total >= 60 ? 'smile' : 'frown']]);
+  };
+  draw();
+};
+
+/* ---------- 궁합 (07) ---------- */
+VIEWS.compat = () => {
+  const a = me(); if (need('compat')) return;
+  const others = st.profiles.filter(p => !p.me);
+  $('#view').innerHTML = hero('07', '우리의 인연은?', 'center 25%') + `<div class="wrap"><div class="card">
+    <div class="grid2" style="margin-top:0"><label class="f" style="margin:0">나<input class="in" value="${esc(a.name)}" disabled></label>
+    <label class="f" style="margin:0">상대방${others.length ? `<select class="in" id="cb">${others.map(p => `<option value="${p.id}">${esc(p.name)}</option>`).join('')}</select>` : `<button type="button" class="btn soft" id="cadd0" style="min-height:48px">${IC.plus} 추가</button>`}</label></div>
+    <div class="row" style="margin-top:14px;gap:8px">${others.length ? `<button class="btn soft" id="cadd">${IC.plus} 상대 추가</button><button class="btn coral" id="cgo" style="flex:1">${COOKIE()} ${COST.compat}개로 궁합 보기</button>` : ''}</div></div><div id="res"></div></div>`;
+  say(L('compat'));
+  [$('#cadd'), $('#cadd0')].forEach(b => b && (b.onclick = () => go('others', 'add')));
+  if ($('#cgo')) $('#cgo').onclick = async () => {
+    const b = st.profiles.find(x => x.id === $('#cb').value), k = 'compat:' + b.id + ':' + a.sy + a.sm + a.sd;
+    if (!st.unlocks[k]) { if (!await spend(COST.compat, `${b.name}님과 궁합 보기`)) return; st.unlocks[k] = 1; save(); }
+    const A1 = calc(a), B1 = calc(b), r = S.compat(A1.P, A1.A, B1.P, B1.A);
+    $('#res').innerHTML = `<div class="card" style="text-align:center"><div style="width:150px;height:150px;margin:6px auto;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#ff5a6e ${r.score * 3.6}deg,var(--line) 0)"><div style="width:124px;height:124px;border-radius:50%;background:var(--card);display:grid;place-items:center"><span class="big" style="font-size:46px">${r.score}</span></div></div>
+      <h3 style="font-size:21px;margin-top:8px">${r.chem[0]}</h3><p class="body">${r.chem[1]}</p></div>
+      ${r.notes.map(([t, d]) => `<div class="card"><strong>${t}</strong><p class="body" style="margin-top:4px">${d}</p></div>`).join('')}
+      <div class="card"><strong>한마디</strong><p class="body" style="margin-top:4px">${r.tip}</p><p class="note">${esc(a.name)} ${A1.P.day.k}일주 · ${esc(b.name)} ${B1.P.day.k}일주 · ${S.ANI[A1.P.year.b]}띠와 ${S.ANI[B1.P.year.b]}띠</p></div>`;
+    say([...L(r.score >= 70 ? 'compatHi' : 'compatLo'), [r.tip, r.score >= 70 ? 'smile' : 'neutral']]);
+  };
+};
+
+/* ---------- 평생사주 (08) ---------- */
+const GYEOK = { 비견: '건록격', 겁재: '양인격', 식신: '식신격', 상관: '상관격', 편재: '편재격', 정재: '정재격', 편관: '편관격', 정관: '정관격', 편인: '편인격', 정인: '정인격' };
+const STAGE = {
+  비겁: ['형제·친구와 부대끼며 자기 주장이 일찍 생겨요.', '독립과 자기 사업의 기운이 강해요. 동업은 규칙을 분명히.', '내 사람들과 어울리며 활기차게 지내요.'],
+  식상: ['재주가 많아 눈에 띄는 아이였을 가능성이 커요.', '능력과 기술로 이름을 알리는 시기. 표현이 곧 수입이 돼요.', '가르치고 나누며 즐거움을 찾는 말년이에요.'],
+  재성: ['현실 감각이 일찍 생겨요. 용돈 관리도 잘하는 편.', '성과와 재물이 쌓이는 시기. 투자보다 꾸준함이 이겨요.', '모아 둔 것을 누리는 풍요로운 말년이에요.'],
+  관성: ['규칙과 책임을 일찍 배워요. 기대가 부담이 되기도 해요.', '조직 안에서 자리를 잡고 인정받는 시기예요.', '존경받는 어른으로 남는 말년이에요.'],
+  인성: ['보살핌과 배움이 많은 초년이에요.', '전문성과 자격이 힘이 되는 시기. 공부가 곧 무기예요.', '지혜를 나누며 평온하게 지내는 말년이에요.']
+};
+const TALENT = { 비겁: ['리더십', '추진력', '경쟁심', '자립심'], 식상: ['표현력', '창작', '말솜씨', '손재주'], 재성: ['현실 감각', '협상', '관리', '사업 감각'], 관성: ['책임감', '조직력', '원칙', '신뢰'], 인성: ['학습력', '통찰', '기획', '공감'] };
+const CAREER = { 비겁: ['창업가', '프리랜서', '운동선수', '영업 리더'], 식상: ['크리에이터', '디자이너', '작가', '요리사', '강사'], 재성: ['사업가', '금융·회계', '마케터', '유통·무역'], 관성: ['공무원', '관리자', '법·행정', '군·경'], 인성: ['연구원', '교사', '상담가', '기획자', '의료·복지'] };
+VIEWS.life = () => {
+  const p = me(); if (need('life')) return;
+  const { P, A } = calc(p);
+  if (!st.unlocks.life) {
+    $('#view').innerHTML = hero('08', '타고난 운명의 결', 'center 20%') + `<div class="wrap"><div class="card" style="text-align:center"><h2 style="font-size:23px">평생사주</h2><p class="body">타고난 격, 초년·중년·말년, 재물과 애정의 그릇, 적성과 인생 키워드까지 한 번에 풀어 드려요. 한 번 열면 계속 볼 수 있어요.</p><button class="btn coral" id="lo" style="margin-top:14px">${COOKIE()} ${COST.life}개로 열기</button></div></div>`;
+    say(L('life')); $('#lo').onclick = async () => { if (await spend(COST.life, '평생사주 열기')) { st.unlocks.life = 1; save(); go('life'); } };
+    return;
+  }
+  const g = c => TG_GROUP[c === P.day ? '비견' : S.tenGod(P.day.s, c.s)];
+  const mtg = S.tenGodBr(P.day.s, P.month.b), gy = GYEOK[mtg];
+  const early = TG_GROUP[S.tenGod(P.day.s, P.month.s)], mid = TG_GROUP[S.tenGodBr(P.day.s, P.day.b)], late = P.hour ? TG_GROUP[S.tenGod(P.day.s, P.hour.s)] : TG_GROUP[S.tenGod(P.day.s, P.daeun.list[5].p.s)];
+  const top = Object.entries(A.gods).sort((a, b) => b[1] - a[1]).map(x => x[0]);
+  const money = A.gods.재성 || 0, love = p.gender === 'M' ? (A.gods.재성 || 0) : (A.gods.관성 || 0);
+  $('#view').innerHTML = hero('08', '타고난 운명의 결', 'center 20%') + `<div class="wrap">
+    <div class="card"><span class="eyebrow">월지 ${S.BR[P.month.b]} · ${mtg}</span><h3 style="font-size:22px;margin-top:4px">${gy}의 결</h3><p class="body">${S.DAYMASTER[P.day.s][1]} 태어난 달의 기운이 '${mtg}'이라 ${TALENT[TG_GROUP[mtg]].slice(0, 2).join('과 ')}이 인생의 중심 무기가 돼요.</p></div>
+    ${[['초년', early, 0], ['중년', mid, 1], ['말년', late, 2]].map(([t, gr, i]) => `<div class="card"><div class="row between"><h3 style="font-size:19px">${t}운</h3><span class="pill l" style="margin:0">${gr}</span></div><p class="body">${STAGE[gr][i]}</p></div>`).join('')}
+    <div class="card"><h3 style="font-size:19px">재물의 그릇</h3><p class="body">${money >= 3 ? '재성이 많아 돈의 흐름을 읽는 감각이 타고났어요. 다만 벌이는 일이 많아지면 새는 곳도 생겨요.' : money === 0 ? '재성이 드러나지 않아 돈 욕심보다 다른 가치를 좇는 편이에요. 재능이 쌓이면 돈은 뒤따라와요.' : '재물을 적당히 다루는 균형형이에요. 꾸준한 저축이 가장 잘 맞아요.'}</p></div>
+    <div class="card"><h3 style="font-size:19px">애정의 결</h3><p class="body">${love >= 2 ? '인연의 기운이 뚜렷해요. 사람이 끊이지 않지만, 선택의 순간이 자주 와요.' : love === 0 ? '인연이 늦게 무르익는 타입이에요. 서두르지 않을수록 좋은 사람을 만나요.' : '한 사람과 오래 가는 타입이에요. 신뢰가 쌓일수록 깊어져요.'} 배우자 자리(일지)에는 '${S.tenGodBr(P.day.s, P.day.b)}'이 앉아 있어요.</p></div>
+    <div class="card"><h3 style="font-size:19px">적성과 인생 키워드</h3><div class="pills">${TALENT[top[0]].map(t => `<span class="pill y">${t}</span>`).join('')}</div><p class="body">잘 맞는 일: ${CAREER[top[0]].concat(CAREER[top[1]] || []).slice(0, 6).join(', ')}</p></div>
+    <p class="note">격국은 월지 본기의 십신으로 정한 단순화 버전이에요. 전문 감정에서는 투출·조후까지 함께 봐요.</p></div>`;
+  say([...L('life'), [`너는 ${gy}의 결을 타고났어. ${TALENT[TG_GROUP[mtg]][0]}이 평생의 무기야.`, 'smile']]);
+};
+
+/* ---------- 사주 이야기 (09) ---------- */
+VIEWS.story = (ch = 0) => {
+  const p = me(); if (need('story', ch)) return;
+  const { P, A } = calc(p), dm = P.day.s, el = S.EL[S.stEl(dm)];
+  const top = Object.entries(A.gods).sort((a, b) => b[1] - a[1]).map(x => x[0]);
+  const inner = S.tenGodBr(dm, P.day.b);
+  const CH3 = [
+    ['성격', [[`제1장 · ${S.DAYMASTER[dm][0]}`, `${esc(p.name)}님은 ${S.ST[dm]}${el} 일간으로 태어났어요. ${S.DAYMASTER[dm][1]}`], ['겉과 속', `겉으로는 ${S.EL[A.most]}의 기운이 가장 크게 드러나요. ${ELX[S.EL[A.most]].strong} 속마음 자리(일지)에는 '${inner}'이 있어 가까운 사람에게는 ${TG_GROUP[inner] === '인성' ? '기대고 싶어 하는' : TG_GROUP[inner] === '재성' ? '현실적으로 챙기는' : TG_GROUP[inner] === '관성' ? '책임감 강한' : TG_GROUP[inner] === '식상' ? '장난기 많은' : '고집 있는'} 모습을 보여요.`], ['나를 다루는 법', `일간의 힘이 ${A.strong ? '강한 편이라, 에너지를 밖으로 쓰는 일이 오히려 마음을 편하게 해요' : '여린 편이라, 충분히 쉬고 도움을 받는 것이 힘이 돼요'}. 나를 돕는 ${S.EL[A.lucky]} 기운을 가까이 두세요.`]]],
+    ['재능', [['제2장 · 타고난 무기', `가장 강한 십신은 '${top[0]}'이에요. ${TALENT[top[0]].join(', ')}이 자연스럽게 나오는 재능이에요.`], ['숨은 재능', top[1] ? `두 번째로 강한 '${top[1]}' 덕분에 ${TALENT[top[1]].slice(0, 2).join('과 ')}도 쓸 수 있어요. 두 재능을 섞으면 남들과 다른 색이 나와요.` : '한 가지 재능에 집중하는 타입이에요. 깊게 파면 전문가가 돼요.'], ['키우면 좋은 것', `가장 약한 ${S.EL[A.least]} 기운(${S.ELDESC[S.EL[A.least]]})을 조금씩 연습하면 재능의 폭이 넓어져요.`]]],
+    ['진로', [['제3장 · 어울리는 길', `${top[0]}의 기운으로 보면 ${CAREER[top[0]].join(', ')} 같은 일이 잘 맞아요.`], ['일하는 방식', top[0] === '관성' || top[0] === '인성' ? '체계가 있는 조직, 배우며 성장하는 환경에서 빛나요.' : top[0] === '식상' || top[0] === '비겁' ? '자율이 보장되는 환경, 내 이름을 걸 수 있는 일에서 빛나요.' : '성과가 숫자로 보이는 환경, 사람을 만나는 일에서 빛나요.'], ['지금의 물길', (() => { const age = today().y - p.sy + 1, c = P.daeun.list.find(d => age >= d.age && age < d.age + 10) || P.daeun.list[0]; return `지금 대운은 ${c.p.k}. ${DAE[TG_GROUP[S.tenGod(dm, c.p.s)]]}`; })()]]]
+  ];
+  let pg = 0;
+  const draw = () => {
+    const [title, pages] = CH3[ch], [h, txt] = pages[pg];
+    $('#bk').innerHTML = `<div class="book"><div class="pg">CHAPTER ${ch + 1} · ${title} · ${pg + 1}/${pages.length}</div><h3 style="margin-top:10px">${h}</h3><p>${txt}</p></div>
+      <div class="row" style="margin-top:12px;gap:8px"><button class="btn soft" id="pp" ${pg === 0 && ch === 0 ? 'disabled' : ''} style="flex:1">이전 장</button><button class="btn coral" id="np" style="flex:1" ${pg === pages.length - 1 && ch === 2 ? 'disabled' : ''}>다음 장</button></div>`;
+    $$('[data-ch]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.ch === ch));
+    $('#pp').onclick = () => { if (pg > 0) pg--; else if (ch > 0) { ch--; pg = CH3[ch][1].length - 1; } draw(); };
+    $('#np').onclick = () => { if (pg < pages.length - 1) pg++; else if (ch < 2) { ch++; pg = 0; } draw(); };
+    say([[(txt.match(/^.+?[.!?](?=\s|$)/) || [txt])[0], 'smile']]);
+  };
+  $('#view').innerHTML = hero('09', '나의 사주 이야기', 'center 30%') + `<div class="wrap"><div class="row" style="margin-top:14px;justify-content:center"><div class="seg" role="group" aria-label="장">${['성격', '재능', '진로'].map((t, i) => `<button data-ch="${i}" aria-pressed="${i === ch}">${t}</button>`).join('')}</div></div><div id="bk"></div></div>`;
+  $$('[data-ch]').forEach(b => b.onclick = () => { ch = +b.dataset.ch; pg = 0; draw(); });
+  draw();
+};
+
+/* ---------- 사주모험 (10) ---------- */
+const CLASS = [['숲의 궁수', '성장하는 화살'], ['불꽃 마법사', '마음을 데우는 불'], ['대지의 수호자', '흔들리지 않는 방패'], ['강철 검사', '단칼의 결단'], ['물결 현자', '깊은 물의 지혜']];
+VIEWS.quest = (cat = '재물') => {
+  const p = me(); if (need('quest', cat)) return;
+  const { P, A } = calc(p), f = S.dayFortune(p, P, A, today()), e = S.stEl(P.day.s), age = today().y - p.sy;
+  const sc = cat === '재물' ? f.scores.재물 : cat === '연애' ? f.scores.애정 : f.scores['일·공부'];
+  const Q = {
+    재물: [['황금 잉어를 찾아서', '오늘 지출을 하나 줄이고, 받을 돈을 하나 챙기기'], ['상인의 길', '가계부에 오늘 쓴 돈 세 줄 적기'], ['보물 지도', '안 쓰는 물건 하나 정리하거나 팔기']],
+    연애: [['붉은 실 잇기', '좋아하는 사람에게 먼저 안부 한 줄 보내기'], ['꽃잎의 시', '오늘 만난 사람 한 명에게 진심 어린 칭찬하기'], ['달빛 산책', '나를 위한 산책 20분, 셀카 한 장']],
+    직업: [['용의 비늘 닦기', '미뤄 둔 일 하나를 오늘 끝내기'], ['현자의 서재', '일과 관련된 글 한 편 읽고 메모하기'], ['길드 의뢰', '동료에게 도움 하나 주고 하나 받기']]
+  }[cat];
+  const [qt, qm] = Q[hashN(dkey(today()) + cat + p.id, 3)];
+  const stats = [['성장', 0], ['매력', 1], ['끈기', 2], ['결단', 3], ['지혜', 4]];
+  $('#view').innerHTML = hero('10', '사주모험', 'center 55%') + `<div class="wrap px">
+    <div class="row" style="margin-top:14px;justify-content:center"><div class="seg" role="group" aria-label="퀘스트">${['재물', '연애', '직업'].map(c => `<button data-q="${c}" aria-pressed="${c === cat}" class="px">${c}운</button>`).join('')}</div></div>
+    <div class="win8"><h3>▶ 모험가 정보</h3><p style="margin:8px 0 0;font-size:14px">${esc(p.name)} · Lv.${age} · ${CLASS[e][0]}<br>고유 스킬 「${CLASS[e][1]}」 · 오늘의 버프: ${f.lucky.el} 기운</p>
+      ${stats.map(([n, i]) => `<div class="pxbar"><span>${n}</span><i><b style="width:${Math.min(100, 20 + A.cnt[i] * 20)}%;background:${ELC[i]}"></b></i><span>${A.cnt[i] * 20 + 20}</span></div>`).join('')}</div>
+    <div class="win8"><h3>▶ 오늘의 ${cat} 퀘스트</h3><p style="margin:8px 0 0;font-size:16px">「${qt}」</p><p style="margin:6px 0 0;font-size:14px">목표: ${qm}</p>
+      <div class="pxbar"><span>성공률</span><i><b style="width:${sc}%"></b></i><span>${sc}</span></div>
+      <p style="margin:8px 0 0;font-size:14px">보상: ${f.lucky.item} · 행운색 ${f.lucky.color}</p><p style="margin:6px 0 0;font-size:13px;opacity:.8">${cat === '연애' ? LOVE[f.tg] : cat === '재물' ? MONEY[f.tg] : f.advice}</p></div>
+    <button class="btn coral block" style="margin-top:18px" id="adv">모험 시작 · 행운 연못으로</button></div>`;
+  $$('[data-q]').forEach(b => b.onclick = () => go('quest', b.dataset.q));
+  $('#adv').onclick = () => go('play');
+  say([...L('quest'), [`오늘의 ${cat} 퀘스트는 「${qt}」! 성공률 ${sc}%야.`, sc >= 65 ? 'smile' : 'frown']]);
+};
+
+/* ---------- 남의 사주·타로·만세력 ---------- */
+VIEWS.others = (sub) => {
+  if (sub === 'add') {
+    $('#view').innerHTML = hero('07', '사람 추가', 'center 25%') + `<div class="wrap">${profileForm(null)}</div>`;
+    say([['궁금한 사람의 생일을 알려 줘.', 'neutral']]);
+    bindForm(null, np => { np.me = false; np.unlocked = false; st.profiles.push(np); save(); toast(`${np.name}님을 추가했어요`); go('others'); });
+    return;
+  }
+  const list = st.profiles.filter(p => !p.me);
+  $('#view').innerHTML = hero('07', '남의 사주', 'center 25%') + `<div class="wrap">
+    ${list.map(p => `<button class="card row between" style="width:100%;text-align:left" data-id="${p.id}"><span><strong>${esc(p.name)}</strong><br><small style="color:var(--mute)">${p.gender === 'M' ? '남' : '여'} · ${p.sy}.${p.sm}.${p.sd}</small></span><span class="row" style="gap:6px;color:var(--mute);font-size:14px">${p.unlocked ? '보기' : `${IC.lock.replace('<svg', '<svg width="18" height="18"')}${COOKIE(18)}${COST.other}`}</span></button>`).join('') || `<div class="card"><p class="body" style="margin:0">아직 추가한 사람이 없어요. 가족, 친구, 그 사람의 생일을 넣어 보세요.</p></div>`}
+    <button class="btn coral block" id="add" style="margin-top:14px">${IC.plus} 사람 추가</button></div>`;
+  say(L('other')); $('#add').onclick = () => go('others', 'add');
+  $$('[data-id]').forEach(b => b.onclick = async () => { const p = st.profiles.find(x => x.id === b.dataset.id); if (!p.unlocked) { if (!await spend(COST.other, `${p.name}님 사주 열기`)) return; p.unlocked = true; save(); } go('saju', p.id); });
+};
+VIEWS.tarot = () => {
+  const SP = { one: { n: '오늘의 한 장', pos: ['오늘'], cost: 0 }, three: { n: '과거·현재·미래', pos: ['과거', '현재', '미래'], cost: COST.tarot3 }, love: { n: '연애 3장', pos: ['나의 마음', '상대의 마음', '우리의 흐름'], cost: COST.tarot3 } };
+  const free = st.tarotFree !== dkey(today());
+  $('#view').innerHTML = hero('08', '타로', 'center 15%') + `<div class="wrap"><div class="grid3">${Object.entries(SP).map(([k, s]) => `<button class="ft plain" data-sp="${k}">${IC.cards}<span style="color:inherit;padding:0"><strong style="font-size:15px">${s.n}</strong><small style="color:var(--mute)">${k === 'one' ? (free ? '오늘 무료' : `쿠키 ${COST.tarot1}`) : `쿠키 ${s.cost}`}</small></span></button>`).join('')}</div><div id="res"></div></div>`;
+  say(L('tarot'));
+  $$('[data-sp]').forEach(b => b.onclick = async () => { const k = b.dataset.sp, sp = SP[k], cost = k === 'one' ? (free ? 0 : COST.tarot1) : sp.cost; if (cost && !await spend(cost, sp.n)) return; if (k === 'one' && free) { st.tarotFree = dkey(today()); save(); } drawDeck(sp); });
+};
+function drawDeck(sp) {
+  const deck = [...TAROT].sort(() => Math.random() - .5), picks = [], n = 22;
+  $('#res').innerHTML = `<p class="body" style="text-align:center;margin-top:16px">${sp.pos.length}장을 골라 주세요 · <span id="left">${sp.pos.length}</span>장 남음</p><div class="deck">${deck.map((c, i) => `<button class="tc" data-i="${i}" aria-label="카드 ${i + 1}" style="left:calc(50% - 38px);top:30px;transform:rotate(${(i - (n - 1) / 2) * 6.5}deg) translateY(${Math.abs(i - (n - 1) / 2) * 2}px)"></button>`).join('')}</div>`;
+  $$('.tc').forEach(b => b.onclick = () => { if (picks.length >= sp.pos.length) return; b.classList.add('picked'); picks.push({ c: deck[+b.dataset.i], rev: Math.random() < .3 }); $('#left').textContent = sp.pos.length - picks.length; if (picks.length === sp.pos.length) setTimeout(() => reveal(sp, picks), 400); });
+}
+function reveal(sp, picks) {
+  $('#res').innerHTML = `<div class="spread">${picks.map((p, i) => `<div class="face ${p.rev ? 'rev' : ''}" id="fc${i}"><div class="in3"><div class="bk"></div><div class="fr" style="background:${p.c.tint}"><span class="rm">${p.c.roman}</span>${p.c.svg}<span class="nm">${p.c.n}</span></div></div><div class="pos">${sp.pos[i]}${p.rev ? ' · 역방향' : ''}</div></div>`).join('')}</div>
+  ${picks.map((p, i) => `<div class="card"><span class="eyebrow">${sp.pos[i]} · ${p.c.en}${p.rev ? ' (역방향)' : ''}</span><h3 style="font-size:19px;margin-top:4px">${p.c.n}</h3><p class="note" style="margin-top:4px">${p.rev ? p.c.down : p.c.up}</p><p class="body">${p.rev ? p.c.downT : p.c.upT}</p></div>`).join('')}`;
+  picks.forEach((_, i) => setTimeout(() => $('#fc' + i) && $('#fc' + i).classList.add('open'), 300 + i * 450));
+  const m = picks[picks.length - 1];
+  setTimeout(() => say([[`${m.c.n}${m.rev ? ' 역방향' : ''}. ${m.rev ? m.c.downT : m.c.upT}`, m.rev ? 'frown' : 'smile']]), 300 + picks.length * 450);
+}
+VIEWS.manse = () => {
+  let sel = today(), view = { y: sel.y, m: sel.m };
+  const k = new KoreanLunarCalendar(), lunar = d => { k.setSolarDate(d.y, d.m, d.d); return k.getLunarCalendar(); };
+  const draw = () => {
+    const P0 = S.pillars({ y: sel.y, m: sel.m, d: sel.d, h: 12, mi: 0, timeKnown: false }), lu = lunar(sel);
+    const first = new Date(view.y, view.m - 1, 1).getDay(), days = new Date(view.y, view.m, 0).getDate(), t = today();
+    $('#view').innerHTML = hero('05', '만세력', 'center 60%') + `<div class="wrap">
+      <div class="card"><span class="eyebrow">양력 ${sel.y}.${sel.m}.${sel.d} · 음력 ${lu.year}.${lu.month}.${lu.day}${lu.intercalation ? ' (윤)' : ''} · ${P0.jie} 절기 중</span>
+      <div class="pil" style="grid-template-columns:repeat(3,minmax(0,1fr))">${[['일', P0.day], ['월', P0.month], ['년', P0.year]].map(([l, c]) => `<div><div class="lab">${l}</div>${gz(c.s, c.b)}</div>`).join('')}</div></div>
+      <div class="card"><div class="row between"><button class="ib" id="pm" aria-label="이전 달">${IC.back}</button><strong class="en" style="letter-spacing:.2em">${view.y} · ${String(view.m).padStart(2, '0')}</strong><button class="ib" id="nm" aria-label="다음 달" style="transform:scaleX(-1)">${IC.back}</button></div>
+      <div class="cal">${'일월화수목금토'.split('').map(w => `<span class="w">${w}</span>`).join('')}${'<span></span>'.repeat(first)}${[...Array(days)].map((_, i) => { const d = { y: view.y, m: view.m, d: i + 1 }, p = S.P(S.dayIdxOf(d.y, d.m, d.d)), l = lunar(d); return `<button data-d="${i + 1}" class="${dkey(d) === dkey(t) ? 'today' : ''}" aria-pressed="${dkey(d) === dkey(sel)}"><b>${i + 1}</b><span>${p.k}</span><span>${l.day === 1 || l.day === 15 ? `음${l.month}.${l.day}` : l.day}</span></button>`; }).join('')}</div></div></div>`;
+    $$('[data-back]').forEach(b => b.onclick = () => go('fortune'));
+    $('#pm').onclick = () => { if (--view.m < 1) { view.m = 12; view.y--; } draw(); };
+    $('#nm').onclick = () => { if (++view.m > 12) { view.m = 1; view.y++; } draw(); };
+    $$('[data-d]').forEach(b => b.onclick = () => { sel = { y: view.y, m: view.m, d: +b.dataset.d }; draw(); });
+  };
+  draw(); say(L('manse'));
+};
+
+/* ---------- 운세 탭 ---------- */
+VIEWS.fortune = () => {
+  const items = [
+    ['draw', '종합', '02', '오늘의 운세 뽑기', '산통 흔들기', 0], ['day', 1, '02', '내일의 운세', '미리 준비', 0],
+    ['ohaeng', null, '01', '내 안의 다섯 기운', '오행 연못', 0], ['saju', null, '04', '나의 사주', '별빛 여덟 글자', 0],
+    ['story', 0, '09', '나의 사주 이야기', '성격·재능·진로', 0], ['flow', null, '05', '운의 흐름', '대운의 물길', 0],
+    ['year', null, '06', '신년운세', '12달 흐름', COST.year], ['compat', null, '07', '우리의 인연은?', '짝궁합', COST.compat],
+    ['life', null, '08', '평생사주', '타고난 결', COST.life], ['quest', '재물', '10', '사주모험', '오늘의 퀘스트', 0]
+  ];
+  const tools = [['day', 'pick', IC.cal, '지정일 운세', `쿠키 ${COST.date}`], ['others', null, IC.people, '남의 사주', `쿠키 ${COST.other}`], ['tarot', null, IC.cards, '타로', '하루 한 장 무료'], ['manse', null, IC.book, '만세력', '날짜별 간지']];
+  $('#view').innerHTML = `<div class="wrap" style="padding-top:8px"><h2 style="font-size:26px">무엇이 궁금하세요?</h2>
+    <div class="grid2" style="align-items:start">${items.map(([v, a, n, t, s, c], i) => `<button class="tc2" data-i="${i}"><img src="assets/hero/${n}.webp" alt="" loading="lazy">${c ? `<span class="cost">${COOKIE(14)}${c}</span>` : ''}<span><strong>${t}</strong><small>${s}</small></span></button>`).join('')}</div>
+    <div class="grid2">${tools.map(([v, a, ic, t, s], i) => `<button class="ft plain" data-t="${i}">${ic}<span style="color:inherit;padding:0"><strong>${t}</strong><small style="color:var(--mute)">${s}</small></span></button>`).join('')}</div>
+    <p class="note">사주와 운세는 재미와 참고를 위한 콘텐츠예요. 건강·투자·법률 같은 중요한 결정은 전문가와 상의해 주세요.</p></div>`;
+  $$('[data-i]').forEach(b => b.onclick = () => { const it = items[+b.dataset.i]; go(it[0], it[1] ?? undefined); });
+  $$('[data-t]').forEach(b => b.onclick = () => { const it = tools[+b.dataset.t]; go(it[0], it[1] ?? undefined); });
+};
+
+/* ---------- 놀이 ---------- */
+function luckyElToday() { const p = me(); if (!p) return 2; const { P, A } = calc(p); return S.EL.indexOf(S.dayFortune(p, P, A, today()).lucky.el); }
+VIEWS.play = () => {
+  const le = luckyElToday(), caught = [...FISH, ...FISH_EXTRA].filter(f => st.dex[f.id]).length;
+  $('#view').innerHTML = `<div class="hero2" style="padding-top:12px"><div style="position:relative;height:210px;border-radius:24px;overflow:hidden;background:linear-gradient(#a6e0ff 0 30%,#c6f4f6 30%,#58cbe9);box-shadow:var(--sh)">${['golden', 'clown', 'ray', 'angel', 'puffer'].map((id, i) => `<img src="assets/fish/${id}.webp" alt="" style="position:absolute;width:${i === 0 ? 120 : 84}px;left:${[36, 6, 66, 74, 12][i]}%;top:${[40, 30, 62, 26, 64][i]}%">`).join('')}</div></div><h1 class="ttl">행운 연못</h1>${talk()}
+    <div class="wrap"><div class="card"><div class="row between" style="flex-wrap:wrap;gap:8px"><span class="eyebrow">함께 낚을 파트너</span>${partnerToggle('ptg2')}</div>
+      <p class="note">${CH[st.partner].skill}</p>
+      <div class="pills"><span class="pill m">오늘의 행운 오행 · ${S.EL[le]}</span><span class="pill y">${S.EL[le]} 물고기 2배 · 빨리 감김</span><span class="pill s">미끼 ${st.bait}개</span></div>
+      <div class="row" style="margin-top:14px;gap:8px"><button class="btn sea" id="gs" style="flex:1">낚시 시작</button><button class="btn soft" id="gt">${IC.help} 방법</button></div>
+      <button class="btn soft block" id="gb" style="margin-top:8px">미끼 +10 · ${COOKIE(18)}${COST.bait}</button></div>
+    <div class="card"><div class="row between"><h3 style="font-size:19px">물고기 도감</h3><span class="eyebrow">${caught} / 17</span></div>
+      <div class="dex">${[...FISH, ...FISH_EXTRA].map(f => { const d = st.dex[f.id]; return `<div>${fishImg(f, { silhouette: !d })}<div>${d ? f.n : '???'}</div><small style="color:var(--mute)">${d ? `${'★'.repeat(f.r || 1)} · ${d.n}마리${d.best ? ` · ${d.best}cm` : ''}` : S.EL[f.e]}</small></div>`; }).join('')}</div></div></div>`;
+  bindPartner(() => go('play'));
+  say(L('game'));
+  $('#gs').onclick = () => st.tut ? startGame(false) : tutorial(true);
+  $('#gt').onclick = () => tutorial(false);
+  $('#gb').onclick = async () => { if (await spend(COST.bait, '미끼 10개')) { st.bait += 10; save(); go('play'); } };
+};
+const TUT = [
+  ['그림자를 탭해서 던지기', '물 아래 비치는 <b>물고기 그림자를 탭</b>하면 그 자리로 찌를 던져요. 멀리 있을수록 귀한 물고기, 반짝이는 건 전설급!', 'aim'],
+  ['톡톡은 참고, 덥석! 하면 탭', '찌가 <b>톡톡</b> 흔들리는 건 장난이에요. 찌가 <b>쑥 들어가고 노란 !</b>가 뜨면 바로 화면을 탭!', 'bite'],
+  ['꾹 누르면 감겨요', '화면 아무 데나 <b>꾹 누르고 있으면</b> 물고기가 올라와요. 위쪽 막대가 끝까지 차면 잡은 거예요.', 'reel'],
+  ['빨개지면 손 떼기', '물고기 위에 <b>!</b>가 뜨면 곧 저항해요. 링이 <b>빨개지면 손을 떼고</b>, 잠잠해지면 다시 꾹!', 'tension']
+];
+function tutorial(thenPlay) {
+  let i = 0;
+  const box = document.createElement('div'); box.className = 'game'; box.id = 'game';
+  box.innerHTML = `<div class="gbox" style="background:linear-gradient(#a6e0ff 0 32%,#9ee6f0 32%,#58cbe9)"><div class="tut"><div class="card" id="tc"></div></div></div>`; document.body.appendChild(box);
+  const demo = k => k === 'aim' ? `<div class="demo">${[[18, 40, 1], [56, 58, 4], [30, 74, 3]].map(([x, y, e]) => `<div class="fsh" style="left:${x}%;top:${y}%">${fishImg(FISH[e * 3])}</div>`).join('')}<div class="tap" style="left:calc(56% + 6px);top:calc(58% + 6px)"></div></div>`
+    : k === 'bite' ? `<div class="demo"><div class="bob nib"></div><div class="bang">!</div><div class="fsh" style="left:56%;top:62%">${fishImg(FISH[3])}</div></div>`
+    : k === 'reel' ? `<div class="demo"><div class="ring fill" data-t="꾹 누르기"></div></div>`
+    : `<div class="demo"><div class="ring" data-t="놓아요!" style="--c:#ff4d4d;--p:92%"></div></div>`;
+  const draw = () => {
+    const [t, d, k] = TUT[i];
+    $('#tc').innerHTML = `${demo(k)}<div class="dots">${TUT.map((_, j) => `<i class="${j === i ? 'on' : ''}"></i>`).join('')}</div><h2 style="font-size:22px">${t}</h2><p class="body" style="line-height:1.7">${d}</p>
+      <div class="row" style="margin-top:16px;gap:8px"><button class="btn soft" id="tx" style="flex:1">${i ? '이전' : '건너뛰기'}</button><button class="btn sea" id="tn" style="flex:1.4">${i < TUT.length - 1 ? '다음' : thenPlay ? '연습 낚시 시작' : '알겠어요'}</button></div>`;
+    $('#tx').onclick = () => { if (i) { i--; draw(); } else { box.remove(); if (thenPlay) { st.tut = 1; save(); startGame(false); } } };
+    $('#tn').onclick = () => { if (i < TUT.length - 1) { i++; draw(); } else { box.remove(); if (thenPlay) startGame(true); } };
+    V.speak(st.partner, t + '. ' + d.replace(/<[^>]+>/g, ''));
+  };
+  draw();
+}
+function startGame(guide) {
+  if (st.bait <= 0) { say(L('nobait')); toast('미끼가 없어요'); return; }
+  const k = st.partner, le = luckyElToday();
+  const g = document.createElement('div'); g.className = 'game'; g.id = 'game';
+  g.innerHTML = `<div class="gbox"><canvas id="cv" aria-label="1인칭 연못. 물고기 그림자를 탭해서 던지고, 덥석 물면 탭, 꾹 눌러 감고 빨개지면 손 떼기"></canvas>
+    <div class="gtop"><button class="chip" id="gx">${IC.close.replace('<svg', '<svg width="18" height="18"')} 그만</button><span class="row" style="gap:6px"><button class="chip" id="ghelp" aria-label="방법 보기">${IC.help}</button><span class="chip" id="gbait">미끼 ${st.bait}</span><span class="chip" id="gck">${COOKIE()}${st.cookies}</span></span></div>
+    <div class="hint" id="hint">물고기를 탭해서 던져요</div>
+    <div class="gp" id="gp"><img id="gimg" src="${sprite(k)}" alt="${CH[k].name}"></div>
+    <div class="gbub" id="gbub"><b>${CH[k].name}</b><span id="gtx"></span></div>
+    ${k === 'miho' ? `<button class="btn coral orb hidden" id="orb">여의주</button>` : ''}
+    <div id="gres"></div></div>`;
+  document.body.appendChild(g);
+  const box = $('.gbox'), gp = $('#gp');
+  const place = () => { const H = box.clientHeight, h = H * .3; gp.style.height = h + 'px'; gp.style.left = '-3%'; gp.style.bottom = (-h * .12) + 'px'; const bb = $('#gbub'); bb.style.left = '12px'; bb.style.bottom = (h * .86) + 'px'; };
+  place(); addEventListener('resize', place);
+  const hint = (t, cls = '') => { const h = $('#hint'); h.textContent = t; h.className = 'hint ' + cls; };
+  const gsay = (key, extra) => { const ln = (LINES[k][key] || [['…', 'neutral']])[0]; $('#gtx').textContent = extra || ln[0]; $('#gimg').src = sprite(k, ln[1]); V.speak(k, extra || ln[0]); };
+  const upd = () => { $('#gbait').textContent = `미끼 ${st.bait}`; $('#gck').innerHTML = `${COOKIE()}${st.cookies}`; hud(); };
+  const close = () => { removeEventListener('resize', place); pond && pond.destroy(); pond = null; g.remove(); go('play'); };
+  $('#gx').onclick = close;
+  $('#ghelp').onclick = () => tutorialInline();
+  const tutorialInline = () => { const t = document.createElement('div'); t.className = 'tut'; t.innerHTML = `<div class="card"><h2 style="font-size:21px">낚시 방법</h2><ol style="text-align:left;line-height:1.9;padding-left:20px;margin:12px 0 0">${TUT.map(([a, b]) => `<li><b>${a}</b><br><span style="font-size:14px;color:#6b6580">${b.replace(/<[^>]+>/g, '')}</span></li>`).join('')}</ol><button class="btn sea block" style="margin-top:14px">계속하기</button></div>`; box.appendChild(t); t.querySelector('button').onclick = () => t.remove(); };
+  const tipOf = () => { const r = $('#gimg').getBoundingClientRect(), b = $('#cv').getBoundingClientRect(); return k === 'maru' ? { x: r.left - b.left + r.width * .09, y: r.top - b.top + r.height * .05 } : { x: r.left - b.left + r.width * .97, y: r.top - b.top + r.height * .16 }; };
+  let sniffed = false;
+  pond = new Pond($('#cv'), {
+    partner: k, luckyEl: le, guide, canCast: () => st.bait > 0,
+    marks: f => k === 'maru' && (f.sp.r === 3 || f.mystery) && f.st === 'swim',
+    onEvent: (t, d) => {
+      const orb = $('#orb');
+      if (t === 'aim') { hint(guide ? '화살표가 가리키는 물고기를 탭!' : '물고기를 탭해서 던져요'); }
+      if (t === 'emptyTap') { gsay('empty'); hint('물고기를 직접 탭해요'); }
+      if (t === 'nobait') { gsay('nobait'); hint('미끼가 없어요', 'go'); }
+      if (t === 'cast') { st.bait--; save(); upd(); gsay('cast', d.mystery ? (k === 'maru' ? '킁… 정체불명의 그림자야!' : '…그림자의 정체는 낚아 봐야 알아.') : d.fish.r === 3 ? '반짝이는 녀석이다! 침착하게!' : null); hint('기다려요… 톡톡은 참고!'); }
+      if (t === 'wait') hint('톡톡은 참고, 덥석 물면 탭!');
+      if (t === 'nibble') { gsay('nibble'); hint('아직! 장난치는 중', ''); }
+      if (t === 'sniff') { gsay('sniff'); }
+      if (t === 'bite') { gsay('bite'); hint('지금 탭!!', 'go'); }
+      if (t === 'early') { gsay('early'); hint('너무 빨랐어요. 덥석 물 때까지 기다려요'); }
+      if (t === 'miss') { gsay('miss'); hint('놓쳤어요. 노란 ! 가 뜨면 바로 탭'); }
+      if (t === 'hook') { gsay('hook'); hint('꾹 누르고 있으면 감겨요', 'ok'); box.classList.add('reel'); if (orb) { orb.classList.remove('hidden'); orb.disabled = false; } }
+      if (t === 'warn') { gsay('warn'); hint('곧 저항해요! 손 떼요', 'go'); }
+      if (t === 'dash') hint('저항 중… 놓고 기다리기', 'go');
+      if (t === 'calm') hint('잠잠해졌어요. 다시 꾹!', 'ok');
+      if (t === 'orb') { gsay('orb'); if (orb) orb.disabled = true; }
+      if (t === 'snap' || t === 'escape') { gsay(t); hint(t === 'snap' ? '줄이 끊어졌어요. 빨개지면 손 떼기!' : '멀어져서 놓쳤어요. 잠잠할 때 꾹!'); if (orb) orb.classList.add('hidden'); }
+      if (t === 'catch') {
+        if (orb) orb.classList.add('hidden');
+        const f = d.fish, junk = !f.r;
+        const rw = junk ? 1 : FISH_RW[f.r] * (f.e === le ? 2 : 1);
+        st.cookies += rw; if (guide || !st.tut) { st.tut = 1; }
+        const dx = st.dex[f.id] || { n: 0, best: 0 }; dx.n++; dx.best = Math.max(dx.best, d.size || 0); st.dex[f.id] = dx; save(); upd();
+        gsay(junk ? 'junk' : f.r === 3 ? 'rare' : 'catch'); hint('잡았다!', 'ok');
+        $('#gres').innerHTML = `<div class="res"><div class="card"><div class="stars">${f.r ? '★'.repeat(f.r) + '☆'.repeat(3 - f.r) : ''}</div><div class="art">${fishImg(f)}</div>
+          <h2 style="font-size:24px">${d.mystery ? '정체는… ' : ''}${f.n}</h2><p class="eyebrow" style="margin-top:4px">${junk ? '분리수거 보상' : S.EL[f.e] + ' 기운'}${d.size ? ` · ${d.size}cm` : ''}${f.e === le && f.r ? ' · 행운 오행 2배' : ''}</p>
+          <p class="body">${f.msg}</p><div class="pills" style="justify-content:center"><span class="pill y">${COOKIE(16)} +${rw}</span>${dx.n === 1 ? '<span class="pill m">도감 등록!</span>' : ''}${guide ? '<span class="pill s">연습 완료!</span>' : ''}</div>
+          <div class="row" style="margin-top:16px;gap:8px"><button class="btn soft" id="rq" style="flex:1">그만하기</button><button class="btn sea" id="ra" style="flex:1" ${st.bait <= 0 ? 'disabled' : ''}>다시 던지기</button></div></div></div>`;
+        $('#rq').onclick = close;
+        $('#ra').onclick = () => { $('#gres').innerHTML = ''; box.classList.remove('reel'); pond.guide = false; guide = false; pond.next(); gsay('game', '좋아, 한 번 더!'); };
+      }
+      if (t === 'snap' || t === 'escape' || t === 'catch') box.classList.remove('reel');
+    }
+  });
+  if ($('#orb')) $('#orb').onclick = () => pond.useOrb();
+  gsay('game'); if (guide) hint('화살표가 가리키는 물고기를 탭!');
+}
+
+/* ---------- 상점 ---------- */
+VIEWS.shop = () => {
+  const packs = [['포춘쿠키 30개', '₩1,900'], ['포춘쿠키 80개', '₩4,400'], ['포춘쿠키 200개', '₩9,900']];
+  const prem = [['평생사주 리포트 PDF', '파트너가 읽어 주는 긴 리포트', '₩3,900'], ['1:1 음성 상담 20분', '파트너와 실시간 음성 상담', '₩5,900'], ['파트너 겨울 의상', '마루·미호 새 옷과 전용 대사', '₩2,500'], ['광고 없이 보기', '한 달 동안 광고 제거', '₩1,500']];
+  const row = (a, b, btn) => `<div class="row between" style="padding:12px 0;border-top:1px solid var(--line);margin-top:10px;gap:12px"><span>${a}${b ? `<br><small style="color:var(--mute)">${b}</small>` : ''}</span>${btn}</div>`;
+  $('#view').innerHTML = `<div class="hero2" style="padding-top:12px"><img src="assets/hero/10.webp" alt=""></div><h1 class="ttl">상점</h1><div class="wrap">
+    <div class="card"><div class="row between"><h3 style="font-size:19px">포춘쿠키 충전</h3><span class="chip">${COOKIE()}${st.cookies}</span></div>${packs.map(([n, p]) => row(n, '', `<button class="btn soft" data-pay="${n}" style="min-height:44px;flex:none">${p}</button>`)).join('')}</div>
+    <div class="card"><h3 style="font-size:19px">쿠키로 사기</h3>${row('미끼 10개', `지금 ${st.bait}개 · 매일 5개 무료 충전`, `<button class="btn soft" id="bb" style="min-height:44px;flex:none">${COOKIE(18)} ${COST.bait}</button>`)}</div>
+    <div class="card"><h3 style="font-size:19px">프리미엄</h3>${prem.map(([n, d, p]) => row(n, d, `<button class="btn soft" data-pay="${n}" style="min-height:44px;flex:none">${p}</button>`)).join('')}</div>
+    <p class="note">가격은 기획용 예시예요. 결제는 데모라 실제로 청구되지 않아요.</p></div>`;
+  $$('[data-pay]').forEach(b => b.onclick = () => { const m = b.dataset.pay.match(/(\d+)개/); if (m) { st.cookies += +m[1]; save(); toast(`데모 결제: 포춘쿠키 +${m[1]}`); go('shop'); } else toast('데모: 실제 앱에서는 결제창이 열려요'); });
+  $('#bb').onclick = async () => { if (await spend(COST.bait, '미끼 10개')) { st.bait += 10; save(); go('shop'); } };
+};
+
+/* ---------- 설정 ---------- */
+function settings() {
+  V.load();
+  const opts = k => `<option value="">자동 (${CH[k].g === 'M' ? '남성' : '여성'} 음성 우선)</option>` + V.list.map(v => `<option ${st.voice[k] === v.name ? 'selected' : ''}>${esc(v.name)}</option>`).join('');
+  const fb = V.pick('maru').fb;
+  modal(`<div class="row between"><h2 style="font-size:22px">설정</h2><button class="ib" id="sx" aria-label="닫기">${IC.close}</button></div>
+    <label class="check" style="margin-top:10px"><input type="checkbox" id="von" ${st.voice.on ? 'checked' : ''}>캐릭터 목소리로 읽어 주기 (랜딩 제목 포함)</label>
+    <label class="f">마루 · 남성 음성<select class="in" id="vm">${opts('maru')}</select></label>
+    <label class="f">미호 · 여성 음성<select class="in" id="vf">${opts('miho')}</select></label>
+    <label class="f">말 빠르기<input type="range" id="vr" min=".8" max="1.3" step=".05" value="${st.voice.rate}"></label>
+    <div class="row" style="gap:8px;margin-top:12px"><button class="btn soft" id="tm">마루 듣기</button><button class="btn soft" id="tf">미호 듣기</button></div>
+    <p class="note">${V.list.length ? `이 브라우저의 한국어 음성 ${V.list.length}개를 찾았어요.` : '이 브라우저에 한국어 음성이 없어요.'} ${fb ? '남성 한국어 음성이 없어 마루는 낮은 톤으로 대신 읽어요. Microsoft Edge에서는 자연스러운 남성(InJoon·Hyunsu)·여성(SunHi) 음성을 쓸 수 있어요.' : '실서비스에서는 Google Cloud TTS의 남녀 음성으로 바꿔 끼울 수 있어요.'}</p>
+    <div class="grid2"><button class="btn soft" id="stut">낚시 튜토리얼</button><button class="btn soft" id="sr">처음부터 다시</button></div>`, () => {
+    $('#sx').onclick = closeModal;
+    $('#von').onchange = e => { st.voice.on = e.target.checked; save(); };
+    $('#vm').onchange = e => { st.voice.maru = e.target.value; save(); };
+    $('#vf').onchange = e => { st.voice.miho = e.target.value; save(); };
+    $('#vr').oninput = e => { st.voice.rate = +e.target.value; save(); };
+    $('#tm').onclick = () => { const on = st.voice.on; st.voice.on = true; V.speak('maru', '안녕! 나는 마루야. 오늘도 좋은 냄새가 나!'); st.voice.on = on; };
+    $('#tf').onclick = () => { const on = st.voice.on; st.voice.on = true; V.speak('miho', '나는 미호. 네 기운을 읽어 줄게.'); st.voice.on = on; };
+    $('#stut').onclick = () => { closeModal(); go('play'); setTimeout(() => tutorial(false), 50); };
+    $('#sr').onclick = () => { try { localStorage.removeItem(KEY); } catch (e) {} location.hash = ''; location.reload(); };
+  });
+}
+
+/* ---------- 시작 ---------- */
+const tk = dkey(today());
+if (st.day !== tk) { const first = !st.day; st.day = tk; if (st.bait < 5) st.bait = 5; if (!first) { st.cookies += 5; setTimeout(() => toast('출석 보상 · 포춘쿠키 +5'), 900); } save(); }
+if (!st.partner) st.partner = 'maru';
+const h0 = location.hash.slice(1);
+go(['fortune', 'play', 'shop'].includes(h0) && me() ? h0 : 'home');
+}
+</script>
+</body>
+</html>
